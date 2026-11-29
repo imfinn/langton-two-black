@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The shortest highway | Langton’s ant</title>
+  <meta name="description" content="Explore the 104-step highway of Langton’s ant and the Lean proof that it is the shortest translating pattern from finite initial paint.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The shortest highway is 104 steps">
+  <meta property="og:description" content="An illustrated guide to Langton’s ant and its kernel-checked minimum-period theorem.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-two-black/shortest-highway/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-two-black/shortest-highway/assets/three-periods.png">
+  <meta property="og:image:alt" content="Three iterations of the standard highway on the square lattice, shown in violet.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-two-black/shortest-highway/">
+  <link rel="icon" type="image/png" href="assets/grid-mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/reference-cycle.js"></script>
+  <script defer src="cycle.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="#motion">Motion</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.36.0</p>
+          <h1 id="title">
+            <span>The shortest</span>
+            <span>highway is</span>
+            <strong>104 steps.</strong>
+          </h1>
+          <p class="hero-description">For Langton’s ant on a square grid with finitely many black cells, every translating period is at least 104 steps. At that period, the motion is the standard highway up to phase, rotation, and translation.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#motion">Explore the motion</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/HighwayCertificate.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-figure-header"><span>Standard highway</span><span>Three periods</span></div>
+          <img src="assets/three-periods.png" width="1200" height="1040" alt="Three overlapping copies of the standard highway path. The first copy begins at the outlined circle and reaches the filled circle two columns to the right and two rows higher.">
+          <figcaption class="hero-legend">
+            <span><i class="legend-start" aria-hidden="true"></i>Start</span>
+            <span><i class="legend-end" aria-hidden="true"></i>104 steps later</span>
+            <span class="hero-drift">Shift <b>(2, 2)</b></span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap motion section" id="motion" aria-labelledby="motion-title">
+      <div class="motion-copy">
+        <h2 id="motion-title">Walk one period.</h2>
+        <p>On white, turn right. On black, turn left. Flip the cell, then move one square in the new direction.</p>
+        <p>The starting board is the 14-cell seed used in the Lean proof. At step 104, the ant has advanced two squares along each axis and faces north again.</p>
+        <ul class="plot-key" aria-label="Diagram key">
+          <li><i class="key-black" aria-hidden="true"></i>Black cell</li>
+          <li><i class="key-trail" aria-hidden="true"></i>Path walked</li>
+          <li><i class="key-ant" aria-hidden="true"></i>Ant and heading</li>
+        </ul>
+      </div>
+      <div class="cycle-viewer">
+        <figure class="cycle-figure">
+          <div class="canvas-frame">
+            <img id="cycle-poster" src="assets/reference-seed.webp" width="960" height="760" alt="The finite reference seed at step zero. Fourteen cells are black, and the ant is at the origin facing north.">
+            <canvas id="cycle-canvas" width="960" height="760" role="img" aria-label="The evolving grid and trajectory of the reference ant" hidden></canvas>
+          </div>
+          <figcaption class="ant-state">
+            <span>Position <b id="ant-position">(0, 0)</b></span>
+            <span>Facing <b id="ant-heading">north</b></span>
+            <span>Next turn <b id="ant-turn">right</b></span>
+          </figcaption>
+        </figure>
+        <div class="cycle-controls" id="cycle-controls" hidden>
+          <div class="cycle-scrubber">
+            <label for="cycle-step">Step</label>
+            <input id="cycle-step" type="range" min="0" max="104" value="0" step="1" aria-valuetext="Step 0 of 104">
+            <output id="step-display" for="cycle-step">0 / 104</output>
+          </div>
+          <div class="cycle-buttons">
+            <button id="play-cycle" class="button button-violet" type="button">Play</button>
+            <button id="back-step" class="button button-outline" type="button" disabled>Back</button>
+            <button id="next-step" class="button button-outline" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="meaning section" aria-labelledby="meaning-title">
+      <div class="wrap meaning-layout">
+        <figure class="blank-figure">
+          <img src="assets/blank-board.webp" width="1080" height="850" loading="lazy" alt="Paint after 15,600 steps from a blank board. The dense transient is at the upper right and the thin purple highway extends diagonally down and left.">
+          <figcaption>A blank-board run at step 15,600. Violet marks black cells visited after the certified highway checkpoint at step 12,080.</figcaption>
+        </figure>
+        <div class="meaning-copy">
+          <h2 id="meaning-title">What repeats?</h2>
+          <p>A <strong>translating period</strong> is a repeat of the ant’s motion. From any time at or after the onset, advancing <var>P</var> steps moves the ant by the same nonzero vector <var>v</var> and restores its heading.</p>
+          <div class="equations" aria-label="Position after P steps equals the current position plus v. Heading after P steps equals the current heading.">
+            <div>position(<i>t</i> + <i>P</i>) = position(<i>t</i>) + <i>v</i></div>
+            <div>heading(<i>t</i> + <i>P</i>) = heading(<i>t</i>)</div>
+          </div>
+          <p>The board can accumulate a wake. The theorem classifies the ant’s positions and headings from the stated onset, for arbitrary starting poses and finite initial black paint.</p>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/ShortestHighway/PhysicalScope.lean">How Lean identifies the blank-board highway</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap proof section" id="proof" aria-labelledby="proof-title">
+      <div class="proof-intro">
+        <h2 id="proof-title">From an infinite grid<br class="wide-only"> to a finite check.</h2>
+        <p>The proof assumes a translating period of at most 104 and turns that hypothesis into a finite set of possible colour sequences. Lean verifies the reduction and uses the resulting cases to prove the minimum and classify equality.</p>
+      </div>
+      <ol class="proof-steps">
+        <li>
+          <strong class="proof-number">13</strong>
+          <h3>Admission levels</h3>
+          <p>Choose a boundary far ahead of the initial paint. A crossing count gives a boundary where the ant reaches depth 104 within its first 13 entries.</p>
+        </li>
+        <li>
+          <strong class="proof-number">1,986,469</strong>
+          <h3>Boundary states</h3>
+          <p>The certificate groups histories by the shapes they leave behind. Lean checks each return between those states and proves coverage of the histories in the reduction.</p>
+        </li>
+        <li>
+          <strong class="proof-number">205,594</strong>
+          <h3>Terminal words</h3>
+          <p>The final excursion gives 104 consecutive reads. Lean checks their compatibility with translation and identifies the standard highway at the minimum period.</p>
+        </li>
+      </ol>
+      <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/README.md">Read the proof outline and reproduction instructions</a>
+    </section>
+
+    <section class="lean section" id="lean" aria-labelledby="lean-title">
+      <div class="wrap lean-layout">
+        <div>
+          <h2 id="lean-title">Check the proof.</h2>
+          <p>The public theorem and its two corollaries depend only on Lean’s three standard logical axioms.</p>
+          <pre class="audit"><code><span>#print axioms</span>
+Highway.standard_highway_is_shortest
+
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+          <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/Audit.txt#L32">Read the exact axiom audit</a>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/tree/shortest-highway-v0.1.0/shortest_highway"><strong>Lean project</strong><span>Formal statements, proof code, and build instructions</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/releases/download/shortest-highway-v0.1.0/Shortest-Highway-Kernel-Certificate.zip"><strong>Complete certificate</strong><span>Generated Lean proof files · 321 MB ZIP</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/releases/download/shortest-highway-v0.1.0/Shortest-Highway-Kernel-Source.zip"><strong>Compact source bundle</strong><span>Includes certificate generators · 2.25 MB ZIP</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/LITERATURE.md"><strong>Literature and novelty</strong><span>Precedents, scope, and search methods</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Langton’s ant · The shortest highway</span>
+      <a href="https://github.com/imfinn/langton-two-black#two-black-cells-anywhere">Related result for two black cells</a>
+    </div>
+  </footer>
+</body>
+</html>
