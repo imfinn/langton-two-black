@@ -1,0 +1,2991 @@
+{
+  "as_of": "2026-11-28",
+  "item_format": [
+    "title or repository",
+    "identifier or URL"
+  ],
+  "scope": "Discovery searches. Each group includes duplicates, versions or low-relevance hits as originally returned. Inclusion is not endorsement or a full-text review. The Markdown report identifies the substantive primary sources.",
+  "results": {
+    "datacite-langton": {
+      "request": "https://api.datacite.org/dois?query=titles.title%3A%22Langton%27s+ant%22&page%5Bsize%5D=100",
+      "returned": 71,
+      "items": [
+        [
+          "Affine invariants and exact recurrence scales for Langton's ant on a torus",
+          "10.5281/zenodo.24489039"
+        ],
+        [
+          "Affine invariants and exact recurrence scales for Langton's ant on a torus",
+          "10.5281/zenodo.24489038"
+        ],
+        [
+          "The 22 boarding phases of the highway of Langton's ant",
+          "10.5281/zenodo.24226125"
+        ],
+        [
+          "The 22 boarding phases of the highway of Langton's ant",
+          "10.5281/zenodo.24224324"
+        ],
+        [
+          "The 22 boarding phases of the highway of Langton's ant",
+          "10.5281/zenodo.24224325"
+        ],
+        [
+          "Code and data: how Langton's ant absorbs a perturbation",
+          "10.5281/zenodo.24081811"
+        ],
+        [
+          "Code and data: how Langton's ant absorbs a perturbation",
+          "10.5281/zenodo.24081812"
+        ],
+        [
+          "How Langton's ant absorbs a perturbation: head-on merges, reconvergence gates and catch-up windows",
+          "10.5281/zenodo.23643413"
+        ],
+        [
+          "How Langton's ant absorbs a perturbation: head-on merges, reconvergence gates and catch-up windows",
+          "10.5281/zenodo.24082748"
+        ],
+        [
+          "Sparse Initial Conditions and the Trace Space of Langton's Ant",
+          "10.5281/zenodo.23838432"
+        ],
+        [
+          "Sparse Initial Conditions and the Trace Space of Langton's Ant",
+          "10.5281/zenodo.23844714"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23402413"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23844695"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23844688"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23402421"
+        ],
+        [
+          "Memory and Spatial Constraints on Eventual Translation in Langton's Ant",
+          "10.5281/zenodo.23844677"
+        ],
+        [
+          "Memory and Spatial Constraints on Eventual Translation in Langton's Ant",
+          "10.5281/zenodo.23665511"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "10.5281/zenodo.23844660"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "10.5281/zenodo.23665477"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "10.5281/zenodo.23844674"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "10.5281/zenodo.23665498"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "10.5281/zenodo.23665470"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "10.5281/zenodo.23844669"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23844652"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23341603"
+        ],
+        [
+          "Sparse Initial Conditions and the Trace Space of Langton's Ant",
+          "10.5281/zenodo.23838433"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23838427"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "10.5281/zenodo.23838424"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23819753"
+        ],
+        [
+          "Memory and Spatial Constraints on Eventual Translation in Langton's Ant",
+          "10.5281/zenodo.23819749"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23819745"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "10.5281/zenodo.23819737"
+        ],
+        [
+          "Four-Cell Ports and Composable Highway Scattering for Langton's Ant",
+          "10.5281/zenodo.23675974"
+        ],
+        [
+          "Finite-Memory Prediction and Remote Feedback in Langton's Ant",
+          "10.5281/zenodo.23675969"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "10.5281/zenodo.23675966"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "10.5281/zenodo.23675965"
+        ],
+        [
+          "Exact Escape Times of Langton's Ant in Four Rows",
+          "10.5281/zenodo.23675964"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23675963"
+        ],
+        [
+          "Four-Cell Ports and Composable Highway Scattering for Langton's Ant",
+          "10.5281/zenodo.23665526"
+        ],
+        [
+          "Finite-Memory Prediction and Remote Feedback in Langton's Ant",
+          "10.5281/zenodo.23665512"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "10.5281/zenodo.23665499"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "10.5281/zenodo.23665478"
+        ],
+        [
+          "Exact Escape Times of Langton's Ant in Four Rows",
+          "10.5281/zenodo.23665471"
+        ],
+        [
+          "Langton's ant on a solid bar: every bar at most four cells thick leads to the highway",
+          "10.5281/zenodo.23647565"
+        ],
+        [
+          "Langton's ant on a solid bar: every bar at most four cells thick leads to the highway",
+          "10.5281/zenodo.23647566"
+        ],
+        [
+          "Reading the Wake: Period Bounds and Inverse Synthesis for Langton's Ant",
+          "10.5281/zenodo.23402422"
+        ],
+        [
+          "Four Black Cells Force an Outgoing Highway: A Sharp Half-Plane Threshold for Langton's Ant",
+          "10.5281/zenodo.23402414"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23402379"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23401306"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "10.5281/zenodo.23341604"
+        ],
+        [
+          "Discrete Algorithmic Physics: The Langton's Ant Phase Transition as a Deterministic Physical Destiny",
+          "10.5281/zenodo.20261039"
+        ],
+        [
+          "Discrete Algorithmic Physics: The Langton's Ant Phase Transition as a Deterministic Physical Destiny",
+          "10.5281/zenodo.20261040"
+        ],
+        [
+          "Langton's ant: structural constraints, exact searches, and a Lean 4 formalization",
+          "10.5281/zenodo.21383491"
+        ],
+        [
+          "Langton's ant: structural constraints, exact searches, and a Lean 4 formalization",
+          "10.5281/zenodo.21381638"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "10.5281/zenodo.21716510"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "10.5281/zenodo.21381637"
+        ],
+        [
+          "Langton's ant: structural constraints, exact searches, and a Lean 4 formalization",
+          "10.5281/zenodo.21381733"
+        ],
+        [
+          "Supplementary Materials from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070353.v1"
+        ],
+        [
+          "Supplementary Materials from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070353"
+        ],
+        [
+          "Langton's ant as an elementary Turing machine",
+          "10.13140/rg.2.2.27556.19849"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "10.48550/arxiv.2506.10482"
+        ],
+        [
+          "Supplementary material from \"Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems\"",
+          "10.6084/m9.figshare.c.7819487"
+        ],
+        [
+          "Dataset from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070350.v1"
+        ],
+        [
+          "Dataset from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070350"
+        ],
+        [
+          "Supplementary material from \"Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems\"",
+          "10.6084/m9.figshare.c.7819487.v1"
+        ],
+        [
+          "Submission.zip from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070347"
+        ],
+        [
+          "Submission.zip from Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.6084/m9.figshare.29070347.v1"
+        ],
+        [
+          "How fast does Langton's ant move?",
+          "10.48550/arxiv.cond-mat/0004331"
+        ],
+        [
+          "Complexity of Langton's Ant",
+          "10.48550/arxiv.nlin/0306022"
+        ],
+        [
+          "Langton's Ant from the Ant's referential",
+          "10.48550/arxiv.1707.00255"
+        ],
+        [
+          "Dynamics of Langton's ant allowed to periodically go straight",
+          "10.48550/arxiv.1807.08789"
+        ]
+      ]
+    },
+    "datacite-classical": {
+      "request": "https://api.datacite.org/dois?query=titles.title%3A%22Langton+ant+highway%22&page%5Bsize%5D=100",
+      "returned": 3,
+      "items": [
+        [
+          "Uniqueness of the Classical Langton Ant Highway from Its Layer Profile",
+          "10.5281/zenodo.23675970"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway from Its Layer Profile",
+          "10.5281/zenodo.23665515"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway Under Its Standard Wake",
+          "10.5281/zenodo.23405441"
+        ]
+      ]
+    },
+    "datacite-highway": {
+      "request": "https://api.datacite.org/dois?query=titles.title%3A%22periodic+highways%22&page%5Bsize%5D=100",
+      "returned": 2,
+      "items": [
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "10.5281/zenodo.21716510"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "10.5281/zenodo.21381637"
+        ]
+      ]
+    },
+    "datacite-broad": {
+      "request": "https://api.datacite.org/dois?query=titles.title%3ALangton+AND+%28titles.title%3Ahighway%2A+OR+titles.title%3Aant%29&page%5Bsize%5D=200",
+      "returned": 11,
+      "items": [
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23838428"
+        ],
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23844704"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.22086967"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23844645"
+        ],
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23838429"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway from Its Layer Profile",
+          "10.5281/zenodo.23675970"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23675960"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway from Its Layer Profile",
+          "10.5281/zenodo.23665515"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway Under Its Standard Wake",
+          "10.5281/zenodo.23405441"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23341609"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.22086968"
+        ]
+      ]
+    },
+    "datacite-speed": {
+      "request": "https://api.datacite.org/dois?query=titles.title%3A%28highway+OR+highways%29+AND+descriptions.description%3A%28Langton%29&page%5Bsize%5D=200",
+      "returned": 17,
+      "items": [
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23838428"
+        ],
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23844704"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23402413"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23844695"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23402421"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23844688"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.22086967"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23844645"
+        ],
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "10.5281/zenodo.23838429"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23838427"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "10.5281/zenodo.23819753"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "10.5281/zenodo.23819745"
+        ],
+        [
+          "Four-Cell Ports and Composable Highway Scattering for Langton's Ant",
+          "10.5281/zenodo.23675974"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway from Its Layer Profile",
+          "10.5281/zenodo.23675970"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23675960"
+        ],
+        [
+          "Uniqueness of the Classical Langton Ant Highway Under Its Standard Wake",
+          "10.5281/zenodo.23405441"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "10.5281/zenodo.23341609"
+        ]
+      ]
+    },
+    "openalex-titles": {
+      "request": "https://api.openalex.org/works?filter=title.search%3Alangton+ant&per_page=200&select=id%2Ctitle%2Cdisplay_name%2Cpublication_date%2Cdoi%2Ccited_by_count%2Creferenced_works",
+      "returned": 50,
+      "items": [
+        [
+          "Complexity of Langton's ant",
+          "https://doi.org/10.1016/s0166-218x(00)00334-6"
+        ],
+        [
+          "Langton Ant",
+          "https://doi.org/10.1201/9781003734062-9"
+        ],
+        [
+          "A symbolic projection of Langton's Ant",
+          "https://doi.org/10.46298/dmtcs.2312"
+        ],
+        [
+          "Dynamical behavior and complexity of Langton's ant",
+          "https://doi.org/10.1002/cplx.1042"
+        ],
+        [
+          "Langton's Ant from the Ant's referential",
+          "https://doi.org/10.48550/arxiv.1707.00255"
+        ],
+        [
+          "How Fast Does Langton's Ant Move?",
+          "https://doi.org/10.1023/a:1026581213671"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "https://doi.org/10.48550/arxiv.2506.10482"
+        ],
+        [
+          "Thermodynamics of emergence: Langton's ant meets Boltzmann",
+          "https://doi.org/10.1109/alife.2011.5954660"
+        ],
+        [
+          "Langton’s Ant as an Elementary Turing Machine",
+          "https://doi.org/10.1007/978-3-031-04458-8_7"
+        ],
+        [
+          "Generalized Langton’s Ant: Dynamical Behavior and Complexity",
+          "https://doi.org/10.1007/3-540-44693-1_23"
+        ],
+        [
+          "NetLogo Tutorial Series: Langton's Ant",
+          "https://openalex.org/W2181622112"
+        ],
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23341603"
+        ],
+        [
+          "AntEater: When Arnold’s Cat Meets Langton’s Ant to Encrypt Images",
+          "https://doi.org/10.1109/access.2023.3319335"
+        ],
+        [
+          "Generalized Langton’s ant: dynamical behavior and complexity",
+          "https://openalex.org/W2567419023"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23402421"
+        ],
+        [
+          "Hardness of Approximation for Langton’s Ant on a Twisted Torus",
+          "https://doi.org/10.3390/a13120344"
+        ],
+        [
+          "Definition and Behavior of Langton's Ant in Three Dimensions",
+          "https://doi.org/10.25088/complexsystems.14.3.263"
+        ],
+        [
+          "A novel image encryption scheme using chaos and Langton’s Ant cellular automaton",
+          "https://doi.org/10.1007/s11071-014-1824-0"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23402413"
+        ],
+        [
+          "The 22 boarding phases of the highway of Langton's ant",
+          "https://doi.org/10.5281/zenodo.24224324"
+        ],
+        [
+          "How Random Is Spatiotemporal Chaos of Langton's Ant?1",
+          "https://doi.org/10.1515/jamsi-2015-0008"
+        ],
+        [
+          "Tracks emerging by forcing Langton's ant with binary sequences",
+          "https://doi.org/10.1002/cplx.20111"
+        ],
+        [
+          "Dynamics of Langton's ant allowed to periodically go straight",
+          "https://doi.org/10.48550/arxiv.1807.08789"
+        ],
+        [
+          "Code and data: how Langton's ant absorbs a perturbation",
+          "https://doi.org/10.5281/zenodo.24081811"
+        ],
+        [
+          "Memory and Spatial Constraints on Eventual Translation in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665511"
+        ],
+        [
+          "Sparse Initial Conditions and the Trace Space of Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23838432"
+        ],
+        [
+          "Stream cipher based on cellular automata controlled by Langton's Ant",
+          "https://doi.org/10.1109/cist65886.2025.11224269"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665498"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665477"
+        ],
+        [
+          "Affine invariants and exact recurrence scales for Langton's ant on a torus",
+          "https://doi.org/10.5281/zenodo.24489038"
+        ],
+        [
+          "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants",
+          "https://doi.org/10.5281/zenodo.23838430"
+        ],
+        [
+          "A Photoplethysmography Signal Encryption Approach Based on the Modular Derivative and Langton’s Ant",
+          "https://doi.org/10.1109/sipaim56729.2023.10373512"
+        ],
+        [
+          "Secure image encryption using a 4D chaotic system and Langton’s ant cellular automaton",
+          "https://doi.org/10.1038/s41598-025-25929-x"
+        ],
+        [
+          "Antplot: Visualising Long Binary Strings Using a Variation of Langton's Ant",
+          "https://doi.org/10.33774/coe-2022-2slpl"
+        ],
+        [
+          "Color Image Encryption Algorithm Based on a Chaotic Model Using the Modular Discrete Derivative and Langton’s Ant",
+          "https://doi.org/10.3390/math11102396"
+        ],
+        [
+          "Secure medical image encryption approach based on Langton's ant and jigsaw transform",
+          "https://doi.org/10.1117/12.2606294"
+        ],
+        [
+          "Discrete Algorithmic Physics: The Langton's Ant Phase Transition as a Deterministic Physical Destiny",
+          "https://doi.org/10.5281/zenodo.20261039"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665470"
+        ],
+        [
+          "Recognizing the Repeatable Configurations of Time-Reversible Generalized Langton’s Ant Is PSPACE-Hard",
+          "https://doi.org/10.3390/a4010001"
+        ],
+        [
+          "Enhancing Langton’s Ant Algorithm for Secure Message Encoding through Customizable Initial Conditions",
+          "https://doi.org/10.20469/ijtes.10.40005"
+        ],
+        [
+          "Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "https://doi.org/10.1098/rspa.2024.0985"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.5281/zenodo.21381637"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ],
+        [
+          "Langton's ant on a solid bar: every bar at most four cells thick leads to the highway",
+          "https://doi.org/10.5281/zenodo.23647565"
+        ],
+        [
+          "How Langton's ant absorbs a perturbation: head-on merges, reconvergence gates and catch-up windows",
+          "https://doi.org/10.5281/zenodo.23643413"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "https://doi.org/10.5281/zenodo.22086967"
+        ],
+        [
+          "Image Encryption and Decryption System through a Hybrid Approach Using the Jigsaw Transform and Langton’s Ant Applied to Retinal Fundus Images",
+          "https://doi.org/10.3390/axioms10030215"
+        ],
+        [
+          "A Novel Approach to Steganography Security: Embedding Encrypted Text in Color Images Using Langton’s Ant Cellular Automaton and Hybrid Chaotic Map",
+          "https://doi.org/10.1007/s42979-025-03881-x"
+        ],
+        [
+          "Cellular automaton: Elementary cellular automaton, Brian's Brain, Conway's Game of Life, Langton's ant, Rule 90, Rule 110, Rule 184, Codd's cellular automaton",
+          "https://openalex.org/W2561195535"
+        ],
+        [
+          "Behaviour of Multiple Generalized Langton\"s Ants",
+          "https://openalex.org/W1484081172"
+        ]
+      ]
+    },
+    "openalex-classical": {
+      "request": "https://api.openalex.org/works?search=Langton+ant+highway&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Cauthorships%2Ccited_by_count%2Creferenced_works%2Cprimary_location",
+      "returned": 100,
+      "items": [
+        [
+          "The 22 boarding phases of the highway of Langton's ant",
+          "https://doi.org/10.5281/zenodo.24224324"
+        ],
+        [
+          "Protected Highway Formation and Scattering in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23402413"
+        ],
+        [
+          "Wake Parity and Highway Rigidity in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23402421"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.5281/zenodo.21381637"
+        ],
+        [
+          "Langton's ant on a solid bar: every bar at most four cells thick leads to the highway",
+          "https://doi.org/10.5281/zenodo.23647565"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ],
+        [
+          "Every One-Black-Cell Langton Ant Reaches the Period-104 Highway: A Lean-Checked Proof",
+          "https://doi.org/10.5281/zenodo.22086967"
+        ],
+        [
+          "How Fast Does Langton's Ant Move?",
+          "https://doi.org/10.1023/a:1026581213671"
+        ],
+        [
+          "Complexity of Langton's ant",
+          "https://doi.org/10.1016/s0166-218x(00)00334-6"
+        ],
+        [
+          "Definition and Behavior of Langton's Ant in Three Dimensions",
+          "https://doi.org/10.25088/complexsystems.14.3.263"
+        ],
+        [
+          "Ants on the highway",
+          "https://doi.org/10.1007/s11047-025-10018-9"
+        ],
+        [
+          "Langton’s Ant as an Elementary Turing Machine",
+          "https://doi.org/10.1007/978-3-031-04458-8_7"
+        ],
+        [
+          "Langton Ant",
+          "https://doi.org/10.1201/9781003734062-9"
+        ],
+        [
+          "How Random Is Spatiotemporal Chaos of Langton's Ant?1",
+          "https://doi.org/10.1515/jamsi-2015-0008"
+        ],
+        [
+          "Dynamics of Langton's ant allowed to periodically go straight",
+          "https://doi.org/10.48550/arxiv.1807.08789"
+        ],
+        [
+          "When to Intervene: Predictive Memory in a Langton Highway",
+          "https://doi.org/10.5281/zenodo.23838428"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665470"
+        ],
+        [
+          "Langton's Ant from the Ant's referential",
+          "https://doi.org/10.48550/arxiv.1707.00255"
+        ],
+        [
+          "Code and data: how Langton's ant absorbs a perturbation",
+          "https://doi.org/10.5281/zenodo.24081811"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "https://doi.org/10.48550/arxiv.2506.10482"
+        ],
+        [
+          "Discrete Algorithmic Physics: The Langton's Ant Phase Transition as a Deterministic Physical Destiny",
+          "https://doi.org/10.5281/zenodo.20261039"
+        ],
+        [
+          "Hardness of Approximation for Langton’s Ant on a Twisted Torus",
+          "https://doi.org/10.3390/a13120344"
+        ],
+        [
+          "Sideways on the highways",
+          "https://doi.org/10.48550/arxiv.2505.05426"
+        ],
+        [
+          "How Langton's ant absorbs a perturbation: head-on merges, reconvergence gates and catch-up windows",
+          "https://doi.org/10.5281/zenodo.23643413"
+        ],
+        [
+          "Sparse Initial Conditions and the Trace Space of Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23838432"
+        ],
+        [
+          "Local Factor Rigidity and Mass–Defect Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665477"
+        ],
+        [
+          "Counting Defects: Semilinear Reachability and Resource Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665498"
+        ],
+        [
+          "Color Image Encryption Algorithm Based on a Chaotic Model Using the Modular Discrete Derivative and Langton’s Ant",
+          "https://doi.org/10.3390/math11102396"
+        ],
+        [
+          "Enhancing Langton’s Ant Algorithm for Secure Message Encoding through Customizable Initial Conditions",
+          "https://doi.org/10.20469/ijtes.10.40005"
+        ],
+        [
+          "NLS vs. Langton: Bypassing Chaotic Transients via Topological Constraints in Cellular Automata",
+          "https://doi.org/10.5281/zenodo.21761814"
+        ],
+        [
+          "Recognizing the Repeatable Configurations of Time-Reversible Generalized Langton’s Ant Is PSPACE-Hard",
+          "https://doi.org/10.3390/a4010001"
+        ],
+        [
+          "How Long Can The Escaping Ant Be Confined?",
+          "https://doi.org/10.4230/lipics.mfcs.2026.49"
+        ],
+        [
+          "Regularity as the Boundary of Observation: Probability, Time, and Reality from the Perspective of the Observer's Existence",
+          "https://doi.org/10.5281/zenodo.22885710"
+        ],
+        [
+          "A Study on Ant Behaviour",
+          "https://openalex.org/W7236990710"
+        ],
+        [
+          "Further travels with my ant",
+          "https://doi.org/10.48550/arxiv.math/9501233"
+        ],
+        [
+          "Combinatorial Ant Optimization and the Flowshop Problem",
+          "https://doi.org/10.34917/14279590"
+        ],
+        [
+          "A secure and efficient image encryption scheme based on chaotic systems and nonlinear transformations",
+          "https://doi.org/10.1038/s41598-025-15794-z"
+        ],
+        [
+          "Nontrivial Turmites are Turing-universal",
+          "https://doi.org/10.48550/arxiv.1702.05547"
+        ],
+        [
+          "大模型的小练习(四):朗顿蚂蚁的倒放门槛",
+          "https://doi.org/10.5281/zenodo.24583888"
+        ],
+        [
+          "On the Theory of Partial Difference Equations: From Numerical Methods to Language of Complexity",
+          "https://doi.org/10.20944/preprints202507.1221.v2"
+        ],
+        [
+          "Robustness of Multi-agent Models: The Example of Collaboration between Turmites with Synchronous and Asynchronous Updating",
+          "https://doi.org/10.25088/complexsystems.21.3.165"
+        ],
+        [
+          "On Goles’ universal machines: A computational point of view",
+          "https://doi.org/10.1016/j.tcs.2013.04.024"
+        ],
+        [
+          "Five barriers hindering country-centred planning and development in Australia",
+          "https://doi.org/10.1080/07293682.2026.2718387"
+        ],
+        [
+          "Modeling of Cellular Automata and Agent-Based Complex Systems",
+          "https://doi.org/10.34917/4332671"
+        ],
+        [
+          "An assessment of wildlife road casulties – the potential discrepancy between numbers counted and numbers killed",
+          "https://doi.org/10.5194/we-3-33-2002"
+        ],
+        [
+          "Evaluation of methods to reduce road mortality of red-sided garter snakes at Narcisse Wildlife Management Area",
+          "https://openalex.org/W2789471893"
+        ],
+        [
+          "TSGL A Thread Safe Graphics Library for Visualizing Parallelism",
+          "https://doi.org/10.1016/j.procs.2015.05.463"
+        ],
+        [
+          "Swarm Intelligence and cyber-physical systems: Concepts, challenges and future trends",
+          "https://doi.org/10.1016/j.swevo.2020.100762"
+        ],
+        [
+          "Causal sets from simple models of computation",
+          "https://doi.org/10.48550/arxiv.1004.3128"
+        ],
+        [
+          "Random and Deterministic Walks on Lattices",
+          "https://doi.org/10.1063/1.1900483"
+        ],
+        [
+          "Socio-economic analysis of edible insect species collectors and vendors in Nagaland, North-East India",
+          "https://doi.org/10.1163/23524588-20230082"
+        ],
+        [
+          "FACTORS AFFECTING BEAR AND UNGULATE MORTALITIES ALONG THE CANADIAN PACIFIC RAILROAD THROUGH BANFF AND YOHO NATIONAL PARKS",
+          "https://openalex.org/W2131936538"
+        ],
+        [
+          "Machinic Practice in Painting",
+          "https://openalex.org/W1480213331"
+        ],
+        [
+          "Linkages in the landscape : the role of corridors and connectivity in wildlife conservation",
+          "https://doi.org/10.2305/iucn.ch.2004.fr.1.en"
+        ],
+        [
+          "Equivalence of deterministic walks on regular lattices on the plane",
+          "https://doi.org/10.1016/j.physa.2016.08.077"
+        ],
+        [
+          "Clustering, Routing, Scheduling, and Challenges in Bio-Inspired Parameter Tuning of Vehicular Ad Hoc Networks for Environmental Sustainability",
+          "https://doi.org/10.3390/su15064767"
+        ],
+        [
+          "Propagation-Dispersion Equation",
+          "https://doi.org/10.1023/a:1026068718330"
+        ],
+        [
+          "Insect urban ecology : aphid interactions with natural enemies and mutualists",
+          "https://openalex.org/W2807654721"
+        ],
+        [
+          "Optical free space extreme learning machine for the implementation of emergent complex systems",
+          "https://doi.org/10.48550/arxiv.2609.00933"
+        ],
+        [
+          "Guiding the Self-Organization of Cyber-Physical Systems",
+          "https://doi.org/10.3389/frobt.2020.00041"
+        ],
+        [
+          "Terra Nullius and Boxing Crocodiles: Colonialism in the Kitsch",
+          "https://openalex.org/W3093066753"
+        ],
+        [
+          "The complexification of engineering",
+          "https://doi.org/10.1002/cplx.20395"
+        ],
+        [
+          "Town of Fremont. Annual reports of the selectmen, treasurer and all other officers and committees for the financial year ending December 31, 1950.",
+          "https://openalex.org/W3176394099"
+        ],
+        [
+          "Cellular Automata: Temporal Stochasticity and Computability",
+          "https://doi.org/10.48550/arxiv.2210.13971"
+        ],
+        [
+          "Ecological Effects of Roads Infrastructure on Herpetofauna: Understanding Biology and Increasing Communication",
+          "https://openalex.org/W2766068466"
+        ],
+        [
+          "Vegetated fauna overpass enhances habitat connectivity for forest dwelling herpetofauna",
+          "https://doi.org/10.1016/j.gecco.2015.07.002"
+        ],
+        [
+          "A New Three Dimensional Bivalent Hypercube",
+          "https://doi.org/10.14704/nq.2012.10.1.361"
+        ],
+        [
+          "“This land is me”: Indigenous Australian story-telling and ecological knowledge",
+          "https://doi.org/10.4000/elohi.592"
+        ],
+        [
+          "Lattice models of chiral random motion: A short review",
+          "https://doi.org/10.48550/arxiv.2611.32743"
+        ],
+        [
+          "Clustering of Life-Like Model Rules with Spatio- Temporal Patterns",
+          "https://doi.org/10.11606/d.55.2024.tde-22042025-165750"
+        ],
+        [
+          "Foundations of Artificial Intelligence and Effective Universal Induction",
+          "https://doi.org/10.1007/978-3-030-54173-6_3"
+        ],
+        [
+          "The New AI",
+          "https://doi.org/10.7551/mitpress/7500.003.0012"
+        ],
+        [
+          "The impact of the built environment on health behaviours and disease transmission in social systems",
+          "https://doi.org/10.1098/rstb.2017.0245"
+        ],
+        [
+          "Town of Fremont. Annual reports of the selectmen, treasurer and all other officers and committees for the financial year ending December 31, 1954.",
+          "https://openalex.org/W3170817360"
+        ],
+        [
+          "Vital Networks: The Biological Turn in Computation, Communication, and Control",
+          "https://openalex.org/W2581243103"
+        ],
+        [
+          "Interaction and Intelligent Behavior.",
+          "https://doi.org/10.21236/ada290049"
+        ],
+        [
+          "Town of Fremont. Annual reports of the selectmen, treasurer and all other officers and committees for the financial year ending December 31, 1944.",
+          "https://openalex.org/W3166127446"
+        ],
+        [
+          "Filaments of crime: Informing policing via thresholded ridge estimation",
+          "https://doi.org/10.1016/j.dss.2021.113518"
+        ],
+        [
+          "Multi-Agent Fitness Functions For Evolutionary Architecture",
+          "https://doi.org/10.24382/4635"
+        ],
+        [
+          "A flâneur in the outback : walking and writing frontier in Central Australia",
+          "https://openalex.org/W2152389155"
+        ],
+        [
+          "Medical News.",
+          "https://doi.org/10.1016/s0140-6736(00)44735-5"
+        ],
+        [
+          "Annual reports of the town officers of the town of Greenland, New Hampshire, for the fiscal year ending December 31, 1982.",
+          "https://openalex.org/W3174909125"
+        ],
+        [
+          "Coordenação de times de robôs baseada em mapas descentralizados de feromônio repulsivo e regras locais de autômatos celulares",
+          "https://doi.org/10.14393/ufu.di.2019.325"
+        ],
+        [
+          "The Dover road : annals of an ancient turnpike",
+          "https://doi.org/10.5962/bhl.title.35937"
+        ],
+        [
+          null,
+          "https://doi.org/10.35515/zfa/asj.2122/200708"
+        ],
+        [
+          "A Survey of Collective Intelligence",
+          "https://openalex.org/W817920174"
+        ],
+        [
+          "Landscape genetics reveals unique and shared effects of urbanization for two sympatric pool‐breeding amphibians",
+          "https://doi.org/10.1002/ece3.5685"
+        ],
+        [
+          "Encouraging active transportation for children and finding sustainable solutions to school traffic problems in the District of West Vancouver : a case study of Gleneagles Elementary and West Bay Elementary : final report",
+          "https://doi.org/10.14288/1.0103560"
+        ],
+        [
+          "Explaining the spatial segregation of ethnic groups in an early industrial city: the case of Vyborg",
+          "https://doi.org/10.1093/llc/fqae017"
+        ],
+        [
+          "Investigations Into Web Science and the Concept of Web Life",
+          "https://openalex.org/W584136622"
+        ],
+        [
+          "Aboriginal creative writing: a survey to 1981",
+          "https://doi.org/10.22459/ah.06.2011.09"
+        ],
+        [
+          "Annual Report of the Municipal Officers of the Town of Carthage Year Ending December 31, 1999",
+          "https://openalex.org/W2915187486"
+        ],
+        [
+          "Social Construction",
+          "https://doi.org/10.4324/9781003008750-36"
+        ],
+        [
+          "Modelling and Decision Support for a Desertification Issue Using Cellular Automata Approach",
+          "https://doi.org/10.70675/dba5a47czba9fz4c5czb668z4e4d040d2e1b"
+        ],
+        [
+          "Canoeing Ancient Songlines",
+          "https://openalex.org/W7133467042"
+        ],
+        [
+          "The road to Townsville's early success: the engendered cultural landscape of Hervey Range and the community 'at its foot'",
+          "https://doi.org/10.25903/zbc9-a159"
+        ],
+        [
+          "EVALUATION OF RHEOLOGICAL PROPERTIES OF ASPHALT BINDERS FOR PAVEMENT DESIGN APPLICATIONS",
+          "https://openalex.org/W2295929646"
+        ],
+        [
+          "Bessie Boston dahlias : 1929 [catalog] /",
+          "https://doi.org/10.5962/bhl.title.143755"
+        ],
+        [
+          "Removal technologies of microplastics in soil and water environments: review on sources, ecotoxicity, and removal technologies",
+          "https://doi.org/10.1186/s13765-024-00957-9"
+        ],
+        [
+          "Bats in a Modified Suburban Landscape",
+          "https://openalex.org/W7160682832"
+        ]
+      ]
+    },
+    "crossref-exact": {
+      "request": "https://api.crossref.org/works?query.title=Langton%27s+ant&rows=100&select=DOI%2Ctitle%2Cauthor%2Cpublished",
+      "returned": 100,
+      "items": [
+        [
+          "Langton Ant",
+          "10.1201/9781003734062-9"
+        ],
+        [
+          "Langton",
+          "10.1017/cbo9781139566742.012"
+        ],
+        [
+          "Langton, Rae",
+          "10.1007/978-94-007-6730-0_276-3"
+        ],
+        [
+          "Langton, Walter",
+          "10.1093/ref:odnb/16046"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1007/978-1-4020-9729-4_297"
+        ],
+        [
+          "Langton, Thomas",
+          "10.1093/ref:odnb/16045"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1515/ebr.langtonstephen"
+        ],
+        [
+          "Langton, Thomas",
+          "10.1093/ref:odnb/57577"
+        ],
+        [
+          "Langton, John",
+          "10.1093/ref:odnb/16041"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1002/9781119009924.eopr0434"
+        ],
+        [
+          "Stephan Langton",
+          "10.1163/2405-8262_rgg4_sim_025761"
+        ],
+        [
+          "Langton Hall",
+          "10.17658/girtin/tg1028"
+        ],
+        [
+          "Langton, Anne",
+          "10.1093/ref:odnb/54889"
+        ],
+        [
+          "Stephen Langton",
+          "10.1163/1877-5888_rpp_sim_025761"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1093/ref:odnb/16044"
+        ],
+        [
+          "Barnard, J. Langton",
+          "10.1093/benz/9780199773787.article.b00012050"
+        ],
+        [
+          "MALCOLM LANGTON HEPBURN",
+          "10.1136/bjo.26.7.332"
+        ],
+        [
+          "Stephen Langton:",
+          "10.2307/jj.43336800.7"
+        ],
+        [
+          "Langton, Ivy",
+          "10.1093/benz/9780199773787.article.b00104246"
+        ],
+        [
+          "Stephen Langton",
+          "10.1007/springerreference_187896"
+        ],
+        [
+          "Langton, Christopher",
+          "10.1093/ref:odnb/16039"
+        ],
+        [
+          "Langton, Zachary",
+          "10.1093/ref:odnb/16048"
+        ],
+        [
+          "Stephen Langton",
+          "10.1093/nq/s7-x.257.432c"
+        ],
+        [
+          "Stephen Langton",
+          "10.2307/1838570"
+        ],
+        [
+          "Langton, Rae",
+          "10.1007/978-94-007-6519-1_276"
+        ],
+        [
+          "Langton, William",
+          "10.1093/ref:odnb/16047"
+        ],
+        [
+          "Langton, Simon",
+          "10.1093/ref:odnb/16043"
+        ],
+        [
+          "Langton, John",
+          "10.1093/ref:odnb/16040"
+        ],
+        [
+          "240.1. W. 24 Oct. '70. Bennet Langton (Langton). Fettercairn.—",
+          "10.1093/oseo/instance.00046793"
+        ],
+        [
+          "Langton, Berenice",
+          "10.1093/benz/9780199773787.article.b00104245"
+        ],
+        [
+          "Stephen Langton",
+          "10.1163/ej.9789004118614.i-551.12"
+        ],
+        [
+          "Stephen Langton",
+          "10.1007/978-1-4020-9729-4_473"
+        ],
+        [
+          "Rae Langton",
+          "10.5040/9798216498636.ch06"
+        ],
+        [
+          "Stephen Langton",
+          "10.1007/978-94-024-1665-7_473"
+        ],
+        [
+          "Rae Langton",
+          "10.5771/9780739166567-85"
+        ],
+        [
+          "Langton, Robert",
+          "10.1093/ref:odnb/16042"
+        ],
+        [
+          "Langton, Rae",
+          "10.1007/978-94-007-6730-0_276-1"
+        ],
+        [
+          "Langton, Jimmy",
+          "10.3318/dib.004673.v1"
+        ],
+        [
+          "Langton, Bennet",
+          "10.1093/ref:odnb/16038"
+        ],
+        [
+          "Catherine Langton",
+          "10.4324/9781315015637-113"
+        ],
+        [
+          "Stephen Langton",
+          "10.1177/0040571x2801709805"
+        ],
+        [
+          "Langton, Rae",
+          "10.1007/978-94-007-6730-0_276-2"
+        ],
+        [
+          "Langton (N.R.)",
+          "10.1017/cbo9781139566759.011"
+        ],
+        [
+          "LANGTON v. SYME",
+          "10.25291/vr/3-vlr-l-30"
+        ],
+        [
+          "Gregory, Richard Langton",
+          "10.1093/ref:odnb/102783"
+        ],
+        [
+          "The Langton Riser",
+          "10.1243/pime_conf_1969_184_255_02"
+        ],
+        [
+          "R. Langton Douglas",
+          "10.1080/15436322.1952.10795577"
+        ],
+        [
+          "JOHN LANGTON, F.R.C.S",
+          "10.1136/bmj.2.2595.918"
+        ],
+        [
+          "Langton Matravers, Dorset",
+          "10.1080/0005576x.1930.11750179"
+        ],
+        [
+          "The Langton Connection",
+          "10.2307/j.ctv1nj34nh.11"
+        ],
+        [
+          "FREDERICK WILLIAM LANGTON",
+          "10.5694/j.1326-5377.1934.tb42838.x"
+        ],
+        [
+          "Richard Langton Gregory",
+          "10.1016/s0140-6736(02)08646-4"
+        ],
+        [
+          "WILLIAM DIGAN LANGTON",
+          "10.5694/j.1326-5377.1929.tb16202.x"
+        ],
+        [
+          "Rae Langton interview",
+          "10.5840/tpm20156813"
+        ],
+        [
+          "Langton Family Tree",
+          "10.3138/9781442688162-006"
+        ],
+        [
+          "Montgomery, Hugh Edmund Langton",
+          "10.3318/dib.005902.v1"
+        ],
+        [
+          "Massingberd, Emily Caroline Langton",
+          "10.1093/ref:odnb/53060"
+        ],
+        [
+          "Sanford, John Langton",
+          "10.1093/ref:odnb/24655"
+        ],
+        [
+          "The Langton Clinic",
+          "10.5694/j.1326-5377.1979.tb117810.x"
+        ],
+        [
+          "Douglas, Robert Langton",
+          "10.1093/gao/9781884446054.article.t023495"
+        ],
+        [
+          "Douglas, Robert Langton",
+          "10.5040/9781350924390.105267"
+        ],
+        [
+          "Leslie Lancelot Langton",
+          "10.1049/jiee-3.1961.0362"
+        ],
+        [
+          "Bennet Langton (1737–1801)",
+          "10.1093/nq/cc.apr.178c"
+        ],
+        [
+          "EPISTOLA AD ST. LANGTON",
+          "10.1017/cbo9781139163378.009"
+        ],
+        [
+          "Langton, Sir George Philip",
+          "10.1093/ref:odnb/34405"
+        ],
+        [
+          "Stephan Langton (gest. 1228)",
+          "10.1515/tre.32_157_19"
+        ],
+        [
+          "Stephen Langton, Quaestiones Theologiae",
+          "10.2307/jj.43449766"
+        ],
+        [
+          "Langton, Thomas (d 1501)",
+          "10.1093/odnb/9780192683120.013.16045"
+        ],
+        [
+          "Langton, Walter (d 1321)",
+          "10.1093/odnb/9780192683120.013.16046"
+        ],
+        [
+          "La prédication d’Étienne Langton",
+          "10.4000/books.irht.932"
+        ],
+        [
+          "The Langton Usernet survey",
+          "10.1016/0140-3664(84)90039-2"
+        ],
+        [
+          "Sisters of Bennet Langton",
+          "10.1093/nq/s11-xii.305.342e"
+        ],
+        [
+          "70. Tu. 6 May '55. Bennet Langton (Langton). Address: To Bennet Langton Junr Esqr at Langton near Spilsby Lincolnshire. Postmark: 6 MA. Fettercairn.—Boswell 1793, ii. 13 (Hill i. 288).",
+          "10.1093/oseo/instance.00046562"
+        ],
+        [
+          "Langton, Robert (d 1524)",
+          "10.1093/odnb/9780192683120.013.16042"
+        ],
+        [
+          "Doctor Bennet Langton [langtbenne004097]",
+          "10.13051/ee:bio/langtbenne004097"
+        ],
+        [
+          "Langton, Bennet (1737–1801)",
+          "10.1093/odnb/9780192683120.013.16038"
+        ],
+        [
+          "Langton, John (fl 1390)",
+          "10.1093/odnb/9780192683120.013.16041"
+        ],
+        [
+          "Sisters of Bennet Langton",
+          "10.1093/nq/s11-xii.307.391a"
+        ],
+        [
+          "Langton, William (1803–1881)",
+          "10.1093/odnb/9780192683120.013.16047"
+        ],
+        [
+          "Iron Dagger, East Langton",
+          "10.9750/psas.001.73.74"
+        ],
+        [
+          "Langton, Simon (d 1248)",
+          "10.1093/odnb/9780192683120.013.16043"
+        ],
+        [
+          "Langton, Stephen (d 1228)",
+          "10.1093/odnb/9780192683120.013.16044"
+        ],
+        [
+          "<i>The Cat in Ancient Egypt</i>. By N. Langton and B. Langton.",
+          "10.2307/499312"
+        ],
+        [
+          "Langton, Zachary (1698–1786)",
+          "10.1093/odnb/9780192683120.013.16048"
+        ],
+        [
+          "The Pilgrimage of Robert Langton",
+          "10.1093/nq/cxlviii.feb07.107b"
+        ],
+        [
+          "526.1. M. 7 July '77. Bennet Langton. Address: To Mr Langton. Fettercairn.—",
+          "10.1093/oseo/instance.00050328"
+        ],
+        [
+          "RICHARD LANGTON GREGORY (1923–2010)",
+          "10.5406/amerjpsyc.123.4.0481"
+        ],
+        [
+          "TC TO JOHN LANGTON SANFORD",
+          "10.1215/lt-18451204-tc-jls-01"
+        ],
+        [
+          "TC TO JOHN LANGTON SANFORD",
+          "10.1215/lt-18560411-tc-jls-01"
+        ],
+        [
+          "STEPHEN LANGTON (c. 1168–1228)",
+          "10.1016/b978-1-4831-9668-8.50012-8"
+        ],
+        [
+          "Walter Langton and his Family.",
+          "10.1484/j.nms.3.192"
+        ],
+        [
+          "The woe waters of Langton",
+          "10.1093/nq/s11-i.24.468l"
+        ],
+        [
+          "25. Stephan Langton (f 1228)",
+          "10.1515/9783110820188-029"
+        ],
+        [
+          "Bennet Langton To Charlotte Lennox",
+          "10.5040/9781611489156.ch85"
+        ],
+        [
+          "135. Sa. 18 Oct. '60. Bennet Langton (Langton). Address: To Bennet Langton Junr. Esqr. at Langton near Spilsby Lincolnshire. Postmark: 20⟨?⟩. Fettercairn.—Boswell 1793, ii. 621 (Hill i. 357).",
+          "10.1093/oseo/instance.00046646"
+        ],
+        [
+          "The Dispute with John Langton",
+          "10.1017/cbo9780511707155.005"
+        ],
+        [
+          "Stephen Langton, Archbishop of Canterbury",
+          "10.1484/m.bhcma-eb.3.4383"
+        ],
+        [
+          "Greek Letter of BENNET LANGTON",
+          "10.1017/cbo9781139566124.061"
+        ],
+        [
+          "268. Th. 29 Aug. '71. Bennet Langton (Langton). Address: To Benet Langton Esq., at Langton near Spilsby Lincolnshire. Postmark: 29 AV. Fettercairn.—Boswell 1793, ii. 630 (Hill ii. 142).",
+          "10.1093/oseo/instance.00046833"
+        ],
+        [
+          "The Whistle Blower,  Langton, 1986",
+          "10.5040/9781978729131.ch-7"
+        ]
+      ]
+    },
+    "crossref-classical": {
+      "request": "https://api.crossref.org/works?query.bibliographic=Langton+ant+highway&rows=120&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Clink%2CURL",
+      "returned": 120,
+      "items": [
+        [
+          "Langton Ant",
+          "10.1201/9781003734062-9"
+        ],
+        [
+          "Optimizing 3d Highway Alignment: A Bi-Level Modified Motion Planning and Exploring and Exploiting Ant Colony Approach",
+          "10.2139/ssrn.5194321"
+        ],
+        [
+          "Langton, Berenice",
+          "10.1093/benz/9780199773787.article.b00104245"
+        ],
+        [
+          "THE PILGRIMAGE OF ROBERT LANGTON",
+          "10.4159/harvard.9780674430129.c2"
+        ],
+        [
+          "Barnard, J. Langton",
+          "10.1093/benz/9780199773787.article.b00012050"
+        ],
+        [
+          "Langton, Ivy",
+          "10.1093/benz/9780199773787.article.b00104246"
+        ],
+        [
+          "Douglas, Robert Langton",
+          "10.1093/gao/9781884446054.article.t023495"
+        ],
+        [
+          "Parker, Dr Becky, (born 24 Oct. 1960), Director, Langton Star Centre, Simon Langton Grammar School for Boys, Canterbury, since 2008",
+          "10.1093/ww/9780199540884.013.u258721"
+        ],
+        [
+          "Stephen Langton: Quaestiones Theologiae: Liber I",
+          "10.2307/jj.43449771"
+        ],
+        [
+          "Earthwork optimization system for sustainable highway construction",
+          "10.3233/978-1-61499-599-9-121"
+        ],
+        [
+          "Traffic Flow Prediction Using SVR-Ant Colony Optimization: A Practical Case of Tehran Highway",
+          "10.1109/icpea51500.2021.9417845"
+        ],
+        [
+          "Stephen Langton, Quaestiones Theologiae",
+          "10.2307/jj.43449766"
+        ],
+        [
+          "Langton, Bennet (1737–1801)",
+          "10.1093/odnb/9780192683120.013.16038"
+        ],
+        [
+          "Langton, Bennet, (1870–20 Sept. 1955)",
+          "10.1093/ww/9780199540884.013.u239640"
+        ],
+        [
+          "Langton, Walter (d 1321)",
+          "10.1093/odnb/9780192683120.013.16046"
+        ],
+        [
+          "Stephen Langton, Quaestiones Theologiae: Liber III Volume 1",
+          "10.2307/jj.43449772"
+        ],
+        [
+          "Langton, Robert (d 1524)",
+          "10.1093/odnb/9780192683120.013.16042"
+        ],
+        [
+          "Langton, William (1803–1881)",
+          "10.1093/odnb/9780192683120.013.16047"
+        ],
+        [
+          "Langton Family Tree",
+          "10.3138/9781442688162-006"
+        ],
+        [
+          "Stephen Langton",
+          "10.1007/springerreference_187896"
+        ],
+        [
+          "Langton, Thomas (d 1501)",
+          "10.1093/odnb/9780192683120.013.16045"
+        ],
+        [
+          "Langton, Simon (d 1248)",
+          "10.1093/odnb/9780192683120.013.16043"
+        ],
+        [
+          "Langton, Stephen (d 1228)",
+          "10.1093/odnb/9780192683120.013.16044"
+        ],
+        [
+          "Langton, Zachary (1698–1786)",
+          "10.1093/odnb/9780192683120.013.16048"
+        ],
+        [
+          "On the Application of Ant Colony Neural Network for the Highway Traffic Safety Facilities System",
+          "10.4028/www.scientific.net/amr.989-994.2675"
+        ],
+        [
+          "Langton, Christopher, M.D. (1521–1578)",
+          "10.1093/odnb/9780192683120.013.16039"
+        ],
+        [
+          "Langton, John, (died 11 Sept. 1910), Consulting Surgeon",
+          "10.1093/ww/9780199540884.013.u187992"
+        ],
+        [
+          "Sanford, John Langton (1824–1877)",
+          "10.1093/odnb/9780192683120.013.24655"
+        ],
+        [
+          "Langton, John de (d 1337)",
+          "10.1093/odnb/9780192683120.013.16040"
+        ],
+        [
+          "LOST Highway: A Multiple-Lane Ant-Trail Algorithm to Reduce Congestion in Large-Population Multi-robot Systems",
+          "10.1109/crv.2017.24"
+        ],
+        [
+          "Early Days in Upper Canada: Letters of John Langton",
+          "10.2307/1782196"
+        ],
+        [
+          "Langton, John (fl 1390)",
+          "10.1093/odnb/9780192683120.013.16041"
+        ],
+        [
+          "Application of K-means Algorithm Based on Ant Clustering Algorithm in Macroscopic Planning of Highway Transportation Hub",
+          "10.1109/isitae.2007.4409331"
+        ],
+        [
+          "Why the Black Lives Matter protests must continue: an urgent appeal by Marcia Langton",
+          "10.64628/aa.rtejkknxk"
+        ],
+        [
+          "Stephen Langton",
+          "10.1163/1877-5888_rpp_sim_025761"
+        ],
+        [
+          "Russian Grouting Experience",
+          "10.2172/803388"
+        ],
+        [
+          "Langton, Sir George Philip (1881–1942)",
+          "10.1093/odnb/9780192683120.013.34405"
+        ],
+        [
+          "Stephan Langton",
+          "10.1163/2405-8262_rgg4_sim_025761"
+        ],
+        [
+          "Applicability of Genetic and Ant Algorithms in Highway Alignment and Rail Transit Station Location Optimization",
+          "10.4018/joris.2012010102"
+        ],
+        [
+          "PUREX Waste Stabilization",
+          "10.2172/807930"
+        ],
+        [
+          "Exploring and exploiting ant colony optimization algorithm for vertical highway alignment development",
+          "10.1111/mice.12814"
+        ],
+        [
+          "Artificial Life",
+          "10.4324/9780429032769"
+        ],
+        [
+          "135. Sa. 18 Oct. '60. Bennet Langton (Langton). Address: To Bennet Langton Junr. Esqr. at Langton near Spilsby Lincolnshire. Postmark: 20⟨?⟩. Fettercairn.—Boswell 1793, ii. 621 (Hill i. 357).",
+          "10.1093/oseo/instance.00046646"
+        ],
+        [
+          "268. Th. 29 Aug. '71. Bennet Langton (Langton). Address: To Benet Langton Esq., at Langton near Spilsby Lincolnshire. Postmark: 29 AV. Fettercairn.—Boswell 1793, ii. 630 (Hill ii. 142).",
+          "10.1093/oseo/instance.00046833"
+        ],
+        [
+          "Saltstone Clean Cap Formulation",
+          "10.2172/890170"
+        ],
+        [
+          "Environmental influences on soybean seed quality",
+          "10.14264/bce9176"
+        ],
+        [
+          "183. Sa. 10 May '66. Bennet Langton (Langton). Address: To Bennet Langton Junior Esq. at Langton near Spilsby Lincolnshire. Postmark: 10 MA. Fettercairn.—Boswell 1793, ii. 624 (Hill ii. 17).",
+          "10.1093/oseo/instance.00046708"
+        ],
+        [
+          "70. Tu. 6 May '55. Bennet Langton (Langton). Address: To Bennet Langton Junr Esqr at Langton near Spilsby Lincolnshire. Postmark: 6 MA. Fettercairn.—Boswell 1793, ii. 13 (Hill i. 288).",
+          "10.1093/oseo/instance.00046562"
+        ],
+        [
+          "Red Imported Fire Ant (Hymenoptera: Formicidae) Populations in Texas Highway Rights-of-Way and Adjacent Pastures",
+          "10.1603/0046-225x-30.2.267"
+        ],
+        [
+          "Kantian Humility",
+          "10.1093/0199243174.001.0001"
+        ],
+        [
+          "Walsh, Langton Prendergast, (29 Feb. 1856–17 March 1927), JP",
+          "10.1093/ww/9780199540884.013.u204291"
+        ],
+        [
+          "Langton",
+          "10.1017/cbo9781139566742.012"
+        ],
+        [
+          "Kapitel VIII. Langton In Rom 1215-1218",
+          "10.1163/ej.9789004176805.i-478.34"
+        ],
+        [
+          "182. Sa. 8 (misdated 9) Mar. '66. Bennet Langton (Langton). Address: To Bennet Langton Esq Junr. at Langton near Spilsby Lincolnshire. Postmark: 8 MR. Fettercairn.—Boswell 1793, ii. 623 (Hill ii. 16).",
+          "10.1093/oseo/instance.00046707"
+        ],
+        [
+          "Antibiotic strategies for eradicating Pseudomonas aeruginosa in people with cystic fibrosis",
+          "10.1002/14651858.cd004197.pub4"
+        ],
+        [
+          "Book review of Artificial Life (Christopher G. Langton, ed.), Artificial Life II (Christopher G. Langton, Charles Taylor, J. Doyne Farmer, Steen Rasmussen, eds.), and Artificial Life II: Video Proceedings (Christopher G. Langton, ed.)",
+          "10.7551/mitpress/2026.003.0022"
+        ],
+        [
+          "Gore-Langton, Hon. Henry Powell, (1854–13 Aug. 1913), JP",
+          "10.1093/ww/9780199540884.013.u186467"
+        ],
+        [
+          "PUREX Organic Waste Solidification",
+          "10.2172/805854"
+        ],
+        [
+          "Douglas, Capt. Robert Langton, (1864–14 Aug. 1951), art expert",
+          "10.1093/ww/9780199540884.013.u236680"
+        ],
+        [
+          "Rae Langton",
+          "10.5040/9798216498636.ch06"
+        ],
+        [
+          "116. Th. 21 Sept. '58. Bennet Langton (Langton). Address: To Bennet Langton Esqr at Trinity College Oxon. (Redirected to Langton Near Spilsby Lincolnshire.) Postmarks: 21 SE and illegible. Fettercairn.—Boswell 1793, ii. 619 (Hill i. 338).",
+          "10.1093/oseo/instance.00046620"
+        ],
+        [
+          "Kapitel XII. Langton Im Zentrum Des Regentschaftsrates 1223-1226",
+          "10.1163/ej.9789004176805.i-478.54"
+        ],
+        [
+          "Langton (N.R.)",
+          "10.1017/cbo9781139566759.011"
+        ],
+        [
+          "Antibiotic strategies for eradicating Pseudomonas aeruginosa in people with cystic fibrosis",
+          "10.1002/14651858.cd004197.pub3"
+        ],
+        [
+          "Grommets (ventilation tubes) for recurrent acute otitis media in children",
+          "10.1002/14651858.cd004741"
+        ],
+        [
+          "Lapide, Pinchas",
+          "10.1515/ebr.lapidepinchas"
+        ],
+        [
+          "Kapitel XI. Langton Als Vermittler. Die Jahre 1220 Bis 1223",
+          "10.1163/ej.9789004176805.i-478.48"
+        ],
+        [
+          "TORPEDO-CF",
+          "10.1186/isrctn02734162"
+        ],
+        [
+          "Klausner, Joseph",
+          "10.1515/ebr.klausnerjoseph"
+        ],
+        [
+          "Multi-objective Cost Optimization of Highway Engineering Based on Ant Colony Algorithm",
+          "10.1007/978-981-99-2287-1_43"
+        ],
+        [
+          "358. Tu. 5 July '74. Bennet Langton (Langton). Address (in Thrale's hand): To Bennet Langton Esqr at Langton near Horncastle Lincolnshire (corrected in another hand to Spilsby). Fettercairn.—Boswell 1793, ii. 631 (Hill ii. 280).",
+          "10.1093/oseo/instance.00046991"
+        ],
+        [
+          "INTRODUCTION",
+          "10.4159/harvard.9780674430129.intro"
+        ],
+        [
+          "Artificial Life",
+          "10.7551/mitpress/1427.001.0001"
+        ],
+        [
+          "Effect of a highway on ant (Hymenoptera: Formicidae) species composition and abundance, with a recommendation for roadside verge width",
+          "10.1023/a:1018355328197"
+        ],
+        [
+          "Warren, Rear-Admiral Guy Langton, (13 Feb. 1888–11 Jan. 1961)",
+          "10.1093/ww/9780199540884.013.u55273"
+        ],
+        [
+          "Characterization of Fernald Silo 3 Waste",
+          "10.2172/777135"
+        ],
+        [
+          "Kapitel XV. Langton Und Die Temporalia Der Kirche Von Canterbury 1213-1228",
+          "10.1163/ej.9789004176805.i-478.63"
+        ],
+        [
+          "Introduction",
+          "10.1093/0199243174.003.0001"
+        ],
+        [
+          "Birley, Mrs Percy Langton, (7 Aug. 1875–30 Aug. 1956), JP",
+          "10.1093/ww/9780199540884.013.u234777"
+        ],
+        [
+          "NOTE",
+          "10.4159/harvard.9780674430129.c1"
+        ],
+        [
+          "Étienne Langton, commentateur des Proverbes",
+          "10.1484/m.bhcma-eb.3.4388"
+        ],
+        [
+          "SALTSTONE MATRIX CHARACTERIZATION AND STADIUM SIMULATION RESULTS",
+          "10.2172/964995"
+        ],
+        [
+          "Aqueous Zinc Bromide Waste Solidification",
+          "10.2172/799460"
+        ],
+        [
+          "Langton, Jimmy",
+          "10.3318/dib.004673.v1"
+        ],
+        [
+          "Brackenbury, Col Henry Langton, (26 April 1868–28 April 1920), JP",
+          "10.1093/ww/9780199540884.013.u193825"
+        ],
+        [
+          "17001, 1843-05-03, LANGTON (Skinner)",
+          "10.1163/2210-7886_asc-17001"
+        ],
+        [
+          "NOTES",
+          "10.4159/harvard.9780674430129.c3"
+        ],
+        [
+          "Selected Sermons of Stephen Langton",
+          "10.1163/9789004621305"
+        ],
+        [
+          "Stephen Langton, Archbishop of Canterbury",
+          "10.1484/m.bhcma-eb.3.4383"
+        ],
+        [
+          "Douglas, Robert Langton",
+          "10.5040/9781350924390.105267"
+        ],
+        [
+          "Spoonriver Cookbook",
+          "10.5749/9780816680344"
+        ],
+        [
+          "117. Tu. 9 Jan. '58 (i.e. '59). Bennet Langton (Langton). Address: To Bennet Langton Esqr at Langton in Lincolnshire. (‘Missent to Lincoln’.) Postmark: 9 IA. Fettercairn.—Boswell 1793, ii. 615, 1799, i. 287—misplaced s.a. 1758, as Hill showed (Hill i. 324).",
+          "10.1093/oseo/instance.00046622"
+        ],
+        [
+          "Evolution",
+          "10.1515/ejcro.18314361"
+        ],
+        [
+          "Temple-Gore-Langton, Hon. Chandos Graham, (8 Sept. 1873–19 Aug. 1921)",
+          "10.1093/ww/9780199540884.013.u203698"
+        ],
+        [
+          "Introducing Ant",
+          "10.1007/978-1-4302-0092-5_1"
+        ],
+        [
+          "Atheism",
+          "10.1515/ejcro.11557829"
+        ],
+        [
+          "Frontmatter",
+          "10.4159/harvard.9780674430129.fm"
+        ],
+        [
+          "Three Kantian Theses",
+          "10.1093/0199243174.003.0003"
+        ],
+        [
+          "Iliffe, 2nd Baron, (Edward Langton Iliffe) (25 Jan. 1908–15 Feb. 1996)",
+          "10.1093/ww/9780199540884.013.u179444"
+        ],
+        [
+          "Paul",
+          "10.1515/ejcro.4415465"
+        ],
+        [
+          "<i>The Cat in Ancient Egypt</i>. By N. Langton and B. Langton.",
+          "10.2307/499312"
+        ],
+        [
+          "Kapitel II. Langton Als Magister Der Theologie In Paris Ca. 1170-1206",
+          "10.1163/ej.9789004176805.i-478.10"
+        ],
+        [
+          "Kapitel XIV. Langton Als Erzbischof In Seiner Erzdiözese Und Provinz Canterbury 1225-1228",
+          "10.1163/ej.9789004176805.i-478.60"
+        ],
+        [
+          "Using Ant",
+          "10.1007/978-1-4302-0092-5_3"
+        ],
+        [
+          "Stephan Langton (gest. 1228)",
+          "10.1515/tre.32_157_19"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1515/ebr.langtonstephen"
+        ],
+        [
+          "Pastorale et ecclésiologie dans la prédication d’Étienne Langton",
+          "10.1484/m.bhcma-eb.3.4394"
+        ],
+        [
+          "Research on the Impact of Ant Colony Algorithm Optimization Based on Highway Enterprise Operation Data on Cost Control of Logistics Path Planning",
+          "10.7716/aem.v15i3.3129"
+        ],
+        [
+          "Feminism in Philosophy",
+          "10.1093/oxfordhb/9780199234769.003.0009"
+        ],
+        [
+          "Installing Ant",
+          "10.1007/978-1-4302-0092-5_2"
+        ],
+        [
+          "Extending Ant",
+          "10.1007/978-1-4302-0092-5_11"
+        ],
+        [
+          "Community Futures, Legal Architecture",
+          "10.4324/9780203123119"
+        ],
+        [
+          "Langton, Stephen",
+          "10.1007/978-1-4020-9729-4_297"
+        ],
+        [
+          "TANK 50 BATCH 0 SALTSTONE FORMULATION CONFIRMATION",
+          "10.2172/890537"
+        ],
+        [
+          "Gas Turbine Propulsion Systems",
+          "10.2514/4.868467"
+        ],
+        [
+          "Australian Indigenous Knowledge and Libraries",
+          "10.5130/978-0-9802840-1-0"
+        ],
+        [
+          "Theology",
+          "10.5040/9781849663311.ch-005"
+        ],
+        [
+          "Temple of Stowe, 9th Earl, (James Grenville Temple-Gore-Langton) (born 11 Sept. 1955)",
+          "10.1093/ww/9780199540884.013.u23799"
+        ],
+        [
+          "Montefiore, Claude Goldsmid",
+          "10.1515/ebr.montefioreclaudegoldsmid"
+        ],
+        [
+          "Realism or Idealism?",
+          "10.1093/0199243174.003.0011"
+        ]
+      ]
+    },
+    "semantic": {
+      "request": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%22Langton%E2%80%99s+ant%22+%7C+%22Langton%27s+ant%22&fields=title%2Cabstract%2CpublicationDate%2CexternalIds",
+      "returned": 60,
+      "items": [
+        [
+          "Generalized Langton's Ant: Dynamical Behavior and Complexity",
+          "10.1007/3-540-44693-1_23"
+        ],
+        [
+          "Generating pseudo-random numbers by combining two systems with complex behaviors",
+          "10.1016/j.jisa.2014.01.001"
+        ],
+        [
+          "Thermodynamics of emergence: Langton's ant meets Boltzmann",
+          "10.1109/ALIFE.2011.5954660"
+        ],
+        [
+          "AntEater: When Arnold’s Cat Meets Langton’s Ant to Encrypt Images",
+          "10.1109/ACCESS.2023.3319335"
+        ],
+        [
+          "Dynamics of Langton's ant allowed to periodically go straight",
+          "128bbc5624b1a75204e87dcfbcc2d5862b4d951c"
+        ],
+        [
+          "An Example of a Multi-agent System described as a Discrete Dynamical System",
+          "12965d6e3ead6da288aeb8632d9e11e4b4972a8a"
+        ],
+        [
+          "NetLogo Tutorial Series: Langton's Ant",
+          "1389ddd87d11f94f0ec93e1e7c1b23ac81cb3d10"
+        ],
+        [
+          "Ants on the highway",
+          "10.1007/s11047-025-10018-9"
+        ],
+        [
+          "Behaviour of Multiple Generalized Langton\"s Ants",
+          "1bd77e59d60852dd135b541fa41b4492713c461b"
+        ],
+        [
+          "Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "10.1098/rspa.2024.0985"
+        ],
+        [
+          "Cellular automaton: Elementary cellular automaton, Brian's Brain, Conway's Game of Life, Langton's ant, Rule 90, Rule 110, Rule 184, Codd's cellular automaton",
+          "205cb74762c7f7b911e1067257e7c49117194875"
+        ],
+        [
+          "The Nonlinear Workbook: Chaos, Fractals, Cellular Automata, Genetic Algorithms, Gene Expression Programming, Support Vector Machine, Wavelets, Hidden ... Java and Symbolic C++ Programs",
+          "10.1142/6883"
+        ],
+        [
+          "A symbolic projection of Langton's Ant (Extended Abstract)",
+          "27aab17fc513f580407a03f31d41cbc2fd51d4e9"
+        ],
+        [
+          "A Novel Approach to Steganography Security: Embedding Encrypted Text in Color Images Using Langton’s Ant Cellular Automaton and Hybrid Chaotic Map",
+          "10.1007/s42979-025-03881-x"
+        ],
+        [
+          "How Fast Does Langton's Ant Move?",
+          "10.1023/A:1026581213671"
+        ],
+        [
+          "Sideways on the highways",
+          "10.48550/arXiv.2505.05426"
+        ],
+        [
+          "A symbolic projection of Langton's Ant",
+          "3019d7218b159417aafc01eccf01346baaa61b5d"
+        ],
+        [
+          "Dynamical behavior and complexity of Langton's ant",
+          "10.1002/cplx.1042"
+        ],
+        [
+          "Three Emergent Phenomena in the Multi-Turmite System and their Robustness to Asynchrony",
+          "3033caabb2bd13d79149c3448fbbdce932698e6e"
+        ],
+        [
+          "Stream cipher based on cellular automata controlled by Langton's Ant",
+          "10.1109/CiSt65886.2025.11224269"
+        ],
+        [
+          "The nonlinear workbook - chaos, fractals, cellular automata, neural networks, genetic algorithms, gene expression programming, support vector machine, wavelets, hidden Markov models, fuzzy logic with C++, Java and SymbolicC++ programs (4. ed.)",
+          "39204215bf7c1524d7799c093187d21d9677246d"
+        ],
+        [
+          "VRule - A Pixel Rewriting System for End-User Modeling",
+          "10.1109/VL/HCC51201.2021.9576388"
+        ],
+        [
+          "Multi-agent Systems as Discrete Dynamical Systems: Influences and Reactions as a Modelling Principle",
+          "414bd8c82aab4aae6686879685f5f19153842941"
+        ],
+        [
+          "Complexity of Langton's ant",
+          "10.1016/S0166-218X(00)00334-6"
+        ],
+        [
+          "Enhancing Langton’s Ant Algorithm for Secure Message Encoding through Customizable Initial Conditions",
+          "10.20469/ijtes.10.40005"
+        ],
+        [
+          "Tracks emerging by forcing Langton's ant with binary sequences",
+          "10.1002/cplx.20111"
+        ],
+        [
+          "How Long Can the Escaping Ant Be Confined?",
+          "10.48550/arXiv.2606.26677"
+        ],
+        [
+          "A Photoplethysmography Signal Encryption Approach Based on the Modular Derivative and Langton’s Ant",
+          "10.1109/SIPAIM56729.2023.10373512"
+        ],
+        [
+          "The role of stroma in pancreatic cancer: diagnostic and therapeutic implications",
+          "10.1038/nrgastro.2012.115"
+        ],
+        [
+          "Desde Autómatas Celulares hacia IA y Fabricación",
+          "10.11606/2175-974x.virus.v28.229569"
+        ],
+        [
+          "How important are updating schemes in multi-agent systems? An illustration on a multi-turmite model",
+          "10.1145/1838206.1838282"
+        ],
+        [
+          "Image Encryption and Decryption System through a Hybrid Approach Using the Jigsaw Transform and Langton's Ant Applied to Retinal Fundus Images",
+          "10.3390/axioms10030215"
+        ],
+        [
+          "Definition and Behavior of Langton's Ant in Three Dimensions",
+          "10.25088/complexsystems.14.3.263"
+        ],
+        [
+          "Pseudo Random Number Generator Based on Cellular Automata with Self Organized Criticality",
+          "10.1007/s42979-024-02750-3"
+        ],
+        [
+          "Antplot: Visualising Long Binary Strings Using a Variation of Langton's Ant",
+          "10.33774/coe-2022-2slpl"
+        ],
+        [
+          "Modeling Artificial Life: A Cellular Automata Approach",
+          "10.1007/978-981-287-338-5_6"
+        ],
+        [
+          "Nontrivial Turmites are Turing-universal",
+          "66542940eee620fa0cb7895cf6c259fd35cae3bd"
+        ],
+        [
+          "Secure image encryption using a 4D chaotic system and Langton’s ant cellular automaton",
+          "10.1038/s41598-025-25929-x"
+        ],
+        [
+          "STACS 2001 : 18th Annual Symposium on Theoretical Aspects of Computer Science, Dresden, Germany, February 15-17, 2001 : proceedings",
+          "7d0b957c73443288e4b62ce3e3518d26b3d7ed1a"
+        ],
+        [
+          "Nontrivial Turmites are Turing-universal",
+          "10.48550/arXiv.1702.05547"
+        ],
+        [
+          "Microreview of some non-solid state two-dimensional models",
+          "10.1016/J.PROGSURF.2003.08.032"
+        ],
+        [
+          "An image encryption scheme using 4-D chaotic system and cellular automaton",
+          "10.1038/s41598-025-95511-y"
+        ],
+        [
+          "From Complexity to Random Behaviors ; Generate Random Numbers by Confusion in Cellular Automata State ’ s",
+          "a2d7fb73a9f6195ab58f9f8734feeacb71921104"
+        ],
+        [
+          "Discrete mathematical structures: From dynamics to complexity",
+          "10.1016/J.TCS.2013.09.001"
+        ],
+        [
+          "How Random Is Spatiotemporal Chaos of Langton's Ant?1",
+          "10.1515/jamsi-2015-0008"
+        ],
+        [
+          "Hardness of Approximation for Langton's Ant on a Twisted Torus",
+          "10.3390/a13120344"
+        ],
+        [
+          "Research and implementation of a two-dimensional cellular automaton",
+          "10.1109/ecai54874.2022.9847412"
+        ],
+        [
+          "Color Image Encryption Algorithm Based on a Chaotic Model Using the Modular Discrete Derivative and Langton’s Ant",
+          "10.3390/math11102396"
+        ],
+        [
+          "Discrete applied problems, cellular automata and lattices: florilegium for E. Goles",
+          "10.1016/j.tcs.2004.03.008"
+        ],
+        [
+          "Secure medical image encryption approach based on Langton's ant and jigsaw transform",
+          "10.1117/12.2606294"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "10.48550/arXiv.2506.10482"
+        ],
+        [
+          "Virtual Bumblebees Artificial Life Simulation",
+          "10.21105/JOSS.00256"
+        ],
+        [
+          "2 1 Ja n 20 05 Random and deterministic walks on lattices",
+          "d1cb434fc5ec16f8fb38b3ebe75e8b75172e3b49"
+        ],
+        [
+          "A novel image encryption scheme using chaos and Langton’s Ant cellular automaton",
+          "10.1007/s11071-014-1824-0"
+        ],
+        [
+          "VRule - A Rule-Based Pixel Rewriting System for End-User Modeling",
+          "d89aa4ccffc8de68756408ea8be1b1552f4ce805"
+        ],
+        [
+          "Langton's Ant from the Ant's referential",
+          "d9588152ec3d316a6d5d353ddc8e859113871c9e"
+        ],
+        [
+          "A secure and efficient image encryption scheme based on chaotic systems and nonlinear transformations",
+          "10.1038/s41598-025-15794-z"
+        ],
+        [
+          "Recognizing the Repeatable Configurations of Time-Reversible Generalized Langton's Ant Is PSPACE-Hard",
+          "10.3390/a4010001"
+        ],
+        [
+          "The Problem of Prediction in Artificial Intelligence and Synthetic Biology",
+          "10.25088/COMPLEXSYSTEMS.27.3.249"
+        ],
+        [
+          "Langton's flies",
+          "10.1088/1751-8113/41/40/405101"
+        ]
+      ]
+    },
+    "hal": {
+      "request": "https://api.archives-ouvertes.fr/search/?q=title_t%3A%28Langton+OR+turmite%2A%29&rows=200&fl=title_s%2ChalId_s%2Curi_s%2CauthFullName_s%2CproducedDate_s&wt=json",
+      "returned": 10,
+      "items": [
+        [
+          "Langton's flies",
+          "https://hal.science/hal-00414506v1"
+        ],
+        [
+          "« Étienne Langton, commentateur des Sentences de Pierre Lombard »",
+          "https://univ-reims.hal.science/hal-03278764v1"
+        ],
+        [
+          "Etienne Langton , prédicateur, bibliste et théologien",
+          "https://shs.hal.science/halshs-00981280v1"
+        ],
+        [
+          "A symbolic projection of Langton's Ant",
+          "https://inria.hal.science/hal-01183320v1"
+        ],
+        [
+          "Comment étudier les Commentaires pauliniens d'Étienne Langton ? L'origine et l'histoire de la transmission du Commentaire de Langton à l'Épître de Saint Paul aux Romains.",
+          "https://shs.hal.science/halshs-01741481v1"
+        ],
+        [
+          "Syndérèse et libre-arbitre dans les quaestiones d'Étienne Langton",
+          "https://shs.hal.science/halshs-00965319v1"
+        ],
+        [
+          "Étienne Langton et la musique : implications musicales dans la prédication",
+          "https://uco.hal.science/hal-04566850v1"
+        ],
+        [
+          "La prédication d'Etienne Langton. Un état de la question quarante ans après la thèse de Phyllis Roberts",
+          "https://shs.hal.science/halshs-00981287v1"
+        ],
+        [
+          "How important are updating schemes in multi-agent systems? An illustration on a multi-turmite model.",
+          "https://inria.hal.science/inria-00546845v1"
+        ],
+        [
+          "Robustness of multi-agent models: the example of collaboration between turmites with synchronous and asynchronous updating",
+          "https://inria.hal.science/inria-00462438v2"
+        ]
+      ]
+    },
+    "zbmath": {
+      "request": "https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22Langton%22&results_per_page=100",
+      "returned": 13,
+      "items": [
+        [
+          "Complexity of Langton's ant",
+          "1742046"
+        ],
+        [
+          "How random is spatiotemporal chaos of Langton's ant?",
+          "6573687"
+        ],
+        [
+          "How fast does Langton's ant move?",
+          "1591250"
+        ],
+        [
+          "Generalized Langton's ant: Dynamical behavior and complexity",
+          "1689044"
+        ],
+        [
+          "An analogue of Langton's theorem on valuative criteria for vector bundles",
+          "3873479"
+        ],
+        [
+          "Recognizing the repeatable configurations of time-reversible generalized Langton's ant is PSPACE-hard",
+          "7042094"
+        ],
+        [
+          "Langton's flies",
+          "5355440"
+        ],
+        [
+          "Langton parameter phase figure of Wolfram class I total rule cellular automata",
+          "5846673"
+        ],
+        [
+          "A symbolic projection of Langton's ant",
+          "2046040"
+        ],
+        [
+          "Emergent computing of one-dimensional DNA cellular automata based on Langton parameter",
+          "5811434"
+        ],
+        [
+          "The universalism of logic in Stephen Langton's analysis of the blessing given to Jacob",
+          "7964904"
+        ],
+        [
+          "Langton's type theorem on algebraic orbifolds",
+          "7693480"
+        ],
+        [
+          "The square of opposition as a framework for Stephen Langton's theological solutions",
+          "7909177"
+        ]
+      ]
+    },
+    "arxiv": {
+      "request": "https://export.arxiv.org/api/query?search_query=ti%3ALangton+OR+ti%3Aturmites&start=0&max_results=100",
+      "returned": 8,
+      "items": [
+        [
+          "Complexity of Langton's Ant",
+          "http://arxiv.org/abs/nlin/0306022v2"
+        ],
+        [
+          "Nontrivial Turmites are Turing-universal",
+          "http://arxiv.org/abs/1702.05547v1"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "http://arxiv.org/abs/2506.10482v1"
+        ],
+        [
+          "Langton's Ant from the Ant's referential",
+          "http://arxiv.org/abs/1707.00255v1"
+        ],
+        [
+          "Langton's type Theorem on Algebraic Orbifolds",
+          "http://arxiv.org/abs/2104.01819v2"
+        ],
+        [
+          "How fast does Langton's ant move?",
+          "http://arxiv.org/abs/cond-mat/0004331v1"
+        ],
+        [
+          "Dynamics of Langton's ant allowed to periodically go straight",
+          "http://arxiv.org/abs/1807.08789v1"
+        ],
+        [
+          "It takes a village to write a book: Mapping anonymous contributions in Stephen Langton's Quaestiones Theologiae",
+          "http://arxiv.org/abs/2508.12830v1"
+        ]
+      ]
+    },
+    "github-lean": {
+      "request": "https://api.github.com/search/repositories?q=%22Langton%22+ant+language%3ALean&per_page=100",
+      "returned": 4,
+      "items": [
+        [
+          "Aether-254/langtonsant",
+          "https://github.com/Aether-254/langtonsant"
+        ],
+        [
+          "octaviogong/ant_grid",
+          "https://github.com/octaviogong/ant_grid"
+        ],
+        [
+          "imfinn/langton-two-black",
+          "https://github.com/imfinn/langton-two-black"
+        ],
+        [
+          "yutitan/langton-reverse-thresholds",
+          "https://github.com/yutitan/langton-reverse-thresholds"
+        ]
+      ]
+    },
+    "github-langton": {
+      "request": "https://api.github.com/search/repositories?q=langtons-ant+highway&per_page=100",
+      "returned": 9,
+      "items": [
+        [
+          "Atharva12456/langtons-ant-highway",
+          "https://github.com/Atharva12456/langtons-ant-highway"
+        ],
+        [
+          "MrCamoga/Langton-s-Ant",
+          "https://github.com/MrCamoga/Langton-s-Ant"
+        ],
+        [
+          "kehao95/langtons-ant-core",
+          "https://github.com/kehao95/langtons-ant-core"
+        ],
+        [
+          "evanmack45/langtons-ant-highway",
+          "https://github.com/evanmack45/langtons-ant-highway"
+        ],
+        [
+          "GrahlmanMatthew/Langtons-Ant",
+          "https://github.com/GrahlmanMatthew/Langtons-Ant"
+        ],
+        [
+          "iasonS/langtons-ant",
+          "https://github.com/iasonS/langtons-ant"
+        ],
+        [
+          "Atharva12456/langtons-ant-supplementary-materials",
+          "https://github.com/Atharva12456/langtons-ant-supplementary-materials"
+        ],
+        [
+          "joshkersh2000-wq/Solid-bars-langtons-ant",
+          "https://github.com/joshkersh2000-wq/Solid-bars-langtons-ant"
+        ],
+        [
+          "AprilCastaneda/Langtons_Ant",
+          "https://github.com/AprilCastaneda/Langtons_Ant"
+        ]
+      ]
+    },
+    "fwd-W2123150050": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW2123150050&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 27,
+      "items": [
+        [
+          "Robustness of Multi-agent Models: The Example of Collaboration between Turmites with Synchronous and Asynchronous Updating",
+          "https://doi.org/10.25088/complexsystems.21.3.165"
+        ],
+        [
+          "Deterministic walks in random environments",
+          "https://doi.org/10.1016/j.physd.2003.09.028"
+        ],
+        [
+          "Ants on the highway",
+          "https://doi.org/10.1007/s11047-025-10018-9"
+        ],
+        [
+          "Temporal diffusion",
+          "https://doi.org/10.1209/epl/i2003-00521-4"
+        ],
+        [
+          "Topology optimization in the framework of the linear Boltzmann equation – a method for designing optimal nuclear equipment and particle optics",
+          "https://doi.org/10.1016/j.nima.2019.03.095"
+        ],
+        [
+          "Walks in Rigid Environments: Continuous Limits",
+          "https://doi.org/10.1023/a:1019727111513"
+        ],
+        [
+          "Propagation-Dispersion Equation",
+          "https://doi.org/10.1023/a:1026068718330"
+        ],
+        [
+          "Lorentz Lattice Gases and Many-Dimensional Turing Machines",
+          "https://doi.org/10.1007/978-1-4471-0129-1_15"
+        ],
+        [
+          "Hardness of Approximation for Langton’s Ant on a Twisted Torus",
+          "https://doi.org/10.3390/a13120344"
+        ],
+        [
+          "Tracks emerging by forcing Langton's ant with binary sequences",
+          "https://doi.org/10.1002/cplx.20111"
+        ],
+        [
+          "Modeling Artificial Life: A Cellular Automata Approach",
+          "https://doi.org/10.1007/978-981-287-338-5_6"
+        ],
+        [
+          "L angton's turmite meets L ights O ut",
+          "https://doi.org/10.1002/cplx.21643"
+        ],
+        [
+          "Localization and Propagation in Random Lattices",
+          "https://doi.org/10.1023/a:1010409913034"
+        ],
+        [
+          "Collective stochastic versions of playable games as metaphors for complex biosystems: Team connect four",
+          "https://doi.org/10.1002/cplx.10102"
+        ],
+        [
+          "Equivalence of deterministic walks on regular lattices on the plane",
+          "https://doi.org/10.1016/j.physa.2016.08.077"
+        ],
+        [
+          "Computational Complexity of Predicting Periodicity in the Models of Lorentz Lattice Gas Cellular Automata",
+          "https://doi.org/10.1587/transfun.e99.a.1034"
+        ],
+        [
+          "Langton’s Ant as an Elementary Turing Machine",
+          "https://doi.org/10.1007/978-3-031-04458-8_7"
+        ],
+        [
+          "Network Decontamination with Temporal Immunity",
+          "https://doi.org/10.20381/ruor-5412"
+        ],
+        [
+          "Frieze-generation using artificial life",
+          "https://openalex.org/W2098004655"
+        ],
+        [
+          "Dynamical and statistical properties of Lorentz lattice gases",
+          "https://openalex.org/W2110417654"
+        ],
+        [
+          "Random and Deterministic Walks on Lattices",
+          "https://doi.org/10.1063/1.1900483"
+        ],
+        [
+          "Two-Dimensional Graphics",
+          "https://doi.org/10.1007/978-1-4419-8576-7_1"
+        ],
+        [
+          "[Ant tracking technique using lab-on-a-chip devices]",
+          "https://doi.org/10.31220/osf.io/n23gp"
+        ],
+        [
+          "[The Possibility of Telemetric System Design for Automatic Ethological Monitoring of Forest Ants Compared with Mathematical Models]",
+          "https://doi.org/10.31220/osf.io/4qeh6"
+        ],
+        [
+          "Robustesse des systèmes complexes : étude du rôle de l’aléa dans la dynamique des automates cellulaires",
+          "https://openalex.org/W4392494786"
+        ],
+        [
+          "Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "https://doi.org/10.1098/rspa.2024.0985"
+        ],
+        [
+          "Enhancing Langton’s Ant Algorithm for Secure Message Encoding through Customizable Initial Conditions",
+          "https://doi.org/10.20469/ijtes.10.40005"
+        ]
+      ]
+    },
+    "fwd-W2135125906": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW2135125906&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 77,
+      "items": [
+        [
+          "The complexity of small universal Turing machines: A survey",
+          "https://doi.org/10.1016/j.tcs.2008.09.051"
+        ],
+        [
+          "The Complexity of Small Universal Turing Machines: A Survey",
+          "https://doi.org/10.1007/978-3-642-27660-6_32"
+        ],
+        [
+          "About non-monotony in Boolean automata networks",
+          "https://doi.org/10.1016/j.tcs.2012.05.034"
+        ],
+        [
+          "A Path to Universal Neural Cellular Automata",
+          "https://doi.org/10.1145/3712255.3734310"
+        ],
+        [
+          "A Comprehensive Overview of the Applications of Artificial Life",
+          "https://doi.org/10.1162/106454606775186455"
+        ],
+        [
+          "On time-symmetry in cellular automata",
+          "https://doi.org/10.1016/j.jcss.2012.01.006"
+        ],
+        [
+          "Information theory, evolutionary computation, and Dembski’s “complex specified information”",
+          "https://doi.org/10.1007/s11229-009-9542-8"
+        ],
+        [
+          "On the Dynamic Qualitative Behavior of Universal Computation",
+          "https://doi.org/10.25088/complexsystems.20.3.265"
+        ],
+        [
+          "Unaccounted forms of complexity: A path away from the efficient market hypothesis paradigm",
+          "https://doi.org/10.1016/j.ssaho.2021.100244"
+        ],
+        [
+          "Transduction on Kadanoff Sand Pile Model Avalanches, Application to Wave Pattern Emergence",
+          "https://doi.org/10.1007/978-3-642-22993-0_46"
+        ],
+        [
+          "Robustness of Multi-agent Models: The Example of Collaboration between Turmites with Synchronous and Asynchronous Updating",
+          "https://doi.org/10.25088/complexsystems.21.3.165"
+        ],
+        [
+          "How Long Can The Escaping Ant Be Confined?",
+          "https://doi.org/10.4230/lipics.mfcs.2026.49"
+        ],
+        [
+          "Avalanche Structure in the Kadanoff Sand Pile Model",
+          "https://doi.org/10.1007/978-3-642-21254-3_34"
+        ],
+        [
+          "The turmite-based cryptographic algorithm",
+          "https://doi.org/10.1088/1742-6596/1840/1/012019"
+        ],
+        [
+          "Ants on the highway",
+          "https://doi.org/10.1007/s11047-025-10018-9"
+        ],
+        [
+          "Dynamics of a class of ants on a one-dimensional lattice",
+          "https://doi.org/10.1016/j.tcs.2004.03.012"
+        ],
+        [
+          "Kadanoff sand pile model. Avalanche structure and wave shape",
+          "https://doi.org/10.1016/j.tcs.2013.01.033"
+        ],
+        [
+          "The robot cleans up",
+          "https://doi.org/10.1007/s10878-009-9236-7"
+        ],
+        [
+          "A BEHAVIORAL AGENT MODEL FOR SYNTHESIZING VEGETATION DISTRIBUTION PATTERNS ON 3D TERRAINS",
+          "https://doi.org/10.1080/08839510802573616"
+        ],
+        [
+          "Evolving multiplication as emergent behavior in cellular automata using conditionally matching rules",
+          "https://doi.org/10.1109/cec.2014.6900530"
+        ],
+        [
+          "A pseudo-random network mobile automaton with linear growth",
+          "https://doi.org/10.1016/j.ipl.2009.02.023"
+        ],
+        [
+          "The Robot Crawler Number of a Graph",
+          "https://doi.org/10.1007/978-3-319-26784-5_11"
+        ],
+        [
+          "How Random Is Spatiotemporal Chaos of Langton's Ant?1",
+          "https://doi.org/10.1515/jamsi-2015-0008"
+        ],
+        [
+          "Langton's flies",
+          "https://doi.org/10.1088/1751-8113/41/40/405101"
+        ],
+        [
+          "Emergence of Wave Patterns on Kadanoff Sandpiles",
+          "https://doi.org/10.1007/978-3-642-54423-1_55"
+        ],
+        [
+          "Proceedings of JAC 2010. Journées Automates Cellulaires",
+          "https://openalex.org/W1546985832"
+        ],
+        [
+          "Topology optimization in the framework of the linear Boltzmann equation – a method for designing optimal nuclear equipment and particle optics",
+          "https://doi.org/10.1016/j.nima.2019.03.095"
+        ],
+        [
+          "Thermodynamics of emergence: Langton's ant meets Boltzmann",
+          "https://doi.org/10.1109/alife.2011.5954660"
+        ],
+        [
+          "Recognizing the Repeatable Configurations of Time-Reversible Generalized Langton’s Ant Is PSPACE-Hard",
+          "https://doi.org/10.3390/a4010001"
+        ],
+        [
+          "Busy beaver machines and the observant otter heuristic (or how to tame dreadful dragons)",
+          "https://doi.org/10.1016/j.tcs.2016.07.016"
+        ],
+        [
+          "On Goles’ universal machines: A computational point of view",
+          "https://doi.org/10.1016/j.tcs.2013.04.024"
+        ],
+        [
+          "Hardness of Approximation for Langton’s Ant on a Twisted Torus",
+          "https://doi.org/10.3390/a13120344"
+        ],
+        [
+          "Modeling Artificial Life: A Cellular Automata Approach",
+          "https://doi.org/10.1007/978-981-287-338-5_6"
+        ],
+        [
+          "Circuit Universality of Two Dimensional Cellular Automata: A Review",
+          "https://doi.org/10.1142/9789812770837_0007"
+        ],
+        [
+          "Casse-Briques",
+          "https://doi.org/10.1080/10586458.2015.1029600"
+        ],
+        [
+          "L angton's turmite meets L ights O ut",
+          "https://doi.org/10.1002/cplx.21643"
+        ],
+        [
+          "Reproductibilité et modèles Covid - un modèle multi-agents",
+          "https://openalex.org/W4294924926"
+        ],
+        [
+          "Sofic one head machines",
+          "https://openalex.org/W104168201"
+        ],
+        [
+          "Strong Emergence of Wave Patterns on Kadanoff Sandpiles",
+          "https://doi.org/10.37236/5619"
+        ],
+        [
+          "The robot crawler graph process",
+          "https://doi.org/10.1016/j.dam.2018.01.018"
+        ],
+        [
+          "Research and implementation of a two-dimensional cellular automaton",
+          "https://doi.org/10.1109/ecai54874.2022.9847412"
+        ],
+        [
+          "Computational Complexity of Predicting Periodicity in the Models of Lorentz Lattice Gas Cellular Automata",
+          "https://doi.org/10.1587/transfun.e99.a.1034"
+        ],
+        [
+          "Playing three color light's out with Langton's turmite",
+          "https://doi.org/10.1002/cplx.21801"
+        ],
+        [
+          "On the emergence of regularities on one-dimensional decreasing sandpiles",
+          "https://doi.org/10.1016/j.tcs.2020.06.018"
+        ],
+        [
+          "Introduction",
+          "https://doi.org/10.1007/978-3-319-53043-7_1"
+        ],
+        [
+          "Langton’s Ant as an Elementary Turing Machine",
+          "https://doi.org/10.1007/978-3-031-04458-8_7"
+        ],
+        [
+          "Complexity, Non-Locality and Riddledness in Landscape Dynamics",
+          "https://doi.org/10.1007/978-3-658-42496-1_9"
+        ],
+        [
+          "Network Decontamination with Temporal Immunity",
+          "https://doi.org/10.20381/ruor-5412"
+        ],
+        [
+          "Time-Symmetric Cellular Automata",
+          "https://doi.org/10.48550/arxiv.1012.1332"
+        ],
+        [
+          "Nontrivial Turmites are Turing-universal",
+          "https://doi.org/10.48550/arxiv.1702.05547"
+        ],
+        [
+          "Kadanoff Sand Piles, following the snowball",
+          "https://doi.org/10.48550/arxiv.1301.0997"
+        ],
+        [
+          "Genetic programming and cellular automata for fast flood modelling on multi-core CPU and many-core GPU computers",
+          "https://openalex.org/W2294022687"
+        ],
+        [
+          "Les piles de sable Kadanoff",
+          "https://doi.org/10.70675/6172db48z7a02z4e1cza3e5z14de5be26714"
+        ],
+        [
+          "Simulation entre modèles de calcul naturel et modularité des réseaux d'automates",
+          "https://doi.org/10.70675/a976aeefz752bz4159zba6cz6d9fa31a0d2d"
+        ],
+        [
+          "Dynamical and statistical properties of Lorentz lattice gases",
+          "https://openalex.org/W2110417654"
+        ],
+        [
+          "On the Dynamic Qualitative Behaviour of Universal Computation",
+          "https://doi.org/10.48550/arxiv.1201.0824"
+        ],
+        [
+          "Algorithms and Models for the Web Graph: 12th International Workshop, WAW 2015, Eindhoven, The Netherlands, December 10-11, 2015, Proceedings",
+          "https://doi.org/10.1007/978-3-319-26784-5"
+        ],
+        [
+          "An extended strange planet protocol",
+          "https://doi.org/10.1007/s10878-014-9750-0"
+        ],
+        [
+          "Two-Dimensional Graphics",
+          "https://doi.org/10.1007/978-1-4419-8576-7_1"
+        ],
+        [
+          "Lorentz Lattice Gases on Graphs",
+          "https://openalex.org/W2518447842"
+        ],
+        [
+          "It is obvious for most scientists that natural syst...",
+          "https://openalex.org/W2735684583"
+        ],
+        [
+          "Emergence of wave patterns on Kadanoff Sandpiles",
+          "https://doi.org/10.48550/arxiv.1312.4066"
+        ],
+        [
+          "Usability improvements to JavaScript/ECMAScript",
+          "https://openalex.org/W3166016828"
+        ],
+        [
+          "Les intrigants chemins de la fourmi de Langton",
+          "https://doi.org/10.3917/pls.503.0080"
+        ],
+        [
+          "Eric Goles",
+          "https://doi.org/10.1007/978-3-030-92551-2_1"
+        ],
+        [
+          "[Ant tracking technique using lab-on-a-chip devices]",
+          "https://doi.org/10.31220/osf.io/n23gp"
+        ],
+        [
+          "[The Possibility of Telemetric System Design for Automatic Ethological Monitoring of Forest Ants Compared with Mathematical Models]",
+          "https://doi.org/10.31220/osf.io/4qeh6"
+        ],
+        [
+          "Modelling Physical Systems with Cellular Automata",
+          "https://doi.org/10.1007/978-981-99-0688-8_1"
+        ],
+        [
+          "Robustesse des systèmes complexes : étude du rôle de l’aléa dans la dynamique des automates cellulaires",
+          "https://openalex.org/W4392494786"
+        ],
+        [
+          "Enhanced Langton's ant model: exploring criticality and phase transitions in artificial life systems",
+          "https://doi.org/10.1098/rspa.2024.0985"
+        ],
+        [
+          "Functional visualization of Langton’s self-reproducing loop and its soundness against state permutation",
+          "https://doi.org/10.1142/s012918312750032x"
+        ],
+        [
+          "Calcul à haute performance : reproductibilité et répétabilité des résultats numériques et des mesures de performances",
+          "https://doi.org/10.70675/5de5da49z74e0z4d79zaeaaz57d00e6c9ac2"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ],
+        [
+          "Optical free space extreme learning machine for the implementation of emergent complex systems",
+          "https://doi.org/10.48550/arxiv.2609.00933"
+        ],
+        [
+          "Enhancing Langton’s Ant Algorithm for Secure Message Encoding through Customizable Initial Conditions",
+          "https://doi.org/10.20469/ijtes.10.40005"
+        ],
+        [
+          "On Integrating Computation into the Built Environment",
+          "https://doi.org/10.4324/9781003675853"
+        ],
+        [
+          "A Study on Ant Behaviour",
+          "https://openalex.org/W7236990710"
+        ]
+      ]
+    },
+    "fwd-W38593792": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW38593792&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 5,
+      "items": [
+        [
+          "One Head Machines from a symbolic approach",
+          "https://doi.org/10.1016/j.tcs.2006.10.004"
+        ],
+        [
+          "A physically universal Turing machine",
+          "https://doi.org/10.1016/j.jcss.2022.08.003"
+        ],
+        [
+          "Sofic one head machines",
+          "https://openalex.org/W104168201"
+        ],
+        [
+          "Computational Complexity of Predicting Periodicity in the Models of Lorentz Lattice Gas Cellular Automata",
+          "https://doi.org/10.1587/transfun.e99.a.1034"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ]
+      ]
+    },
+    "fwd-W4410231178": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW4410231178&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 5,
+      "items": [
+        [
+          "How Long Can The Escaping Ant Be Confined?",
+          "https://doi.org/10.4230/lipics.mfcs.2026.49"
+        ],
+        [
+          "Sideways on the highways",
+          "https://doi.org/10.48550/arxiv.2505.05426"
+        ],
+        [
+          "The LLLR generalised Langton's ant",
+          "https://doi.org/10.48550/arxiv.2506.10482"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ],
+        [
+          "A Study on Ant Behaviour",
+          "https://openalex.org/W7236990710"
+        ]
+      ]
+    },
+    "fwd-W7166119078": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW7166119078&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 3,
+      "items": [
+        [
+          "An Ant on the Clock: Exponential Escape Bounds for Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23341603"
+        ],
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ],
+        [
+          "From Four Rows to Five: Escape Times and Persistent Memory in Langton's Ant",
+          "https://doi.org/10.5281/zenodo.23665470"
+        ]
+      ]
+    },
+    "fwd-W7168363195": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW7168363195&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 1,
+      "items": [
+        [
+          "Finite-Support Periodic Highways of Langton's Ant: Necessary Conditions, Transverse Exclusions, and Exact Search",
+          "https://doi.org/10.21203/rs.3.rs-10516269/v1"
+        ]
+      ]
+    },
+    "fwd-W7171835213": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW7171835213&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 0,
+      "items": []
+    },
+    "fwd-W7222316317": {
+      "request": "https://api.openalex.org/works?filter=cites%3AW7222316317&per_page=200&select=id%2Ctitle%2Cpublication_date%2Cdoi",
+      "returned": 0,
+      "items": []
+    }
+  },
+  "repository_tip_audit": {
+    "retrieved_utc": "2026-11-28T19:31:00Z",
+    "method": "Fresh public Git clones. Compared every advertised branch, tag and pull-request head against main. Inspected Ke main.tex, current article index, README, proof and later commit diff.",
+    "repositories": [
+      {
+        "repository": "Aether-254/langtonsant",
+        "branches": [
+          "main"
+        ],
+        "sha": "67bb5d42bb103fb7be3977e04d907cddaca24938",
+        "committer_utc": "2026-11-23T14:47:26+00:00",
+        "commit_url": "https://github.com/Aether-254/langtonsant/commit/67bb5d42bb103fb7be3977e04d907cddaca24938",
+        "subject": "PersistA.RealInterlacing: strict interlacing of demand bits for every consistent (2,-2) word"
+      },
+      {
+        "repository": "kehao95/langtons-ant-core",
+        "branches": [
+          "main"
+        ],
+        "sha": "b3429c25c33519c14f58f0a7171a857092bbd4cc",
+        "committer_utc": "2026-11-06T11:46:40+00:00",
+        "commit_url": "https://github.com/kehao95/langtons-ant-core/commit/b3429c25c33519c14f58f0a7171a857092bbd4cc",
+        "subject": "Link research documentation to kehao.me paper pages"
+      },
+      {
+        "repository": "Atharva12456/langtons-ant-highway",
+        "branches": [
+          "main"
+        ],
+        "sha": "76a7e234e577d992d086c204c3dea00ae72cf10a",
+        "committer_utc": "2026-08-20T22:49:38+00:00",
+        "commit_url": "https://github.com/Atharva12456/langtons-ant-highway/commit/76a7e234e577d992d086c204c3dea00ae72cf10a",
+        "subject": "Remove line"
+      },
+      {
+        "repository": "Atharva12456/langtons-ant-supplementary-materials",
+        "branches": [
+          "main"
+        ],
+        "sha": "01fed099682f55ac2c857807621f426468ed519a",
+        "committer_utc": "2026-10-13T17:57:50+00:00",
+        "commit_url": "https://github.com/Atharva12456/langtons-ant-supplementary-materials/commit/01fed099682f55ac2c857807621f426468ed519a",
+        "subject": "Regeneron Science Talent Search Supplementary Materials for \"Periodic Highways of Langton's Ant from Finite Seeds\" by Atharva Jillhewar"
+      },
+      {
+        "repository": "nwang783/langton-ant-research",
+        "branches": [
+          "main"
+        ],
+        "sha": "a336737c0008e077bd0629132b3631d135c81df3",
+        "committer_utc": "2026-10-24T21:38:31+00:00",
+        "commit_url": "https://github.com/nwang783/langton-ant-research/commit/a336737c0008e077bd0629132b3631d135c81df3",
+        "subject": "Import verified Langton research snapshot"
+      }
+    ],
+    "unique_pull_request_head": {
+      "repo": "kehao95/langtons-ant-core",
+      "sha": "6d0b20f98c7d201123d64d164656a1507026d9f7",
+      "subject": "Bump Playwright in documentation toolchain"
+    }
+  }
+}

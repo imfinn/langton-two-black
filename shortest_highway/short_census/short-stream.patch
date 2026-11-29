@@ -1,0 +1,58 @@
+--- stream.cpp
++++ stream.cpp
+@@ -1,4 +1,20 @@
+ // Exact first-contact enumeration. Coordinate/time/cost limits are fatal guards, not answers.
+-#include <bits/stdc++.h>
++#include <algorithm>
++#include <array>
++#include <cassert>
++#include <climits>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <deque>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <iterator>
++#include <set>
++#include <string>
++#include <unordered_map>
++#include <utility>
++#include <vector>
+ using namespace std;
+ using u64=uint64_t;using u32=uint32_t;using u128=__uint128_t;
+@@ -191,4 +207,6 @@
+  cand.push_back(store.size());store.push_back(move(c));
+ }
++array<set<u128>,LIM+1> observed;
++array<u64,LIM+1> capped{};
+ void search(int cost,Run r){
+  int spare=n-cost;auto &S=tallies[n];
+@@ -196,7 +214,7 @@
+  while(true){
+    ++S.loops;
+-   if(r.t>TM)stop("time");
+-   if(r.t>=104 && r.roll==W && matchW(r,spare)){
+-     ++S.wins;S.wd=max(S.wd,r.depth);S.wt=max(S.wt,r.t);if(audit)S.win_sum+=fingerprint(r);exact_terminal('W',r);return;
++   if(r.t==104){
++     ++capped[n];observed[n].insert(r.roll);
++     return;
+    }
+    const int z=encode(r.x,r.y);
+@@ -228,5 +246,5 @@
+    if(r.depth>S.md){S.md=r.depth;S.farthest={r,hist};}
+    if(r.t>S.trt){S.trt=r.t;S.longest={r,hist};}
+-   if(cost==n)register_exit();
++   if(cost==n && r.t<104)register_exit();
+    return;
+  }
+@@ -272,4 +290,8 @@
+  n=goal;mode=scan;search(1,Run{});rollback(0,0);assert(hist.empty());
+  report(n,"terminal",0);
++ for(int k=1;k<=goal;k++)
++   cout<<"SHORT "<<k<<" "<<tallies[k].exits<<" "<<capped[k]<<" "<<observed[k].size()<<'\n';
++ for(u128 w:observed[goal])
++   cout<<"WORD "<<hex<<setfill('0')<<setw(10)<<u64(w>>64)<<setw(16)<<u64(w)<<dec<<'\n';
+  if(exact.is_open()){exact.close();if(!exact)stop("exact wire close");}
+ }

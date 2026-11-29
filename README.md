@@ -13,7 +13,7 @@ theorem TwoBlack.theoremA :
   ∀ s, AtMostTwoBlack s → ReachesP104 s
 ```
 
-[Read the paper](paper/TWO_BLACK_CELLS_REVISED.md) · [How the proof works](docs/PLAIN_ENGLISH.md) · [Research context](docs/LITERATURE_REVIEW.md)
+[Read the paper](paper/TWO_BLACK_CELLS_REVISED.md) · [How the proof works](docs/PLAIN_ENGLISH.md) · [Research context](docs/LITERATURE_REVIEW.md) · [Shortest-highway theorem](#the-shortest-translating-period)
 
 ![Three Langton-ant simulations beginning with two black cells at different positions, followed by close-ups of their translating highway cycles.](docs/assets/two-black.gif)
 
@@ -43,7 +43,13 @@ The corridor arguments and the complete treatment of the second cell are the cen
 
 The repeating pattern describes the ant's movement, facing direction, and the colors it encounters. Its painted trail can keep growing, with earlier debris left behind. The formal theorem establishes a 104-step repetition and the diagonal advance. The precise sequence of turns in the familiar highway from an all-white start is discussed separately in the [theorem guide](docs/PLAIN_ENGLISH.md#what-the-theorem-says).
 
-## Check the proof
+## The shortest translating period
+
+A companion formalization proves that **104 is the least translating period over all finite initial black patterns**, with arbitrary initial ant position and heading. At period 104 the ant follows the standard highway from the stated onset, up to phase, rotation by a multiple of 90°, and translation. Lean 4.36.0's kernel checked the census and the full theorem. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
+
+[Theorem and reproduction instructions](shortest_highway/README.md) · [Axiom audit](shortest_highway/Audit.txt) · [Generated certificate download](https://github.com/imfinn/langton-two-black/releases/tag/shortest-highway-v0.1.0)
+
+## Check the two-black-cell proof
 
 The proof combines mathematical arguments about infinitely many placements with calculations that check a finite collection of cases. Lean checks the mathematical arguments, and the calculations run as compiled Lean programs. Those calculations rely on Lean's compiler and runtime. The [verification report](AUDIT.md) and [technical trust explanation](TRUST.md) give the full details.
 

@@ -1,0 +1,47 @@
+Highway.standard_highway_is_shortest : Highway.ShortestHighwayTheorem
+Highway.translating_period_ge_104 {s : Highway.State} {o P : Nat} {v : Highway.Pos} (finite : Highway.FinitePaint s)
+  (tr : Highway.Translates s o P v) : 104 ≤ P
+Highway.standard_from_of_period_104 {s : Highway.State} {o : Nat} {v : Highway.Pos} (finite : Highway.FinitePaint s)
+  (tr : Highway.Translates s o 104 v) : Highway.StandardFrom s o
+def Highway.ShortestHighwayTheorem : Prop :=
+Highway.Attainable 104 ∧
+  (∀ (P : Nat), Highway.Attainable P → 104 ≤ P) ∧
+    ∀ (s : Highway.State) (o : Nat) (v : Highway.Pos),
+      Highway.FinitePaint s → Highway.Translates s o 104 v → Highway.StandardFrom s o
+def Highway.Attainable : Nat → Prop :=
+fun P => ∃ s o v, Highway.FinitePaint s ∧ Highway.Translates s o P v
+structure Highway.Translates (s : Highway.State) (onset P : Nat) (v : Highway.Pos) : Prop
+number of parameters: 4
+fields:
+  Highway.Translates.positive : 0 < P
+  Highway.Translates.nonzero : v ≠ (0, 0)
+  Highway.Translates.pos_shift : ∀ (t : Nat),
+      (Highway.run s (onset + t + P)).pos = Highway.add (Highway.run s (onset + t)).pos v
+  Highway.Translates.dir_shift : ∀ (t : Nat), (Highway.run s (onset + t + P)).dir = (Highway.run s (onset + t)).dir
+constructor:
+  Highway.Translates.mk {s : Highway.State} {onset P : Nat} {v : Highway.Pos} (positive : 0 < P) (nonzero : v ≠ (0, 0))
+    (pos_shift : ∀ (t : Nat), (Highway.run s (onset + t + P)).pos = Highway.add (Highway.run s (onset + t)).pos v)
+    (dir_shift : ∀ (t : Nat), (Highway.run s (onset + t + P)).dir = (Highway.run s (onset + t)).dir) :
+    Highway.Translates s onset P v
+def Highway.StandardFrom : Highway.State → Nat → Prop :=
+fun s o =>
+  ∃ phase r offset,
+    ∀ (n : Nat),
+      (Highway.run s (o + n)).pos = Highway.placed r offset (Highway.run Highway.standardSeed (↑phase + n)).pos ∧
+        (Highway.run s (o + n)).dir = r.dir (Highway.run Highway.standardSeed (↑phase + n)).dir
+'Highway.standard_highway_is_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.Census.coverage_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.translating_period_ge_104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.standard_from_of_period_104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.Census.KernelMacro.Proofs.kernel_prefix_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.Census.KernelMacro.verified_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.Census.KernelMacro.rawAtlas_valid' depends on axioms: [propext, Quot.sound]
+'Highway.KernelCensus.atlas_terminal_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.minimum_of_prefix_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.standardSeed_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.standard_period_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.blankStart_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.translates_of_positions' depends on axioms: [propext, Quot.sound]
+'Highway.Crossing.fiftyTwo_le_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.Census.table_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Highway.checkerboard_translates' depends on axioms: [propext, Quot.sound]

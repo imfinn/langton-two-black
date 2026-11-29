@@ -1,0 +1,19 @@
+name = "shortest_highway"
+version = "0.1.0"
+defaultTargets = ["HighwayCertificate"]
+
+[[require]]
+name = "langtonsant"
+git = "https://github.com/Aether-254/langtonsant.git"
+rev = "67bb5d42bb103fb7be3977e04d907cddaca24938"
+
+[[lean_lib]]
+name = "ShortestHighway"
+globs = ["ShortestHighway"]
+
+
+[[lean_lib]]
+name = "HighwayCertificate"
+roots = ["HighwayCertificate", "ShortestHighway.Census.Exhausted"]
+globs = ["HighwayCertificate", "ShortestHighway.Census.Exhausted"]
+

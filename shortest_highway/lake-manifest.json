@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/Aether-254/langtonsant.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "67bb5d42bb103fb7be3977e04d907cddaca24938",
+   "name": "langtonsant",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "67bb5d42bb103fb7be3977e04d907cddaca24938",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "shortest_highway",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
