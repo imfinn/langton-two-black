@@ -13,7 +13,7 @@ theorem TwoBlack.theoremA :
   ∀ s, AtMostTwoBlack s → ReachesP104 s
 ```
 
-[Read the paper](paper/TWO_BLACK_CELLS_REVISED.md) · [How the proof works](docs/PLAIN_ENGLISH.md) · [Research context](docs/LITERATURE_REVIEW.md) · [Shortest-highway page](https://imfinn.github.io/langton-two-black/shortest-highway/)
+[Read the paper](paper/TWO_BLACK_CELLS_REVISED.md) · [How the proof works](docs/PLAIN_ENGLISH.md) · [Research context](docs/LITERATURE_REVIEW.md) · [Shortest-highway page](https://imfinn.github.io/langton-two-black/shortest-highway/) · [Positive-speed page](https://imfinn.github.io/langton-two-black/positive-speed/)
 
 ![Three Langton-ant simulations beginning with two black cells at different positions, followed by close-ups of their translating highway cycles.](docs/assets/two-black.gif)
 
@@ -48,6 +48,12 @@ The repeating pattern describes the ant's movement, facing direction, and the co
 A companion formalization proves that **104 is the least translating period over all finite initial black patterns**, with arbitrary initial ant position and heading. At period 104 the ant follows the standard highway from the stated onset, up to phase, rotation by a multiple of 90°, and translation. Lean 4.36.0's kernel checked the census and the full theorem. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
 
 [Illustrated companion page](https://imfinn.github.io/langton-two-black/shortest-highway/) · [Theorem and reproduction instructions](shortest_highway/README.md) · [Axiom audit](shortest_highway/Audit.txt) · [Generated certificate download](https://github.com/imfinn/langton-two-black/releases/tag/shortest-highway-v0.1.0)
+
+## Positive escape speed forces translation
+
+For the ordinary Langton’s ant from any finite initial black paint, positive upper escape speed along a signed coordinate direction forces an eventually translating trajectory. Lean 4.19.0 checked the record count, the fixed-block estimate, and the final theorem with only `propext`, `Classical.choice`, and `Quot.sound`.
+
+[Illustrated companion page](https://imfinn.github.io/langton-two-black/positive-speed/) · [Lean project and reproduction](positive_speed/README.md) · [Axiom audit](positive_speed/CHECKED.txt#L23) · [Source download](https://github.com/imfinn/langton-two-black/releases/tag/positive-speed-v0.1.0)
 
 ## Check the two-black-cell proof
 

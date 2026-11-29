@@ -1,0 +1,28 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Build completed successfully.
+No files to download
+Decompressing 6641 file(s)
+Unpacked in 269 ms
+Completed successfully!
+✔ [6654/6659] Built Langton.Window
+✔ [6655/6659] Built Langton.FixedBlock
+✔ [6656/6659] Built Langton.RecordCount
+✔ [6657/6659] Built Langton.Uniform
+ℹ [6658/6659] Built Langton
+info: ././././Langton.lean:5:0: 'Langton.fresh_pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Langton.lean:6:0: 'Langton.deep_block_flat' depends on axioms: [propext, Quot.sound]
+info: ././././Langton.lean:7:0: 'Langton.fixed_block_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Langton.lean:8:0: 'Langton.record_count_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Langton.lean:9:0: 'Langton.uniform_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Langton.lean:10:0: 'Langton.positive_speed_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Langton.lean:12:0: Langton.positive_speed_translates (c : Langton.State) (hfin : Langton.FiniteInk c)
+  (hfast : Langton.PositiveUpperEscape c) : Langton.EventuallyTranslating c
+Build completed successfully.
+'Langton.fresh_pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.deep_block_flat' depends on axioms: [propext, Quot.sound]
+'Langton.fixed_block_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.record_count_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.uniform_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.positive_speed_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.positive_speed_translates (c : Langton.State) (hfin : Langton.FiniteInk c)
+  (hfast : Langton.PositiveUpperEscape c) : Langton.EventuallyTranslating c

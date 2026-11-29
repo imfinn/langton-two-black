@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positive speed forces translation | Langton’s ant</title>
+  <meta name="description" content="Explore the Lean theorem that Langton’s ant eventually translates whenever it escapes at a positive upper speed from a finite seed.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Positive speed forces translation">
+  <meta property="og:description" content="An illustrated guide to the kernel-checked positive-speed theorem for Langton’s ant.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-two-black/positive-speed/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-two-black/positive-speed/assets/escaping-ant.png">
+  <meta property="og:image:alt" content="The ant’s eastward coordinate and its running frontier during eight periods of the standard highway.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-two-black/positive-speed/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/window-data.js"></script>
+  <script defer src="blocks.js"></script>
+</head>
+<body class="positive-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="#blocks">Blocks</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+          <h1 id="title">
+            <span>Positive speed</span>
+            <span>forces</span>
+            <strong>translation.</strong>
+          </h1>
+          <p class="hero-description">From any finite initial black pattern, an ant with positive upper escape speed eventually repeats its motion and read colours with a fixed nonzero shift.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#blocks">Explore the blocks</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/Langton/Uniform.lean#L163">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-figure-header"><span>An escaping ant</span><span>Eastward coordinate</span></div>
+          <img src="assets/escaping-ant.png" width="1200" height="960" alt="The eastward coordinate of the standard highway oscillates within each period while its running frontier rises from three to nineteen over eight periods.">
+          <figcaption class="hero-legend">
+            <span><i class="hero-trace head-trace" aria-hidden="true"></i>Head</span>
+            <span><i class="hero-trace front-trace" aria-hidden="true"></i>Frontier</span>
+            <span class="hero-drift">Eight highway periods</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap speed-definition section" aria-labelledby="definition-title">
+      <div>
+        <h2 id="definition-title">What counts as escape?</h2>
+        <p>Choose a signed coordinate <var>q</var>, such as the ant’s eastward position. Positive upper speed means the net gain from the start is at least a fixed positive fraction of the elapsed steps at arbitrarily late times.</p>
+      </div>
+      <div class="speed-definition-aside">
+        <div class="equations speed-equation">
+          <div>q(t) − q(0) ≥ εt</div>
+          <span>For some ε &gt; 0 and arbitrarily large t</span>
+        </div>
+        <p>In a translating tail, a single period and nonzero shift describe every later pose. The heading and the colour under the ant repeat each period.</p>
+      </div>
+    </section>
+
+    <section class="block-section section" id="blocks" aria-labelledby="blocks-title">
+      <div class="wrap">
+        <div class="speed-section-intro">
+          <h2 id="blocks-title">Deep steps cost time.</h2>
+          <p>A backward step is deep if it ends at least <var>b</var> squares behind the frontier. Choose a block length <var>N</var> and set <var>b</var> to <var>N</var> + 1. Each full block with a deep step has zero frontier gain.</p>
+        </div>
+
+        <div class="cycle-viewer block-viewer">
+          <figure>
+            <div class="block-frame-header"><b>Head and running frontier</b><span>Blank-board steps 1204–1396</span></div>
+            <div class="block-chart">
+              <img id="block-poster" src="assets/block-example.png" width="1280" height="550" alt="Sample window with blocks of eight steps. Three violet blocks with deep steps keep the green frontier flat, while green blocks near the end gain height.">
+              <canvas id="block-canvas" width="1280" height="550" role="img"
+                aria-label="Head coordinate and running frontier for a 192-step window" hidden></canvas>
+            </div>
+            <figcaption class="block-legend-wrap">
+              <ul class="plot-key block-legend" aria-label="Chart key">
+                <li><i class="legend-head" aria-hidden="true"></i>Head</li>
+                <li><i class="legend-frontier" aria-hidden="true"></i>Frontier</li>
+                <li><i class="legend-deep" aria-hidden="true"></i>Deep step</li>
+                <li><i class="legend-flat-block" aria-hidden="true"></i>Block with deep steps</li>
+                <li><i class="legend-growing-block" aria-hidden="true"></i>Gaining block</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <p class="static-block-note" id="static-block-note">Blocks of 8 steps, with depth threshold 9.</p>
+          <div class="block-controls" id="block-controls" hidden>
+            <div class="cycle-scrubber">
+              <label for="block-size">Block length</label>
+              <input id="block-size" type="range" min="4" max="14" step="2" value="8" aria-valuetext="8 steps">
+              <output id="block-size-value" for="block-size">8 steps</output>
+            </div>
+            <dl class="block-metrics">
+              <div><dt>Depth threshold</dt><dd><output id="block-depth" for="block-size">9</output></dd></div>
+              <div><dt>Full blocks with deep steps</dt><dd><output id="charged-blocks" for="block-size">3 of 24</output></dd></div>
+              <div><dt>Gain in those blocks</dt><dd><output id="charged-gain" for="block-size">0</output></dd></div>
+            </dl>
+            <p class="block-remainder" id="block-remainder">24 full blocks of 8 steps.</p>
+          </div>
+        </div>
+        <p class="block-caption">The frontier is the largest coordinate seen so far, including the initial paint ceiling. The example window inherits its frontier from the earlier part of a blank-board run.</p>
+      </div>
+    </section>
+
+    <section class="meaning section" id="proof" aria-labelledby="record-title">
+      <div class="wrap meaning-layout">
+        <figure class="blank-figure record-figure">
+          <img src="assets/record-return.png" width="1080" height="820" loading="lazy"
+            alt="Southward coordinate on a blank-board run. The ant first reaches level one, later reaches four, and then crosses from one back down to zero.">
+          <figcaption>Southward coordinate in a blank-board run. After reaching level 4, the ant crosses back from 1 to 0. The arrival is at least 4 squares behind the frontier.</figcaption>
+        </figure>
+        <div class="meaning-copy">
+          <h2 id="record-title">Count the fresh records.</h2>
+          <p>When the ant reaches a new frontier level beyond the initial paint, the entire half-plane ahead is white. Two fresh records can force a repeating tail if their headings and next <var>k</var> reads match and the earlier trace stays forward for the required interval.</p>
+          <p>The count allows for late records and slow advances. Each remaining record either stays forward or retreats after reaching a higher level. In the second case, its own level identifies a distinct deep backward step.</p>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/Langton/RecordCount.lean#L308">Read the record-count proof</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section speed-conclusion" aria-labelledby="conclusion-title">
+      <div>
+        <h2 id="conclusion-title">Two estimates force translation.</h2>
+        <p>For a nontranslating run, the record count ties frontier gain to deep returns. The block estimate bounds the gain possible in the time those returns leave. Iterating the two estimates makes the advance per step smaller than every positive bound over sufficiently long windows.</p>
+      </div>
+      <div class="conclusion-aside">
+        <div class="equations speed-equation">
+          <div>mR ≤ 2n + Cₘ</div>
+          <span>R is frontier gain over n steps. Each m ≥ 2 has a uniform constant Cₘ.</span>
+        </div>
+        <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/README.md#mathematical-proof-roadmap">Follow the full proof outline</a>
+      </div>
+    </section>
+
+    <section class="lean section" id="lean" aria-labelledby="lean-title">
+      <div class="wrap lean-layout">
+        <div>
+          <h2 id="lean-title">Check the proof.</h2>
+          <p>Lean proves the record count, fixed-block estimate, and final theorem using the three standard logical axioms.</p>
+          <pre class="audit"><code><span>#print axioms</span>
+Langton.positive_speed_translates
+
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+          <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/CHECKED.txt#L23">Read the exact axiom audit</a>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/tree/positive-speed-v0.1.0/positive_speed"><strong>Lean project</strong><span>Formal statement, proof source, and pinned build instructions</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/Langton/FixedBlock.lean#L55"><strong>Fixed-block proof</strong><span>Bounding frontier gain on intervals with deep steps</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/releases/download/positive-speed-v0.1.0/Langton-Positive-Speed-Lean-Proved.zip"><strong>Download the checked source</strong><span>Lean files and axiom audit · 20 KB ZIP</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Langton’s ant · Positive speed</span>
+      <div class="related-links">
+        <a href="../shortest-highway/">The shortest highway</a>
+        <a href="https://github.com/imfinn/langton-two-black#two-black-cells-anywhere">The two-black-cell result</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+.positive-page .hero h1 {
+  font-size: clamp(3.25rem, 5.75vw, 6.1rem);
+}
+
+.positive-page .hero-legend .hero-drift {
+  color: var(--night-muted);
+  font: 500 .875rem/1.4 var(--body);
+}
+
+.hero-trace {
+  width: .85rem;
+  height: .2rem;
+  border-radius: .25rem;
+}
+
+.head-trace { background: #b799fb; }
+.front-trace { background: var(--lime); }
+
+.speed-definition,
+.speed-conclusion,
+.speed-section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  gap: clamp(1.65rem, 6.75vw, 6.45rem);
+  align-items: center;
+}
+
+.speed-definition p,
+.speed-conclusion p,
+.speed-section-intro p {
+  margin-top: 1.18rem;
+  color: var(--muted);
+  font-size: 1.07rem;
+}
+
+.speed-equation {
+  margin-top: 0;
+  padding: 1.15rem;
+  gap: .45rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  background: var(--lavender);
+}
+
+.speed-equation span {
+  color: var(--muted);
+  font: 500 .9rem/1.4 var(--body);
+}
+
+.block-section { background: #f1effa; }
+
+.speed-section-intro {
+  margin-bottom: 1.75rem;
+}
+
+.speed-section-intro p { margin-top: 0; }
+
+.block-frame-header,
+.block-legend-wrap,
+.block-controls {
+  padding-inline: clamp(.85rem, 2.4vw, 1.55rem);
+}
+
+.block-frame-header {
+  padding-block: .88rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  font-size: .88rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-frame-header span { color: var(--muted); }
+
+.block-chart { background: #fbfaff; }
+
+.block-chart img, .block-chart canvas {
+  display: block;
+  width: 100%;
+}
+
+.block-chart img { height: auto; }
+
+.block-chart canvas { height: clamp(15rem, 37vw, 29rem); }
+
+.block-legend-wrap {
+  padding-block: .78rem;
+  border-block: 1px solid var(--line);
+}
+
+.block-legend {
+  margin: 0;
+  gap: .45rem 1.4rem;
+}
+
+.block-legend .legend-head,
+.block-legend .legend-frontier {
+  width: .85rem;
+  height: .19rem;
+  border-radius: .2rem;
+}
+
+.legend-head { background: #6d40cc; }
+.legend-frontier { background: #2f694c; }
+.legend-deep { background: #5b33b8; border-radius: 50%; }
+.legend-flat-block { background: #ede1fd; border: 1px solid #8864bf; border-radius: .12rem; }
+.legend-growing-block { background: #eaf5d8; border: 1px solid #678743; border-radius: .12rem; }
+
+.block-controls {
+  margin-top: .55rem;
+  padding-bottom: 1.05rem;
+}
+
+.block-controls .cycle-scrubber { gap: .85rem; }
+
+.block-controls input { min-height: 2.75rem; }
+
+.block-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .72rem;
+  margin: .45rem 0 0;
+}
+
+.block-metrics div {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+
+.block-metrics dt {
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 550;
+  line-height: 1.32;
+}
+
+.block-metrics dd {
+  margin: .23rem 0 0;
+  color: var(--ink);
+  font: 730 clamp(1.35rem, 3vw, 2.1rem)/1.05 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.block-remainder,
+.static-block-note,
+.block-caption {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.static-block-note { padding: 0 1.15rem .8rem; }
+
+.record-figure img { background: #fbfaff; }
+
+.conclusion-aside .text-link {
+  display: inline-block;
+  margin-top: 1.05rem;
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+}
+
+@media (max-width: 62rem) {
+  .positive-page .hero h1 {
+    font-size: clamp(2.95rem, 6.15vw, 5.3rem);
+  }
+}
+
+@media (max-width: 47rem) {
+  .positive-page .hero h1 { font-size: clamp(3.2rem, 9.7vw, 5rem); }
+
+  .speed-definition,
+  .speed-conclusion,
+  .speed-section-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .block-chart canvas { height: 16.5rem; }
+}
+
+@media (max-width: 27rem) {
+  .positive-page .hero h1 { font-size: clamp(2.52rem, 10.6vw, 3.45rem); }
+  .block-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .block-controls .cycle-scrubber { gap: .44rem; }
+  .block-controls .cycle-scrubber output { min-width: 4.8em; }
+}
