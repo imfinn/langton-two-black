@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Positive speed forces translation | Langton’s ant</title>
-  <meta name="description" content="Explore the Lean theorem that Langton’s ant eventually translates whenever it escapes at a positive upper speed from a finite seed.">
+  <title>Positive speed and eventual translation | Langton’s ant</title>
+  <meta name="description" content="Three equivalent descriptions of a finite-seed orbit of Langton’s ant: positive upper escape speed, eventual translation, and linear-time escape to arbitrarily large radii.">
   <meta name="theme-color" content="#111523">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Positive speed forces translation">
+  <meta property="og:title" content="Positive speed and eventual translation">
   <meta property="og:description" content="An illustrated guide to the kernel-checked positive-speed theorem for Langton’s ant.">
   <meta property="og:url" content="https://imfinn.github.io/langton-two-black/positive-speed/">
   <meta property="og:image" content="https://imfinn.github.io/langton-two-black/positive-speed/assets/escaping-ant.png">
@@ -43,13 +43,13 @@
           <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
           <h1 id="title">
             <span>Positive speed</span>
-            <span>forces</span>
+            <span>and eventual</span>
             <strong>translation.</strong>
           </h1>
-          <p class="hero-description">From any finite initial black pattern, an ant with positive upper escape speed eventually repeats its motion and read colours with a fixed nonzero shift.</p>
+          <p class="hero-description">From any finite initial black pattern, the ant eventually translates exactly when it has positive upper escape speed. There is an equivalent test in terms of how long it takes to reach large distances.</p>
           <div class="hero-actions">
             <a class="button button-lime" href="#blocks">Explore the blocks</a>
-            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/Langton/Uniform.lean#L163">Read the Lean theorem</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Escape.lean">Read the Lean theorem</a>
           </div>
         </div>
         <figure class="hero-figure">
@@ -66,15 +66,19 @@
 
     <section class="wrap speed-definition section" aria-labelledby="definition-title">
       <div>
-        <h2 id="definition-title">What counts as escape?</h2>
-        <p>Choose a signed coordinate <var>q</var>, such as the ant’s eastward position. Positive upper speed means the net gain from the start is at least a fixed positive fraction of the elapsed steps at arbitrarily late times.</p>
+        <h2 id="definition-title">Three equivalent conditions.</h2>
+        <dl class="escape-conditions">
+          <div><dt>Eventual translation</dt><dd>After an onset, each period repeats the ant’s motion and read colours with the same nonzero shift.</dd></div>
+          <div><dt>Positive upper escape speed</dt><dd>At arbitrarily late times, the net gain in one fixed signed coordinate is at least a fixed positive fraction of the elapsed steps.</dd></div>
+          <div><dt>Linear time to large radii</dt><dd>One constant <var>A</var> works for the seed. For arbitrarily large <var>R</var>, the ant reaches distance at least <var>R</var> from its start within <var>A</var> × <var>R</var> steps. Distance is the larger of the two coordinate displacements in absolute value.</dd></div>
+        </dl>
       </div>
       <div class="speed-definition-aside">
         <div class="equations speed-equation">
-          <div>q(t) − q(0) ≥ εt</div>
-          <span>For some ε &gt; 0 and arbitrarily large t</span>
+          <div>t ≤ A × R</div>
+          <span>At time t, the ant is at least R squares from its start in one coordinate.</span>
         </div>
-        <p>In a translating tail, a single period and nonzero shift describe every later pose. The heading and the colour under the ant repeat each period.</p>
+        <p>Why does translation imply the time bound? Each completed period takes the same number of steps and adds one more copy of its shift. At period endpoints, distance therefore grows linearly with elapsed time.</p>
       </div>
     </section>
 
@@ -156,17 +160,17 @@
       <div class="wrap lean-layout">
         <div>
           <h2 id="lean-title">Check the proof.</h2>
-          <p>Lean proves the record count, fixed-block estimate, and final theorem using the three standard logical axioms.</p>
+          <p>Lean proves both equivalences, including the record and block estimates used to deduce translation from positive speed. Their axiom audits list only the three standard logical axioms.</p>
           <pre class="audit"><code><span>#print axioms</span>
-Langton.positive_speed_translates
+Langton.eventuallyTranslating_iff_positiveUpperEscape
 
 <strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
-          <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/CHECKED.txt#L23">Read the exact axiom audit</a>
+          <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/CHECKED.txt">Read the exact axiom audit</a>
         </div>
         <ul class="proof-downloads">
-          <li><a href="https://github.com/imfinn/langton-two-black/tree/positive-speed-v0.1.0/positive_speed"><strong>Lean project</strong><span>Formal statement, proof source, and pinned build instructions</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/tree/main/positive_speed"><strong>Lean project</strong><span>Formal statement, proof source, and pinned build instructions</span></a></li>
           <li><a href="https://github.com/imfinn/langton-two-black/blob/positive-speed-v0.1.0/positive_speed/Langton/FixedBlock.lean#L55"><strong>Fixed-block proof</strong><span>Bounding frontier gain on intervals with deep steps</span></a></li>
-          <li><a href="https://github.com/imfinn/langton-two-black/releases/download/positive-speed-v0.1.0/Langton-Positive-Speed-Lean-Proved.zip"><strong>Download the checked source</strong><span>Lean files and axiom audit · 20 KB ZIP</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Escape.lean"><strong>Escape-time equivalences</strong><span>Characterization by speed and by one linear time bound per seed</span></a></li>
         </ul>
       </div>
     </section>
@@ -178,7 +182,7 @@ Langton.positive_speed_translates
       <div class="related-links">
         <a href="../five-row-delay/">The five-row delay</a>
         <a href="../shortest-highway/">The shortest highway</a>
-        <a href="https://github.com/imfinn/langton-two-black#two-black-cells-anywhere">The two-black-cell result</a>
+        <a href="../shortest-highway/#two-black">The exact two-black-cell highway</a>
       </div>
     </div>
   </footer>

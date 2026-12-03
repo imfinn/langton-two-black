@@ -189,3 +189,7 @@
   .block-controls .cycle-scrubber { gap: .44rem; }
   .block-controls .cycle-scrubber output { min-width: 4.8em; }
 }
+
+.escape-conditions { margin: 1.35rem 0 0; display: grid; gap: 1rem; }
+.escape-conditions dt { color: var(--ink); font-weight: 700; }
+.escape-conditions dd { color: var(--muted); margin: .2rem 0 0; }

@@ -1,11 +1,12 @@
-# Langton's ant: positive escape speed forces translation
+# Langton’s ant, escape speed and eventual translation
 
-**Lean 4.19.0 and Mathlib v4.19.0 verified the unconditional positive-speed theorem.**
-For any finite initial black support, positive upper escape speed along a signed
-coordinate direction forces an eventually translating trajectory. Lean proves
-both finite counting propositions used by the asymptotic argument. The final
-axiom report lists `propext`, `Classical.choice` and `Quot.sound`.
-[Theorem](Langton/Uniform.lean) · [Build and axiom output](CHECKED.txt)
+For a finite initial seed of the ordinary ant, the following conditions are equivalent in Lean.
+
+1. The ant eventually follows a translating trajectory.
+2. Its upper escape speed is positive.
+3. There is a positive integer A such that for arbitrarily large integer radii R, the ant gets at least R cells from its starting position within A R updates, in the maximum-coordinate distance.
+
+The constant A may depend on the seed. A translating orbit reaches **every** positive integer radius within such a bound. Whether every finite seed satisfies these conditions is still open. The two equivalences and the original speed implication use only `propext`, `Classical.choice` and `Quot.sound`. [Equivalences](Langton/Escape.lean) · [Forward implication](Langton/Uniform.lean) · [Axiom audit](CHECKED.txt)
 
 ## Source
 
@@ -47,6 +48,8 @@ paint ceiling in the forward direction, which finite support supplies.
 | `FixedBlockObligation` | Proved by [`fixed_block_proved`](Langton/FixedBlock.lean) |
 | `Langton/Uniform.lean`: affine induction and uniform epsilon bound | Checked using the two counting estimates |
 | `positive_speed_translates` | Checked for every finite seed with positive upper escape speed |
+| `eventuallyTranslating_iff_positiveUpperEscape` | Equivalent conditions for a finite seed |
+| `eventuallyTranslating_iff_linear_radius_times` | The equivalent seed-dependent radius bound |
 | `Langton.lean` | Build entry point, theorem signature and axiom inspection commands |
 
 ## Build / validation
