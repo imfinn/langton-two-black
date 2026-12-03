@@ -55,6 +55,12 @@ For the ordinary Langton’s ant from any finite initial black paint, positive u
 
 [Illustrated companion page](https://imfinn.github.io/langton-two-black/positive-speed/) · [Lean project and reproduction](positive_speed/README.md) · [Axiom audit](positive_speed/CHECKED.txt#L23) · [Source download](https://github.com/imfinn/langton-two-black/releases/tag/positive-speed-v0.1.0)
 
+## The five-row delay
+
+Five rows suffice to keep Langton’s ant inside a rectangle for a superlinear number of updates. For every width **N ≥ 26**, an explicit colouring and starting pose give at least **N√N / 4** updates before the first exit. This answers Kossi Roland Etse’s question about linear escape bounds at fixed height.
+
+[Illustrated guide and interactive board replay](https://imfinn.github.io/langton-two-black/five-row-delay/) · [Lean theorems](five_row/FiveRow/Result.lean) · [Axiom audit](five_row/Audit.txt) · [Build instructions and checker](five_row/)
+
 ## Check the two-black-cell proof
 
 The proof combines mathematical arguments about infinitely many placements with calculations that check a finite collection of cases. Lean checks the mathematical arguments, and the calculations run as compiled Lean programs. Those calculations rely on Lean's compiler and runtime. The [verification report](AUDIT.md) and [technical trust explanation](TRUST.md) give the full details.

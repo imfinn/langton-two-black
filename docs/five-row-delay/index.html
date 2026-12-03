@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>The five-row delay | Langton’s ant</title>
+  <meta name="description" content="Follow Langton’s ant through a family of five-row rectangles whose first-exit times grow at least as fast as width to the power 3/2.">
+  <meta property="og:title" content="The five-row delay">
+  <meta property="og:image" content="https://imfinn.github.io/langton-two-black/five-row-delay/assets/column-by-time.png">
+  <meta property="og:image:alt" content="Horizontal position of the ant over all 1,103 updates of a 26-column example.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-two-black/five-row-delay/">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png" type="image/png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#replay">Replay</a><a href="#growth">Growth</a><a href="#proof">Proof</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+        <h1 id="title"><span>The five-row</span><strong>delay.</strong></h1>
+        <p class="hero-description">How long can an ant stay on a board just five rows high? In 26 columns, this ant takes 1,103 steps to leave. As the boards widen, the steps per column grow without bound.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the escape</a><a class="text-link" href="#growth">See the bound</a></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-figure-header"><span>Back and forth across the strip</span><span>5 × 26</span></div>
+        <img src="assets/column-by-time.png" width="1200" height="870" alt="Column versus update. The ant starts in column 13, makes repeated crossings across the board, and leaves above column 20 at step 1,103.">
+        <figcaption class="hero-legend"><span><i class="legend-start" aria-hidden="true"></i>Start</span><span><i class="legend-end" aria-hidden="true"></i>First exit</span></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="wrap section" id="replay" aria-labelledby="replay-heading">
+    <div class="section-intro"><h2 id="replay-heading">Follow one escape.</h2>
+      <p>Start at the middle cut, in row 1, facing east. Each update turns the ant left on black or right on white, flips its cell, and moves it one square. The first step outside counts.</p></div>
+    <figure class="viewer">
+      <div class="viewer-bar"><strong id="board-name">5 rows × 26 columns</strong><span>Columns and rows start at 0</span></div>
+      <img id="board-fallback" src="assets/initial-board.png" width="1120" height="320" alt="The 26-column initial board. The ant starts facing east at column 13, row 1.">
+      <canvas id="board" width="1120" height="320" hidden aria-label="Board at the selected update"></canvas>
+      <figcaption class="pose" id="pose">Column 13 · Row 1 · Facing east</figcaption>
+      <div class="controls" id="controls" hidden>
+        <div class="scrub"><label for="time">Update</label><input id="time" type="range" min="0" max="1103" value="0"><output id="time-label" for="time">0 / 1,103</output></div>
+        <div class="actions">
+          <div class="buttons"><button type="button" class="button button-violet" id="play">Play</button><button type="button" class="button button-outline" id="step">Step</button><button type="button" class="button button-outline" id="exit">Go to exit</button></div>
+          <label class="family-picker">Board <select id="family"><option value="2">5 × 26</option><option value="3">5 × 42</option><option value="4">5 × 62</option></select></label>
+        </div>
+      </div>
+    </figure>
+    <p class="figure-note">The green triangle marks the head and its direction. A blank margin above the top row shows where the ant lands when it leaves.</p>
+  </section>
+
+  <section class="section meaning" id="growth" aria-labelledby="growth-heading">
+    <div class="wrap growth-layout">
+      <div class="growth-copy">
+        <h2 id="growth-heading">Why five rows suffice.</h2>
+        <p>Choose an integer <i>n</i> ≥ 2. Build a rectangle of width <i>N</i>(<i>n</i>) by placing repeated pairs of columns on each side of the starting cut. The first exit takes <i>T</i>(<i>n</i>) updates.</p>
+        <div class="formulas"><p><i>N</i>(<i>n</i>) = 2(<i>n</i>² + 3<i>n</i> + 3)</p><p>3<i>T</i>(<i>n</i>) = 112<i>n</i>³ + 240<i>n</i>² + 536<i>n</i> + 381</p></div>
+        <p>The width grows quadratically in <i>n</i> and the time grows cubically. Thus <i>T</i> grows as <i>N</i><sup>3/2</sup> along these widths. Doubling <i>n</i> eventually costs about four times the space and eight times the time.</p>
+      </div>
+      <div class="table-wrap">
+        <table><caption>Exact times for the constructed boards</caption>
+          <thead><tr><th scope="col"><i>n</i></th><th scope="col">Width</th><th scope="col">Steps</th><th scope="col">Steps / column</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2</th><td>26</td><td>1,103</td><td>42.4</td></tr>
+            <tr><th scope="row">3</th><td>42</td><td>2,391</td><td>56.9</td></tr>
+            <tr><th scope="row">4</th><td>62</td><td>4,511</td><td>72.8</td></tr>
+            <tr><th scope="row">10</th><td>266</td><td>47,247</td><td>177.6</td></tr>
+            <tr><th scope="row">20</th><td>926</td><td>334,367</td><td>361.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="proof" aria-labelledby="proof-heading">
+    <div class="section-intro"><h2 id="proof-heading">From one board to a family.</h2><p>The argument follows the ant one column at a time. This accounts for return visits, when the ant meets colours it changed earlier.</p></div>
+    <div class="proof-grid">
+      <article><h3>Trace each column</h3><p>After entering horizontally, the ant turns and moves vertically. Unless that move leaves the strip, its next turn sends it horizontally into a neighbouring column. A full visit therefore costs two steps.</p></article>
+      <article><h3>Match neighbouring traces</h3><p>For each column, record the row and direction of every crossing of its left and right edges, in order. The two columns sharing an edge must describe the same crossings. The companion checker tests 47 parameterized interfaces, including the middle cut and the end columns.</p></article>
+      <article><h3>Count up to the exit</h3><p>The agreed crossing lists describe one walk ending above row 4. Each visit costs two updates except the last, which costs one. Counting the repeated pieces of those lists gives the cubic formula.</p></article>
+    </div>
+    <div class="scope" id="lean"><h3>Formal verification</h3><p id="lean-status">Lean proves the first-exit formula for every integer <i>n</i> ≥ 2 under the ordinary one-cell update. It proves that this is the least update with the head outside, establishes the all-width lower bound, and rules out every real linear coefficient. Lean’s axiom audit lists only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> for all four theorems.</p>
+    <div class="source-links"><a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/FiveRow/Result.lean">Four main theorems</a>
+      <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/Audit.txt">Axiom audit</a>
+      <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/tree/main/five_row">Build instructions</a>
+      <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/FiveRow/Cell.lean">Cell rule and first-exit definition</a>
+      <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/five_row_certificate.py">Companion checker</a></div></div>
+  </section>
+
+  <section class="section lean" aria-labelledby="question-heading"><div class="wrap lean-layout">
+    <div><h2 id="question-heading">Etse’s question.</h2><p>Let <i>S</i><sub>H,N</sub> be the maximum first-exit time over initial colourings and headed starts on an <i>H</i>-row board of width <i>N</i>. Etse asked whether a single function <i>f</i> could bound every such time by <i>f</i>(<i>H</i>)<i>N</i>.</p>
+    <p>At height five, the constructed ratios <i>T</i>(<i>n</i>)/<i>N</i>(<i>n</i>) exceed any fixed constant. This gives a negative answer. Padding on the right preserves every move through the vertical exit. Consecutive constructed widths grow by a factor of at most two, giving an explicit lower bound of <i>N</i>√<i>N</i>/4 updates at every width <i>N</i> ≥ 26. Etse’s upper bound at height five is O(<i>N</i>³), leaving a gap in the exponent for the maximum.</p></div>
+    <ul class="proof-downloads">
+      <li><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html#S5"><strong>How Long Can the Escaping Ant Be Confined?</strong><span>Kossi Roland Etse · MFCS 2026 · Theorem 12 gives the upper bound. Section 5 poses the fixed-height question.</span></a></li>
+      <li><a href="https://www.kehao.me/papers/langtons-ant-four-row-escape/"><strong>Exact Escape Times of Langton’s Ant in Four Rows</strong><span>Hao Ke · 2026 preprint · Gives the four-row maximum 34N − 150 for N ≥ 13.</span></a></li>
+      <li><a href="https://www.kehao.me/papers/langtons-ant-clock/"><strong>An Ant on the Clock</strong><span>Hao Ke · 2026 preprint · A clock argument also yields a cubic upper bound at height five.</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>Langton’s ant · The five-row delay</span><a href="../shortest-highway/">The shortest highway</a><a href="../positive-speed/">Positive speed forces translation</a></div></footer>
+</body>
+</html>
