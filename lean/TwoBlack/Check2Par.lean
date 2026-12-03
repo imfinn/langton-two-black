@@ -26,7 +26,7 @@ theorem zoneLoopB_sound {c1 c2 : CorridorData} {far : Bool} {f : FState} {t k : 
     simp only [zoneLoopB, Bool.and_eq_true] at h
     intro j hj
     cases j with
-    | zero => simpa using h.1
+    | zero => simpa only [Nat.add_zero, frun] using h.1
     | succ j => rw [frun, show t + (j + 1) = (t + 1) + j by omega]; exact ih h.2 j (by omega)
 
 /-- the band of corridor 2 lies in corridor 1's zone on side `far` (arithmetic form) -/

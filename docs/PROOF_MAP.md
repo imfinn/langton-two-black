@@ -2,6 +2,8 @@
 
 This map describes the supplied revision-4 source. All names below are in namespace `TwoBlack`. A successful clean build and the actual axiom report are required in addition to this source inspection; see `AUDIT.md`.
 
+A later [Lean corollary](../exact_two_black/ExactTwoBlack.lean) transports the recurrence to the finite-paint model of the shortest-highway theorem. It identifies the phases of the standard highway, including the colours read, and the least positive translating period. [Model correspondence](../exact_two_black/ExactTwoBlack/Models.lean) · [Corollary audit](../exact_two_black/Audit.txt)
+
 ## Meaning of the statement
 
 `Basic.lean` defines `Pt` with two `Int` coordinates and `State` with `black : Pt → Bool`, `pos : Pt`, and `dir : Dir`. The board is infinite; a state's board need not be finitely supported until a cardinality premise is imposed. North is positive y. Each `step` reads the cell under the ant, turns right on white or left on black, flips that cell, and then moves one unit in the new heading. `run` iterates that rule over natural-number time.

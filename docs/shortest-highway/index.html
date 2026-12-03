@@ -28,6 +28,7 @@
       </a>
       <div class="nav-links">
         <a href="#motion">Motion</a>
+        <a href="#two-black">Two black cells</a>
         <a href="#proof">Proof</a>
         <a href="#lean">Lean</a>
       </div>
@@ -145,11 +146,33 @@
       <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/shortest-highway-v0.1.0/shortest_highway/README.md">Read the proof outline and reproduction instructions</a>
     </section>
 
+    <section class="meaning section" id="two-black" aria-labelledby="two-black-title">
+      <div class="wrap meaning-layout">
+        <figure class="word-figure">
+          <figcaption>One period of the standard turn sequence</figcaption>
+          <div class="word-rows">
+              <div><span>1–26</span><code><i>RR<b>LL</b>R<b>L</b>RRRR<b>L</b>R<b>L</b></i><i><b>LLL</b>RRRR<b>L</b>RR<b>L</b>RR</i></code></div>
+              <div><span>27–52</span><code><i>RR<b>LLLL</b>R<b>L</b>RRRR<b>L</b></i><i>RRRR<b>LLLL</b>R<b>L</b>RRR</i></code></div>
+              <div><span>53–78</span><code><i>R<b>L</b>R<b>LL</b>RR<b>LLLL</b>RR</i><i><b>LL</b>RRRR<b>LL</b>RR<b>L</b>R<b>L</b></i></code></div>
+              <div><span>79–104</span><code><i><b>L</b>R<b>LL</b>R<b>L</b>R<b>LL</b>RRRR</i><i><b>LL</b>R<b>LL</b>RRRR<b>LL</b>RR</i></code></div>
+          </div>
+          <p>R = turn right on white<br>L = turn left on black</p>
+        </figure>
+        <div class="meaning-copy">
+          <h2 id="two-black-title">Two black cells lead to this highway.</h2>
+          <p>Place up to two black cells anywhere on an otherwise white grid and start the ant at any position and heading. Once its 104-step diagonal repetition begins, the ant follows the standard turn sequence from that same step. It may enter at any phase and travel along any of the four diagonals.</p>
+          <p>The two-cell proof supplies the onset and diagonal advance. The equality case of the shortest-highway theorem identifies the phase and orientation. Together they also give 104 as the least positive translating period.</p>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/exact_two_black/ExactTwoBlack.lean">Read the combined Lean theorem</a><br>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/exact_two_black/Audit.txt">Check the combined theorem’s assumptions</a>
+        </div>
+      </div>
+    </section>
+
     <section class="lean section" id="lean" aria-labelledby="lean-title">
       <div class="wrap lean-layout">
         <div>
           <h2 id="lean-title">Check the proof.</h2>
-          <p>The public theorem and its two corollaries depend only on Lean’s three standard logical axioms.</p>
+          <p>The minimum-period and equality theorems depend only on Lean’s three standard logical axioms. The two-black-cell result also uses the compiled checks in its recurrence proof.</p>
           <pre class="audit"><code><span>#print axioms</span>
 Highway.standard_highway_is_shortest
 
@@ -172,7 +195,7 @@ Highway.standard_highway_is_shortest
       <span>Langton’s ant · The shortest highway</span>
       <a href="../five-row-delay/">The five-row delay</a>
       <a href="../positive-speed/">Positive speed forces translation</a>
-      <a href="https://github.com/imfinn/langton-two-black#two-black-cells-anywhere">Related result for two black cells</a>
+      <a href="https://github.com/imfinn/langton-two-black#two-black-cells-anywhere">Two-cell proof and animation</a>
     </div>
   </footer>
 </body>

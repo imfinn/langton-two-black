@@ -2,6 +2,8 @@
 
 The formal conclusion is `∀ s, AtMostTwoBlack s → ReachesP104 s` in the supplied Lean 4.30.0 definitions. It is a computer-assisted proof using `native_decide`, with ordinary proofs of the checkers' soundness and the unbounded assembly. It is not a proof whose finite computations are all reduced by the kernel.
 
+The later [combined theorem](exact_two_black/ExactTwoBlack.lean) adds exact standard-highway identification and least positive translating period. Its dependencies include the computational checks in the two-cell recurrence proof. [Combined axiom audit](exact_two_black/Audit.txt)
+
 ## A. What Lean checks mathematically
 
 The kernel checks the proof terms for the infinite-board dynamics, simulator correspondence, coupling, half-plane certificates, corridor transport/succession, one- and two-parameter family induction, tail descent, checker soundness, child partition transport, pose normalization, and final assembly. Standard logical axioms appearing in the final dependency report are `propext`, `Quot.sound`, and `Classical.choice`.

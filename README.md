@@ -2,15 +2,16 @@
 
 **A computer-assisted proof for classical Langton's ant, checked with Lean.**
 
-> **Every start with at most two black cells eventually repeats a 104-step pattern along a diagonal.**
+> **Every start with at most two black cells eventually follows the standard 104-step highway.**
 >
 > Start with an otherwise white, infinite square grid. Place the black cells anywhere, and put the ant at any position, facing any direction. Eventually, its directions and the colors it encounters repeat every 104 steps. With each repetition, the ant advances **two rows and two columns along one of the four diagonals**.
 >
 > **There is no bound on how far apart the cells may be.**
 
 ```lean
-theorem TwoBlack.theoremA :
-  ∀ s, AtMostTwoBlack s → ReachesP104 s
+open TwoBlack in
+theorem TwoBlack.exact_standard_highway (s : State) (h : AtMostTwoBlack s) :
+  ∃ o, PermanentP104 (run o s) ∧ ExactStandardFrom s o
 ```
 
 [Read the paper](paper/TWO_BLACK_CELLS_REVISED.md) · [How the proof works](docs/PLAIN_ENGLISH.md) · [Research context](docs/LITERATURE_REVIEW.md) · [Shortest-highway page](https://imfinn.github.io/langton-two-black/shortest-highway/) · [Positive-speed page](https://imfinn.github.io/langton-two-black/positive-speed/)
@@ -41,7 +42,9 @@ The corridor arguments and the complete treatment of the second cell are the cen
 
 ## The repeating pattern
 
-The repeating pattern describes the ant's movement, facing direction, and the colors it encounters. Its painted trail can keep growing, with earlier debris left behind. The formal theorem establishes a 104-step repetition and the diagonal advance. The precise sequence of turns in the familiar highway from an all-white start is discussed separately in the [theorem guide](docs/PLAIN_ENGLISH.md#what-the-theorem-says).
+The repeating pattern describes the ant's movement, facing direction, and the colors it encounters. Its painted trail can keep growing, with earlier debris left behind. The two-cell recurrence supplies an onset for 104-step translation. Lean now connects it to the minimum-period classification. At that very onset the ant follows a cyclic phase of the standard highway, up to a fixed rotation by a multiple of 90° and spatial translation, and its least positive translating period is 104. The combined proof inherits the compiled checks used to establish recurrence.
+
+[Illustrated turn sequence](https://imfinn.github.io/langton-two-black/shortest-highway/#two-black) · [Combined Lean theorem](exact_two_black/ExactTwoBlack.lean) · [Build instructions](exact_two_black/) · [Combined axiom audit](exact_two_black/Audit.txt)
 
 ## The shortest translating period
 
@@ -49,15 +52,15 @@ A companion formalization proves that **104 is the least translating period over
 
 [Illustrated companion page](https://imfinn.github.io/langton-two-black/shortest-highway/) · [Theorem and reproduction instructions](shortest_highway/README.md) · [Axiom audit](shortest_highway/Audit.txt) · [Generated certificate download](https://github.com/imfinn/langton-two-black/releases/tag/shortest-highway-v0.1.0)
 
-## Positive escape speed forces translation
+## Positive escape speed and eventual translation
 
-For the ordinary Langton’s ant from any finite initial black paint, positive upper escape speed along a signed coordinate direction forces an eventually translating trajectory. Lean 4.19.0 checked the record count, the fixed-block estimate, and the final theorem with only `propext`, `Classical.choice`, and `Quot.sound`.
+For each finite seed, three conditions are equivalent. The trajectory eventually translates, the ant has positive upper escape speed, and there is a seed-dependent constant **A** such that the ant reaches arbitrarily large radii **R** within **A × R** steps. Here radius means maximum coordinate displacement from the starting square. Lean checks both equivalences using only `propext`, `Classical.choice`, and `Quot.sound`.
 
-[Illustrated companion page](https://imfinn.github.io/langton-two-black/positive-speed/) · [Lean project and reproduction](positive_speed/README.md) · [Axiom audit](positive_speed/CHECKED.txt#L23) · [Source download](https://github.com/imfinn/langton-two-black/releases/tag/positive-speed-v0.1.0)
+[Illustrated companion page](https://imfinn.github.io/langton-two-black/positive-speed/) · [Lean project and reproduction](positive_speed/README.md) · [Equivalence theorems](positive_speed/Langton/Escape.lean) · [Axiom audit](positive_speed/CHECKED.txt)
 
 ## The five-row delay
 
-Five rows suffice to keep Langton’s ant inside a rectangle for a superlinear number of updates. For every width **N ≥ 26**, an explicit colouring and starting pose give at least **N√N / 4** updates before the first exit. This answers Kossi Roland Etse’s question about linear escape bounds at fixed height.
+Five rows suffice to keep Langton’s ant inside a rectangle for a superlinear number of updates. For every width **N ≥ 26**, an explicit colouring and starting pose give at least **[1103 / (41√41)] × N√N** updates before the first exit. This coefficient, approximately 4.201455, is attained by padding the 26-column board to width 41. This answers Kossi Roland Etse’s question about linear escape bounds at fixed height.
 
 [Illustrated guide and interactive board replay](https://imfinn.github.io/langton-two-black/five-row-delay/) · [Lean theorems](five_row/FiveRow/Result.lean) · [Axiom audit](five_row/Audit.txt) · [Build instructions and checker](five_row/)
 
@@ -76,7 +79,7 @@ bash ./scripts/validate.sh --clean
 
 This builds the proof, prints its logical assumptions, and runs tests that deliberately corrupt the check data to confirm that the checkers reject those changes. The recorded clean build took about 91 minutes; build time varies by machine.
 
-The proof uses **Lean 4.30.0 with no external Lean packages**. All required proof data are included. [Reproduction instructions](REPRODUCIBILITY.md) also cover data generation, independent simulations, and the manual GitHub Actions validation workflow.
+The original two-black-cell recurrence proof uses **Lean 4.30.0 with no external Lean packages**. All required proof data are included. [Reproduction instructions](REPRODUCIBILITY.md) also cover data generation, independent simulations, and the manual GitHub Actions validation workflow.
 
 ## Read further
 

@@ -1,0 +1,15 @@
+name = "exact_two_black"
+version = "0.1.0"
+defaultTargets = ["ExactTwoBlack"]
+
+[[require]]
+name = "shortest_highway"
+path = "../shortest_highway"
+
+[[lean_lib]]
+name = "TwoBlack"
+srcDir = "../lean"
+precompileModules = true
+
+[[lean_lib]]
+name = "ExactTwoBlack"

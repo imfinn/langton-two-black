@@ -36,7 +36,9 @@ The comparison takes place on one side of a straight line, a region called a hal
 
 After some finite time, the ant's position, facing direction, and the color it reads repeat every 104 steps, with its position advancing two rows and two columns along one of the four diagonals. The ant may leave old debris behind and keep adding to its painted trail.
 
-The formal statement specifies that repetition and advance. It does not specify the exact sequence of turns in the familiar highway from an all-white start; identification of that sequence comes from separate computational checks. It also does not assert that 104 is the shortest possible period.
+The equality case of the shortest-highway theorem identifies the standard highway whenever a finite-seed run translates with period 104. A Lean proof now applies that result at the onset supplied by the two-cell theorem. From that same time the ant follows the standard turn sequence, up to a cyclic shift. A fixed rotation by a multiple of 90° and a change of origin align the paths. The least positive translating period is 104. [Combined Lean theorem](../exact_two_black/ExactTwoBlack.lean) · [Illustrated turn sequence](https://imfinn.github.io/langton-two-black/shortest-highway/#two-black)
+
+The two-cell recurrence uses verified checkers evaluated by the Lean compiler. The word classification uses the kernel-checked shortest-highway result. The combined theorem inherits the recurrence proof’s computational assumptions. [Combined axiom audit](../exact_two_black/Audit.txt)
 
 The theorem covers zero, one, or two initially black cells. The question for arbitrary finite initial patterns, including a general guarantee for three cells, remains open.
 

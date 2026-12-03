@@ -447,6 +447,7 @@ theorem checkPart_sound (F : Fam1) (H : Hint1) (P : PartHint) (ks : List (FamD �
       rw [runX0, runX0]
       apply this
       rw [runX0] at hφ
+      rw [hcdδ] at hφ
       simpa using hφ
     · exfalso
       obtain ⟨c, w, hw, rfl⟩ : ∃ c w, w < 104 ∧ t = H.s + w + c * 104 :=

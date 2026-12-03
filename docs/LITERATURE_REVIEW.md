@@ -37,13 +37,13 @@ The important achievement is the mathematical explanation of why finitely many c
 
 ## Exact scope and trust
 
-The final predicate establishes all-future repetition of position, heading and read color in 104 phases, with a drift `(±2, ±2)` per cycle. Initial support and ant pose are unrestricted apart from the cardinality condition.
+The original theorem’s predicate establishes all-future repetition of position, heading and read color in 104 phases, with a drift `(±2, ±2)` per cycle. Initial support and ant pose are unrestricted apart from the cardinality condition.
 
-It does not explicitly assert whole-board translation, the blank highway's exact turn word or that 104 is the least period. Full-board equality would unnecessarily exclude retained debris and a growing wake. Identifying the exact word is a useful additional result. The manuscript's Section 1 correctly separates the external checker's word identification from the current Lean statement; that distinction should be retained in public summaries.
+The board can keep old debris and gain a wake. The revised manuscript identified the blank highway’s turn word through a separate computation. The later [combined Lean theorem](../exact_two_black/ExactTwoBlack.lean) proves that exact word at the onset supplied by the recurrence theorem and proves that 104 is the least positive translating period.
 
 The original source passed a fresh Lean 4.30.0 build. The actual report contains three standard axioms and 61 generated native-computation axioms, with no `sorryAx` or additional authored axioms. In this Lean version, successful compiled Boolean evaluation introduces an auxiliary axiom. The kernel checks the subsequent mathematics relative to those assertions; it does not independently reduce the entire computation. [Pinned Lean implementation](https://raw.githubusercontent.com/leanprover/lean4/d024af099ca4bf2c86f649261ebf59565dc8c622/src/Lean/Meta/Native.lean).
 
-The appropriate description is a Lean-checked computer-assisted proof with trusted compiled computations. C++/Python generator correctness is not an additional theorem premise because Lean verifies the required properties of their candidate data. Their stronger word-identification claims, detailed statistics and historical operation totals retain separate evidentiary status. The historical 134-billion-update run was not independently repeated. See [TRUST.md](../TRUST.md).
+The appropriate description is a Lean-checked computer-assisted proof with trusted compiled computations. C++/Python generator correctness is not an additional theorem premise because Lean verifies the required properties of their candidate data. The exact word has since been proved in Lean. The historical operation counts and detailed statistics remain separate computational evidence. The historical 134-billion-update run was not independently repeated. See [TRUST.md](../TRUST.md).
 
 ## Two context corrections
 
@@ -58,7 +58,7 @@ Jillhewar's current public repository goes beyond the July preprint in its claim
 These recommendations are incorporated in the [revised manuscript](../paper/TWO_BLACK_CELLS_REVISED.md); the [revision notes](../paper/REVISION_NOTES.md) identify the changes. The original manuscript remains available for comparison.
 
 1. Center the abstract on the unbounded theorem and the proof that finite checks cover infinitely many placements. Keep the historical operation count as computational context.
-2. Retain the observation-based statement and separately label standard turn-word identification. A formal word-identification corollary would strengthen the public claim.
+2. The original result establishes the observation-based recurrence. The later [combined Lean theorem](../exact_two_black/ExactTwoBlack.lean) formally identifies the exact standard turn sequence and least translating period at the same onset.
 3. State the required one-/two-corridor formalization scope and compiled-computation trust consistently. Keep broader corridor statements and the three-cell outlook separate.
 4. Use “cover” where disjointness is not proved. Correct the axiom wording and “no hypotheses” phrasing listed in the [manuscript review](MANUSCRIPT_REVIEW.md).
 5. Update *Ants on the highway* to its 2025 journal citation. Cite Etse as LIPIcs volume 386, article 49, pages 49:1–49:17. Add the earlier circuit constructions alongside Ke's closer predecessor.

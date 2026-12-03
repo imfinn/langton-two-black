@@ -157,7 +157,7 @@ theorem c4loopB_sound {cd : CorridorData} {f : FState} {t k : Nat} (h : c4loopB 
     simp only [c4loopB, Bool.and_eq_true] at h
     intro j hj
     cases j with
-    | zero => simpa using h.1
+    | zero => simpa only [Nat.add_zero, frun] using h.1
     | succ j => rw [frun, show t + (j + 1) = (t + 1) + j by omega]; exact ih h.2 j (by omega)
 
 def switchB (cd : CorridorData) (f0 : FState) (j : Nat) : Bool :=
