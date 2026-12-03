@@ -14,7 +14,7 @@ T(n) = (112n³ + 240n² + 536n + 381) / 3,
 
 at column `N(n)/2 + 2n + 3`. Each update turns left on black or right on white, flips the cell, and advances one square. The update that crosses the boundary is included.
 
-At **every width N ≥ 26**, a five-row board keeps the ant inside until at least **N√N/4 updates**. Padding to the right preserves the trajectory up to its exit through the top. In particular, no constant times width bounds all five-row exit times. This answers the fixed-height question in [section 5 of Etse’s MFCS paper](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html).
+At **every width N ≥ 26**, a five-row board keeps the ant inside until at least **c N√N updates**, where c = 1103/(41√41) ≈ 4.201455. Padding to the right preserves the trajectory up to its exit through the top. Width 41 attains the coefficient for this padding rule. The 26-column board receives 15 extra columns and still exits on update 1,103. In particular, no constant times width bounds all five-row exit times. This answers the fixed-height question in [section 5 of Etse’s MFCS paper](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html).
 
 ## Check the proof
 
@@ -28,7 +28,7 @@ lake env lean Audit.lean
 python3 five_row_certificate.py
 ```
 
-Lake checks the four main statements independently of Python. The audit prints their transitive axiom dependencies. The last command separately reruns the symbolic checker printed in Appendix A of the supplied proof companion, including its 47 parameterized interface checks and its direct simulations at n = 2 and n = 3. Run Python with assertions enabled.
+Lake checks the six audited statements independently of Python. The audit prints their transitive axiom dependencies. The last command separately reruns the symbolic checker printed in Appendix A of the supplied proof companion, including its 47 parameterized interface checks and its direct simulations at n = 2 and n = 3. Run Python with assertions enabled.
 
 ## Read the formalization
 
@@ -36,6 +36,8 @@ Lake checks the four main statements independently of Python. The audit prints t
 | --- | --- |
 | `FiveRow.five_row_first_exit` | Exact first-exit time and pose of the explicit board for every n ≥ 2 |
 | `FiveRow.first_exit_time_is_least` | T(n) is the least iteration of the one-cell update that places the head outside |
+| `FiveRow.five_row_padded_lower_bound` | Uniform coefficient 1103/(41√41) for every N ≥ 26 |
+| `FiveRow.padded_ratio_at_41` | The selected width-41 witness attains the coefficient exactly |
 | `FiveRow.five_row_lower_bound` | Every width N ≥ 26 admits a witness taking at least N√N/4 updates |
 | `FiveRow.five_row_superlinear` | For each real C and width threshold there is a valid board beyond the threshold taking more than C times its width |
 

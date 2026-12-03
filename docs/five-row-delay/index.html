@@ -31,7 +31,7 @@
         <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
         <h1 id="title"><span>The five-row</span><strong>delay.</strong></h1>
         <p class="hero-description">How long can an ant stay on a board just five rows high? In 26 columns, this ant takes 1,103 steps to leave. As the boards widen, the steps per column grow without bound.</p>
-        <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the escape</a><a class="text-link" href="#growth">See the bound</a></div>
+        <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the escape</a><a class="text-link" href="#sharp-bound">See the bound</a></div>
       </div>
       <figure class="hero-figure">
         <div class="hero-figure-header"><span>Back and forth across the strip</span><span>5 × 26</span></div>
@@ -43,7 +43,7 @@
 
   <section class="wrap section" id="replay" aria-labelledby="replay-heading">
     <div class="section-intro"><h2 id="replay-heading">Follow one escape.</h2>
-      <p>Start at the middle cut, in row 1, facing east. Each update turns the ant left on black or right on white, flips its cell, and moves it one square. The first step outside counts.</p></div>
+      <p>Start at the construction’s middle cut, in row 1, facing east. Each update turns the ant left on black or right on white, flips its cell, and moves it one square. The first step outside counts.</p></div>
     <figure class="viewer">
       <div class="viewer-bar"><strong id="board-name">5 rows × 26 columns</strong><span>Columns and rows start at 0</span></div>
       <img id="board-fallback" src="assets/initial-board.png" width="1120" height="320" alt="The 26-column initial board. The ant starts facing east at column 13, row 1.">
@@ -53,11 +53,11 @@
         <div class="scrub"><label for="time">Update</label><input id="time" type="range" min="0" max="1103" value="0"><output id="time-label" for="time">0 / 1,103</output></div>
         <div class="actions">
           <div class="buttons"><button type="button" class="button button-violet" id="play">Play</button><button type="button" class="button button-outline" id="step">Step</button><button type="button" class="button button-outline" id="exit">Go to exit</button></div>
-          <label class="family-picker">Board <select id="family"><option value="2">5 × 26</option><option value="3">5 × 42</option><option value="4">5 × 62</option></select></label>
+          <label class="family-picker">Board <select id="family"><option value="2">5 × 26</option><option value="41" data-family="2" data-padding="15">5 × 41 (padded)</option><option value="3">5 × 42</option><option value="4">5 × 62</option></select></label>
         </div>
       </div>
     </figure>
-    <p class="figure-note">The green triangle marks the head and its direction. A blank margin above the top row shows where the ant lands when it leaves.</p>
+    <p class="figure-note">The green triangle marks the head and its direction. The margin above the top row shows the landing square at first exit. The 41-column option adds 15 white columns to the right of the 26-column board and keeps the ant at its original start.</p>
   </section>
 
   <section class="section meaning" id="growth" aria-labelledby="growth-heading">
@@ -90,8 +90,14 @@
       <article><h3>Match neighbouring traces</h3><p>For each column, record the row and direction of every crossing of its left and right edges, in order. The two columns sharing an edge must describe the same crossings. The companion checker tests 47 parameterized interfaces, including the middle cut and the end columns.</p></article>
       <article><h3>Count up to the exit</h3><p>The agreed crossing lists describe one walk ending above row 4. Each visit costs two updates except the last, which costs one. Counting the repeated pieces of those lists gives the cubic formula.</p></article>
     </div>
-    <div class="scope" id="lean"><h3>Formal verification</h3><p id="lean-status">Lean proves the first-exit formula for every integer <i>n</i> ≥ 2 under the ordinary one-cell update. It proves that this is the least update with the head outside, establishes the all-width lower bound, and rules out every real linear coefficient. Lean’s axiom audit lists only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> for all four theorems.</p>
-    <div class="source-links"><a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/FiveRow/Result.lean">Four main theorems</a>
+    <div class="scope" id="sharp-bound">
+      <h3>A guarantee at every width from 26 onward</h3>
+      <p>Choose the widest constructed board that fits, then add white columns on the right. The ant first exits through the top, so the padding preserves its whole path and its exit time. For every integer width <i>N</i> ≥ 26, this gives a five-row board whose first-exit time <i>T</i> satisfies</p>
+      <div class="formulas"><div><i>T</i> ≥ <i>C</i> × <i>N</i>√<i>N</i></div><div><i>C</i> = 1103 / (41√41) ≈ 4.201455</div></div>
+      <p>At width 41 the widest construction that fits has 26 columns. Its 1,103 steps give equality, so this coefficient is the best possible for this padding rule. A different colouring at the same width could last longer.</p>
+    </div>
+    <div class="scope" id="lean"><h3>Formal verification</h3><p id="lean-status">Lean proves the first-exit formula for every integer <i>n</i> ≥ 2 under the ordinary one-cell update. It proves that this is the least update with the head outside, establishes the sharp coefficient for the padded family, and rules out every real linear coefficient. Lean’s axiom audit lists only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+    <div class="source-links"><a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/FiveRow/Result.lean">First-exit and lower-bound theorems</a>
       <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/Audit.txt">Axiom audit</a>
       <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/tree/main/five_row">Build instructions</a>
       <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/five_row/FiveRow/Cell.lean">Cell rule and first-exit definition</a>
@@ -100,7 +106,7 @@
 
   <section class="section lean" aria-labelledby="question-heading"><div class="wrap lean-layout">
     <div><h2 id="question-heading">Etse’s question.</h2><p>Let <i>S</i><sub>H,N</sub> be the maximum first-exit time over initial colourings and headed starts on an <i>H</i>-row board of width <i>N</i>. Etse asked whether a single function <i>f</i> could bound every such time by <i>f</i>(<i>H</i>)<i>N</i>.</p>
-    <p>At height five, the constructed ratios <i>T</i>(<i>n</i>)/<i>N</i>(<i>n</i>) exceed any fixed constant. This gives a negative answer. Padding on the right preserves every move through the vertical exit. Consecutive constructed widths grow by a factor of at most two, giving an explicit lower bound of <i>N</i>√<i>N</i>/4 updates at every width <i>N</i> ≥ 26. Etse’s upper bound at height five is O(<i>N</i>³), leaving a gap in the exponent for the maximum.</p></div>
+    <p>At height five, the constructed ratios <i>T</i>(<i>n</i>)/<i>N</i>(<i>n</i>) exceed any fixed constant. This gives a negative answer. The uniform lower bound above gives an explicit coefficient for the maximum at every width <i>N</i> ≥ 26. Etse’s upper bound at height five is O(<i>N</i>³), leaving a gap in the exponent for the maximum.</p></div>
     <ul class="proof-downloads">
       <li><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html#S5"><strong>How Long Can the Escaping Ant Be Confined?</strong><span>Kossi Roland Etse · MFCS 2026 · Theorem 12 gives the upper bound. Section 5 poses the fixed-height question.</span></a></li>
       <li><a href="https://www.kehao.me/papers/langtons-ant-four-row-escape/"><strong>Exact Escape Times of Langton’s Ant in Four Rows</strong><span>Hao Ke · 2026 preprint · Gives the four-row maximum 34N − 150 for N ≥ 13.</span></a></li>

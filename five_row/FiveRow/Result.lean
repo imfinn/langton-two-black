@@ -21,6 +21,23 @@ theorem five_row_lower_bound (N : ℕ) (hN : 26 ≤ N) :
       Cell.FirstExitAt s t x 5 .north ∧ (N : ℝ) * Real.sqrt N / 4 ≤ t :=
   all_widths_from_family five_row_first_exit (fun _ h => board_size h) N hN
 
+/-- A sharpened uniform constant for the same five-row boards and right-padding rule. -/
+theorem five_row_padded_lower_bound (N : ℕ) (hN : 26 ≤ N) :
+    ∃ (s : Cell.State) (t : ℕ) (x : ℤ), s.masks.length = N ∧
+      Cell.FirstExitAt s t x 5 .north ∧
+      (1103 / (41 * Real.sqrt 41)) * (N : ℝ) * Real.sqrt N ≤ t :=
+  padded_lower_bound_from_family five_row_first_exit (fun _ h => board_size h) N hN
+
+/-- At width 41 the padded witness itself attains this coefficient exactly. -/
+theorem padded_ratio_at_41 :
+    let s := Cell.pad (Cell.start 2) (List.replicate 15 0)
+    s.masks.length = 41 ∧ Cell.FirstExitAt s 1103 20 5 .north ∧
+      (1103 / (41 * Real.sqrt 41)) * (41 : ℝ) * Real.sqrt 41 = 1103 := by
+  refine ⟨by decide, Cell.first_exit_2.pad_right (by decide) _, ?_⟩
+  have h : Real.sqrt 41 ≠ 0 := by positivity
+  field_simp
+  ring
+
 /-- Arbitrarily large valid boards beat each real linear coefficient. -/
 theorem five_row_superlinear (C : ℝ) (lower : ℕ) :
     ∃ (s : Cell.State) (t : ℕ) (x : ℤ), lower ≤ s.masks.length ∧

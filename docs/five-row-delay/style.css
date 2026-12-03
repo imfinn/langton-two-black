@@ -43,3 +43,5 @@ tbody tr:last-child { border-bottom: 0; }
   .hero-figure-header { font-size: .8rem; }
   .buttons { gap: .4rem; }
 }
+
+.scope + .scope { margin-top: 2rem; }

@@ -2,3 +2,5 @@
 'FiveRow.first_exit_time_is_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiveRow.five_row_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiveRow.five_row_superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveRow.five_row_padded_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveRow.padded_ratio_at_41' depends on axioms: [propext, Classical.choice, Quot.sound]

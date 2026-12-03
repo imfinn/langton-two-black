@@ -22,11 +22,12 @@
     return west.reverse().concat(east);
   }
 
-  function load(n) {
+  function load(n, padding = 0) {
     pause();
     masks = initialBoard(n);
-    const replay = masks.slice();
     let x = masks.length / 2, y = 1, h = 1;
+    masks.push(...Array(padding).fill(0));
+    const replay = masks.slice();
     poses = [[x, y, h]];
     while (x >= 0 && x < masks.length && y >= 0 && y < 5) {
       const black = (replay[x] & (1 << y)) !== 0;
@@ -121,7 +122,10 @@
   byId("step").addEventListener("click", () => { pause(); seek(time + 1); });
   byId("exit").addEventListener("click", () => { pause(); seek(poses.length - 1); });
   byId("time").addEventListener("input", (e) => { pause(); seek(Number(e.target.value)); });
-  byId("family").addEventListener("change", (e) => load(Number(e.target.value)));
+  byId("family").addEventListener("change", (e) => {
+    const option = e.target.selectedOptions[0];
+    load(Number(option.dataset.family || option.value), Number(option.dataset.padding || 0));
+  });
   byId("board-fallback").hidden = true;
   byId("controls").hidden = false;
   canvas.hidden = false;
