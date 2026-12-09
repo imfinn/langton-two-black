@@ -8,6 +8,10 @@ For a finite initial seed of the ordinary ant, the following conditions are equi
 
 The constant A may depend on the seed. A translating orbit reaches **every** positive integer radius within such a bound. Whether every finite seed satisfies these conditions is still open. The two equivalences and the original speed implication use only `propext`, `Classical.choice` and `Quot.sound`. [Equivalences](Langton/Escape.lean) · [Forward implication](Langton/Uniform.lean) · [Axiom audit](CHECKED.txt)
 
+## Quantitative escape and related results
+
+The [December proof guide](DECEMBER.md) gives the stronger escape bound, a finite passage test, a translating-period bound, [discovery estimates](DISCOVERY.md), a [36-word test](MARKERS.md) and a [three-cell family](WAVE.md). Run `./check-december.sh` for this extended suite. The original `./check.sh` and default target remain focused on the escape-speed equivalences.
+
 ## Source
 
 The mathematical source is the uploaded `Langtons-Ant-Latest-Research-Wave-35(1).zip`,

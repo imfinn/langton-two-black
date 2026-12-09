@@ -1,0 +1,114 @@
+Langton.Ingress.matching_cuts  [propext, Quot.sound, Classical.choice]
+Langton.Ingress.Collision.forces  [propext, Quot.sound, Classical.choice]
+Langton.Ingress.entropy  [propext, Quot.sound, Classical.choice]
+Langton.Ingress.escape_bound  [propext, Quot.sound, Classical.choice]
+Langton.nontranslating_escape  [propext, Quot.sound, Classical.choice]
+Langton.fast_excursions_translate  [propext, Quot.sound, Classical.choice]
+Langton.Ingress.passage  [propext, Quot.sound, Classical.choice]
+Langton.fast_passage_translates  [propext, Quot.sound, Classical.choice]
+Langton.Ingress.speed_period  [propext, Quot.sound, Classical.choice]
+Langton.bounded_translating_period  [propext, Quot.sound, Classical.choice]
+Langton.Discovery.imbalance_of_verifies  [propext, Quot.sound, Classical.choice]
+Langton.Discovery.Deficit.budget_controls  [propext, Quot.sound, Classical.choice]
+Langton.Discovery.Deficit.square_bound_of_checks  [propext, Quot.sound, Classical.choice]
+Langton.Discovery.discovery_bound_attained  [propext, Quot.sound, Classical.choice]
+Langton.Markers.physical_iff  [propext, Quot.sound, Classical.choice]
+Langton.Markers.ten_counts  [propext, Quot.sound, Classical.choice]
+Langton.Markers.dictionary_size  []
+Langton.Markers.dictionary_minimal  [propext, Quot.sound, Classical.choice]
+Langton.Markers.short_criterion  [propext, Quot.sound, Classical.choice]
+Langton.Markers.marker_criterion  [propext, Quot.sound, Classical.choice]
+Langton.Markers.recurring_defect_iff  [propext, Quot.sound, Classical.choice]
+Langton.Markers.wave_positions  [propext, Quot.sound, Classical.choice]
+Langton.Markers.wave_types  [propext, Quot.sound, Classical.choice]
+Langton.Markers.wave_defects  [propext, Quot.sound, Classical.choice]
+Langton.Markers.Records.verify_sound  [propext, Quot.sound, Classical.choice]
+Langton.wave_primitive  [propext, Quot.sound]
+Langton.Wave.compose  [propext, Quot.sound]
+Langton.Wave.replay_sound  [propext, Quot.sound, Classical.choice]
+Langton.Wave.cycle_sound  [propext, Quot.sound, Classical.choice]
+Langton.threeSites_card  [propext, Quot.sound, Classical.choice]
+Langton.threeSeed_finite  [propext, Quot.sound, Classical.choice]
+Langton.Discovery.potential_verified  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.Deficit.prices_checked  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.first_color_imbalance  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.finite_discovery_bound  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.discovery_rate  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.sqrt_discovery_deficit  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.discovery_deficit_rate  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.discovery_displacement  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Discovery.tail_discovery_bound  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Markers.record_witnesses  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Markers.record_phases  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.Wave.certificate_ok  [propext, Quot.sound, Lean.ofReduceBool]
+Langton.threeBlack_wave  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_hasWave  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_maximal  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_primitive  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_motion  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_exit_bound  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_all_markers  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_defects  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_defect_types  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Langton.threeBlack_unbounded_defects  [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+Checked 31 standard-only and 22 compiler-dependent declarations.
+Langton.nontranslating_escape (c : Langton.State) (finite : Langton.FiniteInk c)
+  (slow : ¬Langton.EventuallyTranslating c) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, ∀ m ≤ N, ↑(Langton.escapeRadius c m) * Real.log (Real.log ↑N) ≤ (1 / 2 + ε) * ↑N
+Langton.fast_passage_translates (s : Langton.State) (d : Langton.Dir) (R T : ℕ)
+  (white : Langton.Admissible d s ((Langton.project d) s.pos)) (reach : ↑R ≤ (Langton.project d) (Langton.relPos s T))
+  (big : Langton.Ingress.cutoff 20 ≤ R)
+  (fast : ↑T < (2 * Real.log (Real.log ↑R) - 4 * Real.log (Real.log (Real.log ↑R)) - 48) * ↑R) :
+  ∃ i P v, i + P ≤ T ∧ 0 < (Langton.project d) v ∧ Langton.TranslatesFrom (Langton.run s i) P v
+Langton.bounded_translating_period {s : Langton.State} {P : ℕ} {v : Langton.Point} (finite : Langton.FiniteInk s)
+  (h : Langton.TranslatesFrom s P v) (d : Langton.Dir) (q : ℕ) (speed : ↑P ≤ ↑q * (Langton.project d) v) :
+  ∃ Q u, Q ≤ q * Langton.Ingress.cutoff (2 * q + 128) ∧ 0 < (Langton.project d) u ∧ Langton.TranslatesFrom s Q u
+Langton.Discovery.finite_discovery_bound (c : Langton.State) (h : Langton.FiniteInk c) (n : ℕ) :
+  (Langton.Discovery.sites c n).card ≤ (n + 7) / 2 + 2 * (Set.Finite.toFinset h).card
+Langton.Discovery.discovery_bound_attained (k : ℕ) :
+  ∃ c s,
+    (∀ (p : Langton.Point), c.board p = true ↔ p ∈ s) ∧
+      s.card = k ∧ (Langton.Discovery.sites c (8 * k + 13)).card = (8 * k + 13 + 7) / 2 + 2 * k
+Langton.Discovery.sqrt_discovery_deficit (c : Langton.State) (h : Langton.FiniteInk c) (n : ℕ) :
+  √↑n ≤ 2 * (↑n - 2 * ↑(Langton.Discovery.sites c n).card) + 169 * ↑(Set.Finite.toFinset h).card + 231
+Langton.Discovery.discovery_deficit_rate (c : Langton.State) (h : Langton.FiniteInk c) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 1 / 2 - ε ≤ (↑n - 2 * ↑(Langton.Discovery.sites c n).card) / √↑n
+Langton.Discovery.tail_discovery_bound {c : Langton.State} {t P : ℕ} {D : Langton.Point} (h : Langton.FiniteInk c)
+  (ht : Langton.TranslatesFrom (Langton.run c t) P D) :
+  ∃ r M, (∀ m ≥ M, (Langton.Discovery.newSitesAfter c t P m).card = r) ∧ |D.1| + |D.2| ≤ 2 * (↑P - 2 * ↑r) ∧ 2 * r < P
+Langton.Markers.ten_counts :
+  Langton.Markers.realizableTen.toFinset.card = 448 ∧
+    Langton.Markers.legalTen.toFinset.card = 84 ∧ Langton.Markers.defectTen.toFinset.card = 364
+Langton.Markers.dictionary_minimal (w : List Bool) :
+  w ∈ Langton.Markers.dictionary ↔
+    w.length ≤ 10 ∧
+      Langton.Markers.physical w = true ∧
+        Langton.Markers.onHighway w = false ∧
+          ∀ (u : List Bool), u <:+: w → u.length < w.length → Langton.Markers.onHighway u = true
+Langton.Markers.record_witnesses :
+  Langton.Markers.ExactlyDefects (Langton.Markers.Records.seed []) 4542 ∧
+    Langton.Markers.ExactlyDefects (Langton.Markers.Records.seed [(7, 7)]) 56163 ∧
+      Langton.Markers.ExactlyDefects (Langton.Markers.Records.seed [(-36, -11), (-2, -58)]) 146154
+Langton.threeBlack_all_markers (n : ℕ) :
+  ∃ s S t,
+    s.pos = (0, 0) ∧
+      s.dir = Langton.Dir.north ∧
+        S.card = 3 ∧
+          (∀ (p : Langton.Point), s.board p = decide (p ∈ S)) ∧
+            Langton.Wave.Highway (Langton.run s t) ∧
+              ∀ m ∈ Langton.Markers.dictionary,
+                n ≤ {i ∈ Finset.range t | Langton.Markers.window (Langton.read s) i m.length = m}.card
+Langton.threeBlack_defects (j : ℕ) :
+  {i ∈ Finset.range ((j + 8) * 2752) |
+        Langton.Markers.legal (Langton.Markers.window (Langton.read (Langton.threeSeed j)) (167037 + 4160 * j + i) 10) =
+          false}.card =
+    (j + 8) * 1324
+Langton.threeBlack_unbounded_defects (n : ℕ) :
+  ∃ s S t,
+    s.pos = (0, 0) ∧
+      s.dir = Langton.Dir.north ∧
+        S.card = 3 ∧
+          (∀ (p : Langton.Point), s.board p = decide (p ∈ S)) ∧
+            Langton.Wave.Highway (Langton.run s t) ∧
+              n ≤
+                {i ∈ Finset.range t | Langton.Markers.legal (Langton.Markers.window (Langton.read s) i 10) = false}.card

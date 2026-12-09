@@ -58,6 +58,14 @@ For each finite seed, three conditions are equivalent. The trajectory eventually
 
 [Illustrated companion page](https://imfinn.github.io/langton-two-black/positive-speed/) · [Lean project and reproduction](positive_speed/README.md) · [Equivalence theorems](positive_speed/Langton/Escape.lean) · [Axiom audit](positive_speed/CHECKED.txt)
 
+## Escape, discovery and three-cell detours
+
+A finite seed that never translates has maximum displacement by time $t$ at most $(1/2+o(1))t/\log\log t$. Lean also gives an explicit finite crossing test for translation and a bound on the least period at a prescribed positive speed. These results use only the standard axioms.
+
+For a fixed finite seed, the first $n$ reads visit at most $n/2-\sqrt n/4+O(1)$ distinct squares. A different construction shows how long a three-cell seed can depart from standard behaviour. Move the same triangle farther from the ant and **all 36 minimal forbidden words** can each occur as many times as requested before the ant settles onto the standard highway. The discovery bounds and the three-cell construction use compiled finite checks.
+
+[December proof guide](positive_speed/DECEMBER.md) · [Discovery bounds](positive_speed/DISCOVERY.md) · [Marker dictionary](positive_speed/MARKERS.md) · [Three-cell family](positive_speed/WAVE.md) · [Axiom audit](positive_speed/DecemberAudit.txt)
+
 ## The five-row delay
 
 Five rows suffice to keep Langton’s ant inside a rectangle for a superlinear number of updates. For every width **N ≥ 26**, an explicit colouring and starting pose give at least **[1103 / (41√41)] × N√N** updates before the first exit. This coefficient, approximately 4.201455, is attained by padding the 26-column board to width 41. This answers Kossi Roland Etse’s question about linear escape bounds at fixed height.
