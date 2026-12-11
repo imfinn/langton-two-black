@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img"><title>Two rightward trips at seam 21, their intervening left trip and their two nested trips. Each pair gives entry and return rows.</title><g font-family="Inter, sans-serif" font-size="16"><rect width="640" height="372" fill="#fff"/>
+<rect x="0" y="151" width="640" height="96" fill="#f6f4ff"/>
+<text x="22" y="36" fill="#55596f" text-anchor="start">Move</text>
+<path d="M166 42L601 42" stroke="#a9abc1" stroke-dasharray="none"/>
+<text x="166" y="30" fill="#262b44" text-anchor="middle">32</text>
+<path d="M166 42L166 337" stroke="#a9abc1" stroke-dasharray="4 5"/>
+<text x="322" y="30" fill="#262b44" text-anchor="middle">106</text>
+<path d="M322 42L322 337" stroke="#a9abc1" stroke-dasharray="4 5"/>
+<text x="403" y="30" fill="#262b44" text-anchor="middle">144</text>
+<path d="M403 42L403 337" stroke="#a9abc1" stroke-dasharray="4 5"/>
+<text x="601" y="30" fill="#262b44" text-anchor="middle">238</text>
+<path d="M601 42L601 337" stroke="#a9abc1" stroke-dasharray="4 5"/>
+<g font-weight="700" font-size="21"><text x="22" y="99" fill="#262b44" text-anchor="start">Right</text></g>
+<text x="22" y="123" fill="#55596f" text-anchor="start">Seam 21</text>
+<g font-weight="700" font-size="21"><text x="22" y="198" fill="#262b44" text-anchor="start">Left</text></g>
+<text x="22" y="222" fill="#55596f" text-anchor="start">Seam 21</text>
+<g font-weight="700" font-size="21"><text x="22" y="297" fill="#262b44" text-anchor="start">Nested</text></g>
+<text x="22" y="321" fill="#55596f" text-anchor="start">Seam 22</text>
+<rect x="166" y="80" width="156" height="40" rx="8" fill="#4a2bb4"/>
+<text x="244" y="106" fill="#fff" text-anchor="middle">2 → 1</text>
+<rect x="170" y="278" width="148" height="40" rx="8" fill="#2b6676"/>
+<text x="244" y="304" fill="#fff" text-anchor="middle">1 → 2</text>
+<text x="170" y="349" fill="#262b44" text-anchor="middle">34</text>
+<text x="318" y="349" fill="#262b44" text-anchor="middle">104</text>
+<rect x="403" y="80" width="198" height="40" rx="8" fill="#4a2bb4"/>
+<text x="502" y="106" fill="#fff" text-anchor="middle">2 → 1</text>
+<rect x="407" y="278" width="190" height="40" rx="8" fill="#2b6676"/>
+<text x="502" y="304" fill="#fff" text-anchor="middle">1 → 2</text>
+<text x="407" y="349" fill="#262b44" text-anchor="middle">146</text>
+<text x="597" y="349" fill="#262b44" text-anchor="middle">236</text>
+<rect x="322" y="179" width="81" height="40" rx="8" fill="#993d20"/>
+<text x="362.5" y="205" fill="#fff" text-anchor="middle">1 → 2</text>
+<text x="22" y="349" fill="#55596f" text-anchor="start">Move</text></g></svg>

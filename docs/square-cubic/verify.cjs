@@ -25,3 +25,23 @@ for (const N of [...Array.from({length:97},(_,i)=>26+i),222,422]) {
   assert.ok(10*onset >= (N-25)**3);
   if ([26,46,62,122,422].includes(N)) console.log({N,onset,exit});
 }
+
+// Check both the exact illustrated circuit and the two possible starting axes.
+const turns=require('./turns.js')();
+assert.deepEqual(turns.map(p=>[p.x,p.y,p.dir]),[
+  [0,0,0],[0,1,1],[1,1,0],[1,0,3],[0,0,2],[0,1,1]
+]);
+assert.deepEqual(turns.map(p=>p.origin),[true,false,false,false,false,true]);
+assert.equal(turns.map(p=>p.dir<2?"+":"-").join(""),"+++--+");
+for (const axis of [0,1]) {
+  // For each requested sign, the incoming axis determines a unique heading.
+  const headings=Array.from("+++---",(u,i)=>(axis+i)%2 + (u==="+"?0:2));
+  const left=(a,b)=>(a+1)%4===b;
+  assert.equal(left(headings[0],headings[1]),left(headings[4],headings[5]));
+  let x=0,y=0;
+  for (const dir of headings.slice(1,5)) {
+    x+=[1,0,-1,0][dir]; y+=[0,1,0,-1][dir];
+  }
+  assert.equal(x,0); assert.equal(y,0);
+}
+console.log("Diagonal circuit and forbidden first return match.");

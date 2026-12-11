@@ -2,6 +2,8 @@
 
 [Five-row replay](https://imfinn.github.io/langton-ant/five-row-quadratic/) · [Square replay](https://imfinn.github.io/langton-ant/square-cubic/) · [Theorem statements and axiom report](BoardAudit.txt)
 
+**Updated results.** [The exact five-row limit and the square upper bound](GROWTH.md) extend the constructions below. Both are kernel-checked. Run `./check-growth.sh` for the new results and see the [axiom report](GrowthAudit.txt).
+
 The ant uses the unbounded plane throughout. It turns right on white or left on black, flips the current cell, then advances. A $w$ by $h$ board consists of the lattice sites with $0\le x<w$ and $0\le y<h$. The ant starts inside in any heading, and every initial black square lies inside. The first exit counts the move that lands outside, even if the ant returns later. See [the definitions](Langton/SquareStack.lean) and the shared [state and update rule](Langton/Core.lean).
 
 ## Maximum time in five rows
@@ -13,7 +15,7 @@ $$
 24\left\lfloor\frac{N^2}{4}\right\rfloor+4(N-1)+2.
 $$
 
-[FiveQuadratic.lean](Langton/FiveQuadratic.lean) proves that the maximum is attained, gives both bounds and proves $M_5(N)=\Theta(N^2)$ using mathlib's asymptotic relations. The leading constant of the maximum is undetermined here. This improves the order obtained from the [earlier construction](../five_row/) addressing [Etse’s fixed-height question](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html#S5).
+[FiveQuadratic.lean](Langton/FiveQuadratic.lean) proves that the maximum is attained, gives both bounds and proves $M_5(N)=\Theta(N^2)$ using mathlib's asymptotic relations. The [sharper theorem](GROWTH.md) now proves that the leading constant of the maximum is exactly ½ and the remainder has linear order. This improves the order obtained from the [earlier construction](../five_row/) addressing [Etse’s fixed-height question](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html#S5).
 
 * **Lower bound.** Put $n=\lfloor(N-18)/4\rfloor$. Two arms separated by two columns perform $n+4$ complete rounds. [BoardLowerCalls](Langton/BoardLowerCalls.lean), [BoardLowerArms](Langton/BoardLowerArms.lean) and [BoardLower](Langton/BoardLower.lean) certify all the intermediate boards. After the final reset, the ant spends another $4n+17$ moves reaching $(3,-1)$. [BoardLowerExact](Langton/BoardLowerExact.lean) gives the exact exit time $8n^2+120n+313$. Padding the right by up to three columns preserves this bottom exit. Following the last sweep improves the earlier inequality $N^2+16N\le2M_5(N)+186$.
 * **Upper bound.** [BoardUpperCert](Langton/BoardUpperCert.lean) checks finite tables for both checkerboard classes. A completed excursion returns one or three rows away, with weight 1 or 5. [BoardUpperWalk](Langton/BoardUpperWalk.lean) telescopes the potential differences for nested excursions. [BoardUpperPlane](Langton/BoardUpperPlane.lean) applies this accounting to actual trajectories. For the seam after $i$ columns, the total crossing bound is $12\min(i,N-i)+2$. Since the depths sum to $\lfloor N^2/4\rfloor$, summing and interleaving vertical moves gives the [claimed upper bound](Langton/BoardUpper.lean). It applies even with arbitrary paint outside.

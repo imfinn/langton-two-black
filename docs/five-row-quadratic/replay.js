@@ -2,13 +2,32 @@
    This is a viewer and cross-check. The proofs do not invoke JavaScript. */
 "use strict";
 
+function provedUpper(N) {
+  return 2 * Math.floor(N * N / 4) + 454 * (N - 1) + 2;
+}
+
+// Subtracting N²/2 before scaling keeps the intermediate products
+// within JavaScript's exact integer range even at a million columns.
+function endpoints(N) {
+  const sq = N * N;
+  const low = (18 * N - 193) / 2;
+  const high = provedUpper(N) - sq / 2;
+  const edge = (delta, round) => (500000 + round(delta * 1000000 / sq)) / 1000000;
+  return {
+    left: 200 * low / sq,
+    span: 200 * (high - low) / sq,
+    lower: edge(low, Math.floor).toFixed(6),
+    upper: edge(high, Math.ceil).toFixed(6)
+  };
+}
+
 function makeTrace(N) {
   if (!Number.isInteger(N) || N < 18 || N > 74) throw new RangeError("Width outside replay range");
   const n = Math.floor((N - 18) / 4);
   const width = 4 * n + 18;
   const time = 8 * n * n + 120 * n + 313;
   const lower = Math.ceil((N * N + 18 * N - 193) / 2);
-  const upper = 24 * Math.floor(N * N / 4) + 4 * (N - 1) + 2;
+  const upper = Math.min(provedUpper(N), 24 * Math.floor(N * N / 4) + 4 * (N - 1) + 2);
   const pair = (a, b) => Array(n).fill([a, b]).flat();
   const west = [8, 22, 12, 22, 9, ...pair(23, 9), 17, 6, 10];
   const east = [10, 18, ...pair(11, 19), 11, 19, 2, 16, 30, 12];
@@ -36,13 +55,19 @@ function makeTrace(N) {
   if (x !== 3 || y !== -1 || dir !== 3 || masks.length !== N ||
       time < lower || time > upper || returns.length !== n + 5 ||
       returns[returns.length - 1] !== time - 4 * n - 17 ||
-      crossings.some((v, i) => v > 12 * Math.min(i, N - i) + 2)) {
+      crossings.some((v, i) => {
+        const depth = Math.min(i, N - i);
+        return v > Math.min(12 * depth + 2, depth + 227);
+      })) {
     throw new Error("Witness mismatch at width " + N);
   }
   return { n, N, width, time, center, lower, upper, positions, returns, crossings };
 }
 
-if (typeof module !== "undefined" && module.exports) module.exports = makeTrace;
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = makeTrace;
+  module.exports.endpoints = endpoints;
+}
 if (typeof document !== "undefined") {
   const el = id => document.getElementById(id);
   const board = el("board"), moves = el("moves"), cols = el("cols"), play = el("play");
@@ -177,6 +202,22 @@ if (typeof document !== "undefined") {
   el("circuit").onclick = jump(() => trace.returns.find(s => s > t) ?? trace.time);
   moves.oninput = jump(() => Number(moves.value));
   cols.oninput = setup;
+  el("inspect").onclick = () => {
+    cols.value = 42;
+    setup();
+    show(32);
+  };
+  const scale = el("scale");
+  scale.oninput = () => {
+    const N = Math.round(10 ** Number(scale.value));
+    const data = endpoints(N);
+    el("scale-width").textContent = fmt(N) + " columns";
+    scale.setAttribute("aria-valuetext", fmt(N) + " columns");
+    el("interval-bar").style.left = data.left + "%";
+    el("interval-bar").style.width = data.span + "%";
+    el("ratio-range").textContent = data.lower + " ≤ S(5,N)/N² ≤ " + data.upper;
+  };
+  scale.oninput();
   window.addEventListener("resize", draw);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   setup();

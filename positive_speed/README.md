@@ -10,7 +10,9 @@
 | [Velocity and annuli](VELOCITY.md) | Rational limiting velocity for all finite seeds and a uniform annulus estimate for nontranslating ones |
 | [Diagonal strips](STRIPS.md) | Exact half-widths, diameter bounds and confinement tests |
 
-Run `./check-extensions.sh` for these modules and all three axiom audits. The [board report](BoardAudit.txt), [velocity report](VelocityAudit.txt) and [strip report](StripAudit.txt) list the theorem statements and dependencies.
+The [new first-exit proofs](GROWTH.md) give the exact five-row limit ½ and an exponential upper bound with base below 1.781 for squares. Run `./check-growth.sh` for their [axiom audit](GrowthAudit.txt).
+
+Run `./check-extensions.sh` for the three earlier suites. The [board report](BoardAudit.txt), [velocity report](VelocityAudit.txt) and [strip report](StripAudit.txt) list the theorem statements and dependencies.
 
 ## Positive speed
 

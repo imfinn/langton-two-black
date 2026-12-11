@@ -1,0 +1,78 @@
+Langton.square_exit_critical_bigO : (fun n => ↑(unrestrictedSquareExit n)) =O[Filter.atTop] fun n => ((3 + √17) / 4) ^ n
+Langton.square_critical_upper (N : ℕ) (s : State) (t : ℕ) (ht : FirstExit N N s t) :
+  ↑t ≤ 1 + 76356000000 * ((3 + √17) / 4) ^ (N - 1)
+Langton.unrestricted_square_critical (N : ℕ) : ↑(unrestrictedSquareExit N) ≤ 1 + 76356000000 * ((3 + √17) / 4) ^ (N - 1)
+Langton.square_best_bounds (N : ℕ) (hN : 26 ≤ N) :
+  (N - 25) ^ 3 + 720 ≤ 10 * unrestrictedSquareExit N ∧ ↑(unrestrictedSquareExit N) ≤ 1 + 2285109 * (57 / 32) ^ (N - 1)
+Langton.Diagonal.Table.rate_barrier {d : Diagonal.Table} (h : d.Valid) : (3 + √17) / 4 < d.rate
+Langton.square_upper_of_seams {C : ℕ} (h : SquareSeam.Uniform C) (N : ℕ) :
+  unrestrictedSquareExit N ≤ 2 * ((N - 1) * (C * N ^ 2)) + 2
+Langton.square_cubic_iff_average : (∃ C, ∀ (N : ℕ), unrestrictedSquareExit N ≤ C * N ^ 3) ↔ ∃ C, SquareSeam.Average C
+Langton.square_cubic_of_seams (h : ∃ C, SquareSeam.Uniform C) :
+  (fun N => ↑(unrestrictedSquareExit N)) =Θ[Filter.atTop] fun N => ↑N ^ 3
+Langton.square_heavy_seam (N : ℕ) (hN : 26 ≤ N) :
+  ∃ s t i,
+    StartsIn N N s ∧ FirstExit N N s t ∧ i < N - 1 ∧ (N - 25) ^ 3 + 700 ≤ 20 * ((N - 1) * SquareSeam.crossings s t i)
+Langton.SquareSeam.Boundary.outer_seam {N t : ℕ} (hN : 2 ≤ N) (s : State) (ht : FirstExit N N s t) (l : Bool) :
+  SquareSeam.crossings s t (SquareSeam.Boundary.indexOf N l) ≤ 2 * (N * N / 4) + 2
+Langton.square_cubic_of_interior_seams
+  (h :
+    ∃ C,
+      ∀ (N : ℕ) (s : State) (t : ℕ),
+        StartsIn N N s → FirstExit N N s t → ∀ (i : ℕ), 0 < i → i < N - 2 → SquareSeam.crossings s t i ≤ C * N ^ 2) :
+  (fun N => ↑(unrestrictedSquareExit N)) =Θ[Filter.atTop] fun N => ↑N ^ 3
+Langton.square_exit_delannoy (N : ℕ) (s : State) (t : ℕ) (ht : FirstExit N N s t) :
+  ↑t ≤ 15 * SquareTime.D (N / 2) (N / 2)
+Langton.unrestricted_square_upper (N : ℕ) : ↑N * ↑(unrestrictedSquareExit N) ^ 2 ≤ 225 * 9 ^ N
+Langton.ClockBarrier.range_squared {C : ClockBarrier.Clock} {N : ℕ} {phase : Bool} {a b : ℝ} (hN : 4 ≤ N)
+  (h : ClockBarrier.Gains N phase C) (hc : ClockBarrier.Covers N phase C a b) : 9 ^ N ≤ 9 ^ 5 * ↑N * (b - a) ^ 2
+Langton.ClockBarrier.no_polynomial_range (K : ℝ) (k : ℕ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (phase : Bool) (C : ClockBarrier.Clock) (a b : ℝ),
+      ClockBarrier.Gains N phase C → ClockBarrier.Covers N phase C a b → K * ↑N ^ k < b - a
+Langton.fiveRows_seam : BoardUpper.SeamBound 227
+Langton.fiveRows_bounds (N : ℕ) (hn : 18 ≤ N) :
+  N * N + 18 * N ≤ 2 * maxFiveExit N + 193 ∧ maxFiveExit N ≤ 2 * (N * N / 4) + 454 * (N - 1) + 2
+Langton.fiveRows_linear_remainder : (fun N => ↑(maxFiveExit N) - ↑N ^ 2 / 2) =Θ[Filter.atTop] fun N => ↑N
+Langton.fiveRows_leading_constant : Filter.Tendsto (fun N => ↑(maxFiveExit N) / ↑N ^ 2) Filter.atTop (nhds (1 / 2))
+'Langton.square_upper_of_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_cubic_iff_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_cubic_of_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_heavy_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SquareSeam.Boundary.outer_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_cubic_of_interior_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Diagonal.letters_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Diagonal.signTable_valid' depends on axioms: [propext, Quot.sound]
+'Langton.Diagonal.Table.rate_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Diagonal.Critical.criticalTable_valid' depends on axioms: [propext, Quot.sound]
+'Langton.Diagonal.Critical.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_critical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_exit_critical_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_best_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_exit_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_exit_delannoy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_exit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.ClockBarrier.range_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.ClockBarrier.range_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.ClockBarrier.no_polynomial_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SixRow.no_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SixRow.no_positive_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.maxFiveExit_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.Sharp.Single_choice' depends on axioms: [propext, Quot.sound]
+'Langton.BoardUpper.Sharp.Feed.rev' depends on axioms: [propext, Quot.sound]
+'Langton.BoardUpper.Sharp.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.Sharp.Checked.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.Sharp.Checked.limit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.Sharp.Kernel.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.maxFiveExit_limit_of_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.Sharp.Kernel.scan_sound' depends on axioms: [propext, Quot.sound]
+'Langton.BoardUpper.Sharp.Kernel.rows_checked' depends on axioms: [propext, Quot.sound]
+'Langton.BoardUpper.Sharp.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_linear_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_leading_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

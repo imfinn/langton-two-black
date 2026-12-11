@@ -105,3 +105,55 @@ html { scroll-padding-top: 1rem; }
   .actual-dot { margin-left: .3rem; }
   .equations { font-size: clamp(.72rem,3.1vw,.96rem); }
 }
+
+/* The ratio chart uses a single fixed linear axis from 1/2 to 1.
+   Only the width selector uses a logarithmic scale. */
+.bound-note { margin-top: 1.4rem; color: var(--muted); max-width: 48rem; font-size: .93rem; }
+.interval { border-bottom: 1px solid var(--line); }
+.limit-figure {
+  padding: clamp(1.25rem, 3.2vw, 2.6rem);
+  color: var(--night-muted);
+  background: #14192e;
+  border-radius: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.limit-figure figcaption { font: 720 1.34rem/1.22 var(--display); color: white; }
+.limit-controls, .axis-labels { display: flex; align-items: center; justify-content: space-between; }
+.limit-controls { gap: .4rem; margin: 1.75rem 0 .5rem; color: #f7f6ff; font-weight: 600; }
+#scale { width: 100%; margin: 0; accent-color: var(--lime); cursor: pointer; min-height: 2rem; }
+#scale:focus-visible { outline-color: var(--lime); }
+.axis-labels { font: .85rem var(--code); }
+.normalized {
+  position: relative;
+  height: 5.6rem;
+  margin: 2rem .35rem .5rem;
+  border-inline: 1px solid #878ba7;
+  background: repeating-linear-gradient(90deg,#454c70 0 1px,transparent 1px 20%);
+}
+#interval-bar {
+  position: absolute;
+  top: 23%;
+  height: 54%;
+  left: 1.7807%;
+  width: 88.9289%;
+  min-width: 1px;
+  border-radius: 3px;
+  background: var(--lime);
+}
+.ratio span:first-child { color: var(--lime); font-weight: 700; font-size: 1.2rem; }
+#ratio-range {
+  display: block;
+  margin: 1.25rem auto .35rem;
+  text-align: center;
+  font: 650 clamp(.85rem,1.4vw,1.06rem)/1.6 var(--code);
+  color: var(--lime);
+}
+.limit-figure p { font-size: .79rem; text-align: center; }
+.proof-downloads span { overflow-wrap: anywhere; }
+@media (max-width: 60rem) {
+  .limit-figure { padding: 1.2rem; }
+  .limit-controls { font-size: .9rem; }
+}
+@media (max-width: 27rem) {
+  #ratio-range { font-size: clamp(.69rem,3.15vw,.83rem); }
+}

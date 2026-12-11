@@ -26,3 +26,61 @@ dd{margin:0}#stage,.panel output{color:var(--lime)}
 .lean code{overflow-wrap:anywhere}
 @media(max-width:50rem){.duo{grid-template-columns:1fr}.panel{padding:1rem}.nav-links{display:none}.navigation{grid-template-columns:1fr auto}}
 @media(max-width:27rem){.hero h1{font-size:12.5vw}.status,output{font-size:.81rem}}
+
+.ceiling {
+  background: radial-gradient(ellipse at 80% 48%, #242044, transparent 59%), var(--night);
+  color: white;
+}
+.ceiling .duo p { color: var(--night-muted); }
+.ceiling .duo p.eyebrow { color: var(--lime); margin-top: 0; }
+.ceiling .duo p b { color: white; }
+.sandwich {
+  padding: clamp(1.3rem,3.75vw,2.8rem);
+  border: 1px solid #49406c;
+  border-radius: 1rem;
+  background: #181c33;
+}
+.sandwich .formula { color: var(--lime); font-size: clamp(1.1rem,1.68vw,1.39rem); }
+.ceiling .duo .sandwich p:first-child { margin-top: 0; }
+.sandwich sup { font-size: .72em; }
+.turn-figure {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #14192e;
+}
+.turn-figure svg { display: block; width: 100%; height: auto; }
+.turn-figure figcaption { padding: 1.3rem 1.55rem; }
+.turn-figure :focus-visible { outline-color: var(--lime); }
+#turn-progress { margin-top: 1.15rem; }
+#turn-index { margin: .35rem 0 0; accent-color: var(--lime); min-height: 2rem; }
+#sign-strip { display: flex; justify-content: space-between; gap: .45rem; }
+#sign-strip span {
+  text-align: center;
+  flex: 1;
+  padding: .4rem .1rem;
+  border-radius: .4rem;
+  background: #313754;
+  border: 1px solid transparent;
+  font: 600 clamp(.8rem,1.4vw,1.12rem)/1.35 var(--code);
+}
+#sign-strip .current { color: var(--lime); border-color: var(--lime); }
+#sign-strip .future { visibility: hidden; }
+.duo #turn-note { color: var(--night-muted); margin: .45rem 0 0; min-height: 4.85em; }
+.obstruction { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.obstruction summary { color: var(--purple-dark); cursor: pointer; font-weight: 670; }
+.obstruction p { color: var(--muted); max-width: 52rem; margin-top: .9rem; }
+.lean-layout > * { min-width: 0; }
+@media (max-width: 50rem) {
+  .turn-figure { max-width: 31rem; }
+  .turn-figure figcaption { padding: 1.2rem; }
+  .ceiling .duo p { margin-top: .9rem; }
+}
+@media (max-width: 27rem) {
+  .turn-figure figcaption { padding: .95rem; }
+  #sign-strip { gap: .25rem; }
+  .duo #turn-note { min-height: 6.48em; }
+}
+
+.ceiling .base { display: inline-block; }
+#sign-strip b { color: var(--lime); }
+#sign-strip span:nth-child(4) b, #sign-strip span:nth-child(5) b { color: #ffab8a; }

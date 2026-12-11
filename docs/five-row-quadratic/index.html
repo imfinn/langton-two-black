@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111523">
-  <title>Quadratic escape time in five rows | Langton’s ant</title>
-  <meta name="description" content="How long can Langton’s ant stay inside five rows? Replay an exact family and see why the maximum first-exit time grows quadratically in the width.">
+  <title>Five rows and the exact limit ½ | Langton’s ant</title>
+  <meta name="description" content="Divide the longest first-exit time on five rows by the width squared. The ratio tends to ½. Replay a board and explore the Lean proof for every start.">
   <link rel="canonical" href="https://imfinn.github.io/langton-ant/five-row-quadratic/">
   <link rel="icon" href="../shortest-highway/assets/grid-mark.png" type="image/png">
   <link rel="stylesheet" href="../shortest-highway/style.css">
@@ -17,7 +17,7 @@
 <header class="site-header">
   <nav class="wrap navigation" aria-label="Main">
     <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
-    <div class="nav-links"><a href="#replay">Replay</a><a href="#bounds">Bounds</a><a href="#proof">Proof</a></div>
+    <div class="nav-links"><a href="#replay">Replay</a><a href="#bounds">The limit</a><a href="#proof">Proof</a></div>
     <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
   </nav>
 </header>
@@ -26,11 +26,11 @@
     <section class="wrap hero" aria-labelledby="title">
       <div>
         <p class="eyebrow">First exit &nbsp; / &nbsp; Lean 4.19.0</p>
-        <h1 id="title"><span>Five rows.</span><strong>Quadratic</strong><strong>delay.</strong></h1>
-        <p class="hero-description">On a board just five rows high, the longest possible wait for Langton’s ant to leave grows as the square of the width. One 42-column example keeps the ant busy for 1,321 moves.</p>
+        <h1 id="title"><span>Five rows.</span><strong>A limit of ½.</strong></h1>
+        <p class="hero-description">How long can Langton’s ant stay inside five rows? Divide the longest possible wait by the width squared. As the width grows, that ratio approaches exactly one half.</p>
         <div class="hero-actions">
           <a class="button button-lime" href="#replay">Run the example ↓</a>
-          <a class="text-link" href="#proof">See the proof</a>
+          <a class="text-link" href="#bounds">Explore the limit</a>
         </div>
       </div>
       <figure class="hero-figure">
@@ -88,21 +88,22 @@
     <div class="results">
       <div><strong id="guarantee">1,164</strong><span>Uniform lower bound, rounded up</span></div>
       <div><strong id="clock">1,321</strong><span>Exact exit for this example</span></div>
-      <div><strong id="ceiling">10,750</strong><span>Upper bound for every start</span></div>
+      <div><strong id="ceiling">10,750</strong><span>Best of the two upper bounds</span></div>
     </div>
+    <p class="bound-note">This replay shows one starting board. For the short widths on the slider, the earlier quadratic bound gives the smaller upper estimate. The new estimate first gives a smaller number at width 81.</p>
   </section>
 
   <section class="section meaning" id="bounds" aria-labelledby="bounds-title">
     <div class="wrap meaning-layout">
       <div class="meaning-copy">
-        <h2 id="bounds-title">The maximum grows like N².</h2>
+        <h2 id="bounds-title">Why the ½ matters.</h2>
         <p>Let <i>S</i>(5, <i>N</i>) be the greatest first-exit time over all initial colorings, starting cells and headings on a board of five rows and <i>N</i> columns. Count the move that lands outside.</p>
-        <p>For every integer <i>N</i> ≥ 18, the proof gives these bounds.</p>
+        <p>The two-arm example already showed a leading coefficient of ½ for one family. Could a different coloring keep the ant inside for twice as long at large widths? The new upper bound rules that out. For every <i>N</i> ≥ 18,</p>
         <div class="equations">
           <div>(<i>N</i>² + 18<i>N</i> − 193) / 2 ≤ <i>S</i>(5, <i>N</i>)</div>
-          <div><i>S</i>(5, <i>N</i>) ≤ 24⌊<i>N</i>²/4⌋ + 4(<i>N</i>−1) + 2</div>
+          <div><i>S</i>(5, <i>N</i>) ≤ 2⌊<i>N</i>²/4⌋ + 454(<i>N</i>−1) + 2</div>
         </div>
-        <p>Both bounds are quadratic. The leading constants differ, so the exact maximum is still undetermined. The <a href="../five-row-delay/">earlier five-row construction</a> gave a lower bound proportional to <i>N</i><sup>3/2</sup>.</p>
+        <p>Divide through by <i>N</i>². Both sides tend to ½, so the maximum between them must do the same. The excess over <i>N</i>²/2 grows on the order of <i>N</i>. Its exact linear coefficient, if one exists, remains unknown.</p>
       </div>
       <div class="family">
         <h3>How to get the lower bound</h3>
@@ -114,26 +115,59 @@
     </div>
   </section>
 
+  <section class="wrap section meaning-layout interval" id="limit" aria-labelledby="limit-title">
+    <div class="meaning-copy">
+      <h2 id="limit-title">Watch the gap close.</h2>
+      <p>Move the slider to multiply the width by ten at each mark. The green bar runs from the lower bound to the upper bound after division by <i>N</i>². The true ratio has to be somewhere on that bar.</p>
+      <p>At one million columns the ratio lies within 0.000454 of ½. The chart evaluates the formulas above at each width.</p>
+    </div>
+    <figure class="limit-figure">
+      <figcaption>Maximum first-exit time ÷ width²</figcaption>
+      <div class="limit-controls">
+        <label for="scale">Width</label><output for="scale" id="scale-width">1,000 columns</output>
+      </div>
+      <input type="range" min="3" max="6" step="0.01" value="3" list="powers" id="scale" aria-valuetext="1,000 columns">
+      <datalist id="powers"><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option></datalist>
+      <div class="axis-labels" aria-hidden="true"><span>1k</span><span>10k</span><span>100k</span><span>1m</span></div>
+      <div class="normalized" aria-hidden="true"><div id="interval-bar"></div></div>
+      <div class="axis-labels ratio" aria-hidden="true"><span>½</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span><span>1</span></div>
+      <output id="ratio-range" for="scale">0.508903 ≤ S(5,N)/N² ≤ 0.953548</output>
+      <p>Endpoints rounded outward to six decimal places.</p>
+    </figure>
+  </section>
+
   <section class="wrap section" id="proof" aria-labelledby="proof-title">
     <div class="proof-intro">
-      <h2 id="proof-title">Why every board has a limit.</h2>
+      <h2 id="proof-title">Count the crossings.</h2>
       <p>Draw a vertical line between each pair of neighboring columns. Every horizontal move inside the board crosses exactly one such line, called a seam. Bounding the crossings bounds the time.</p>
     </div>
+    <div class="meaning-layout seam-layout">
+      <figure class="blank-figure">
+        <img src="excursions.svg" width="640" height="372" alt="Seam 21 has two rightward excursions from moves 32 to 106 and 144 to 238, with a leftward excursion in between. Seam 22 has one trip inside each of the two rightward excursions.">
+        <figcaption>Moves 32–238 of the 42-column example. Each span joins two crossings. The arrows show entry and return rows. The outer labels give the move numbers.</figcaption>
+      </figure>
+      <div class="meaning-copy">
+        <h3>Read the same run three ways</h3>
+        <p>At move 32 the ant crosses seam 21 to the right on row 2. It returns on row 1 at move 106. That pair of rows records a complete trip.</p>
+        <p>The proof tracks these rightward trips, the leftward trips between them and the trips nested one seam farther out. The last two lists each occupy a shorter time interval. That lets Lean reason inductively about every run.</p>
+        <a href="#replay" class="text-link text-link-violet" id="inspect">Inspect move 32 in the replay ↑</a>
+      </div>
+    </div>
     <ol class="proof-steps">
-      <li><span class="proof-number">01</span><h3>Pair the crossings</h3><p>Follow an excursion from a seam until the first crossing back. Since moves alternate axes, the entry and return rows have opposite parity. Their separation is one or three rows. Charge weight 1 or 5, respectively.</p></li>
-      <li><span class="proof-number">02</span><h3>Track the paint</h3><p>A column of five cells has 32 possible colorings. For each parity, a checked table assigns each coloring a number from 0 to 6. A returning excursion’s weight is at most the sum of the nested excursion weights one seam farther out plus the change in this number.</p></li>
-      <li><span class="proof-number">03</span><h3>Sum the changes</h3><p>Between calls the paint in the column stays fixed, so intermediate values cancel. Applying the argument from both directions bounds crossings at seam <i>i</i> by 12 min(<i>i</i>, <i>N</i>−<i>i</i>) + 2, allowing incomplete excursions at both ends.</p></li>
+      <li><span class="proof-number">01</span><h3>Score each list</h3><p>A column has 32 possible paint patterns. A finite table follows all three lists and keeps track of the changing paint. The main list receives an integer score at least four times its number of complete trips.</p></li>
+      <li><span class="proof-number">02</span><h3>Move one column deeper</h3><p>The score is at most 450 or at most two more than the nested list’s score. With <i>w</i> columns to the right, the score can be at most 450 + 2<i>w</i>. Each trip accounts for two crossings, so these trips contribute at most <i>w</i> + 225 crossings.</p></li>
+      <li><span class="proof-number">03</span><h3>Use the nearer edge</h3><p>Allow two more crossings for unfinished trips at the ends. Count from the other side as well. If seam <i>i</i> lies <i>d</i> = min(<i>i</i>, <i>N</i>−<i>i</i>) columns from the nearer edge, the total is at most <i>d</i> + 227.</p></li>
     </ol>
     <div class="meaning-layout seam-layout">
       <figure class="blank-figure">
-        <img src="seams.svg" width="640" height="372" alt="For width 42 the upper bounds peak at 254 crossings at the middle seam. The example has at most 25 crossings at any seam.">
-        <figcaption><span class="bound-dot"></span> Universal bound <span class="actual-dot"></span> Actual crossings at width 42</figcaption>
+        <img src="seams.svg" width="640" height="372" alt="At width 42 the smaller of the two seam bounds peaks at 248 crossings. The example has at most 25 crossings at any seam.">
+        <figcaption><span class="bound-dot"></span> Smaller crossing bound <span class="actual-dot"></span> Actual crossings at width 42</figcaption>
       </figure>
       <div class="meaning-copy">
-        <h3>Shorter trips near either edge</h3>
-        <p>At width 42 a seam beside the edge allows at most 14 crossings. The middle seam allows 254. The example crosses that middle seam just 21 times.</p>
-        <p>Across all seams the distances to the nearer edge sum to ⌊<i>N</i>²/4⌋. Doubling the horizontal crossing estimate accounts for the alternating vertical moves. Two additional moves cover the possible imbalance and final exit.</p>
-        <p>A related five-row passage can be stacked in alternating directions to give a <a href="../square-cubic/">cubic lower bound in a square</a>.</p>
+        <h3>From one seam to the whole board</h3>
+        <p>The earlier estimate of 12<i>d</i> + 2 helps near an edge. At width 42 it allows 14 crossings at the first seam. For the middle seam the new estimate lowers the ceiling from 254 to 248. This example crosses the middle seam just 21 times.</p>
+        <p>Across all seams the distances <i>d</i> sum to ⌊<i>N</i>²/4⌋. Add 227 for each of the <i>N</i>−1 seams, then double the estimate to account for vertical moves. Two extra moves cover the possible imbalance and final exit. The leading term is <i>N</i>²/2.</p>
+        <p>Stacking related five-row passages gives a <a href="../square-cubic/">cubic delay in a square</a>.</p>
       </div>
     </div>
   </section>
@@ -142,17 +176,18 @@
     <div>
       <h2 id="lean-title">Check it in Lean.</h2>
       <p>The formal proof uses the ordinary one-cell update on the infinite grid. The lower construction certifies every pre-exit position and the final landing. The upper estimate allows arbitrary paint and any heading.</p>
+      <p>Lean’s kernel checks all 461,822 product rows. The limit and linear remainder use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
       <pre class="audit"><code><span>cd</span> positive_speed
-<span>lake build</span> Langton.FiveQuadratic
-<span>lake env lean</span> BoardAudit.lean</code></pre>
-      <p>The replay follows the same initial masks. A <a href="verify.cjs">separate check</a> compares all 57 slider settings with an independently rotated board.</p>
+<span>./check-growth.sh</span></code></pre>
+      <p>The replay follows the same initial masks. A <a href="verify.cjs">separate check</a> compares all 57 replay widths with an independently rotated board and checks the diagrams.</p>
     </div>
     <ul class="proof-downloads">
-      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/FiveQuadratic.lean"><strong>Maximum and asymptotic order</strong><span>fiveRows_quadratic and fiveRows_theta</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/FiveConstant.lean"><strong>The exact limit and linear remainder</strong><span>fiveRows_leading_constant and fiveRows_linear_remainder</span></a></li>
       <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardLowerExact.lean"><strong>Exact example</strong><span>The last sweep and bottom exit for every width</span></a></li>
-      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardUpperCert.lean"><strong>Local certificate</strong><span>Weights and the two 32-entry tables</span></a></li>
-      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardUpper.lean"><strong>Upper bound</strong><span>Summing seam crossings along the actual path</span></a></li>
-      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/BoardAudit.txt"><strong>Axiom audit</strong><span>Lean’s dependency report for the board theorems</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/ArmSharp.lean"><strong>From the ant to the crossing lists</strong><span>Nested excursions and the opposite direction</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/FiveCertificate.lean"><strong>Kernel certificate</strong><span>How the row checks imply the score inequalities</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/GROWTH.md"><strong>How the certificate works</strong><span>The score, verifier and reproduction steps</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/GrowthAudit.txt"><strong>Axiom audit</strong><span>Lean’s exact dependencies for each theorem</span></a></li>
     </ul>
   </div></section>
 </main>
@@ -160,7 +195,7 @@
   <div class="wrap footer-inner">
     <a href="../">All results</a>
     <a href="../five-row-delay/">Earlier five-row delay</a>
-    <a href="../square-cubic/">Cubic delay in a square →</a>
+    <a href="../square-cubic/">Square-board bounds →</a>
   </div>
 </footer>
 </body>

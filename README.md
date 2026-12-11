@@ -1,13 +1,13 @@
 # Langton’s ant in Lean
 
-**[Explore all 12 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/BOARDS.md)**
+**[Explore all 12 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/GROWTH.md)**
 
 This repository began with two black cells. It now holds the Lean projects, proof certificates and interactive examples for the full collection. Each project retains its own toolchain. The two-cell proof and paper follow the index below.
 
 | Illustrated guide | Result | Proof |
 |---|---|---|
-| [Five rows, quadratic time](https://imfinn.github.io/langton-ant/five-row-quadratic/) | Five rows have maximum first-exit time Θ(N²). | [Source](positive_speed/Langton/FiveQuadratic.lean) |
-| [Cubic delay in a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit and earliest permanent highway onset both admit Ω(N³) delays. | [Source](positive_speed/Langton/SquareCubic.lean) |
+| [Five rows and the limit ½](https://imfinn.github.io/langton-ant/five-row-quadratic/) | The maximum first-exit time is N²/2 + Θ(N). | [Source](positive_speed/Langton/FiveConstant.lean) |
+| [First exit from a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit has a cubic lower bound and an exponential upper bound with base (3 + √17)/4. | [Source](positive_speed/Langton/SquareCritical.lean) |
 | [The first five-row example](https://imfinn.github.io/langton-ant/five-row-delay/) | The earlier Ω(N√N) construction answers Etse’s fixed-height question. | [Source](five_row) |
 | [Two black cells, anywhere](https://imfinn.github.io/langton-ant/two-black/) | At most two black cells always give the exact 104-step highway. | [Source](exact_two_black) |
 | [The shortest highway](https://imfinn.github.io/langton-ant/shortest-highway/) | The minimum translating period from a finite seed is 104. | [Source](shortest_highway) |
@@ -23,7 +23,8 @@ This repository began with two black cells. It now holds the Lean projects, proo
 
 | What to check | Instructions |
 |---|---|
-| Five-row quadratic time, square cubic delays, velocity, annuli and strips | [Setup and audits](positive_speed/BOARDS.md) · Run `cd positive_speed && ./check-extensions.sh` |
+| Exact five-row limit and square upper bounds | [Proof and certificate guide](positive_speed/GROWTH.md) · [Axiom audit](positive_speed/GrowthAudit.txt) · Run `cd positive_speed && ./check-growth.sh` |
+| Five-row construction, square cubic delays, velocity, annuli and strips | [Setup and audits](positive_speed/BOARDS.md) · Run `cd positive_speed && ./check-extensions.sh` |
 | Shortest highway | [Kernel certificates](shortest_highway/README.md) |
 | Escape speed, discovery, detours and markers | [Positive speed](positive_speed/README.md) · [Extended suite](positive_speed/DECEMBER.md) |
 | Original five-row delay | [Five-row project](five_row/README.md) |
