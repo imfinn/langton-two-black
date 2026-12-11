@@ -1,5 +1,7 @@
 # The five-row delay
 
+> **Update.** The [quadratic theorem](../positive_speed/BOARDS.md) now gives both bounds on the five-row maximum. [Replay the new construction](https://imfinn.github.io/langton-ant/five-row-quadratic/). This directory preserves the original family with its distinct exit formula.
+
 For every integer `n ≥ 2`, the explicit board in `FiveRow.initialMasks n` has five rows and width
 
 ```text

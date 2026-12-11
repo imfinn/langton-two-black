@@ -1,5 +1,19 @@
 # Langton’s ant, escape speed and eventual translation
 
+[All illustrated results](https://imfinn.github.io/langton-ant/) · [Proof repository](../README.md)
+
+## Additional proofs in this package
+
+| Guide | Main result |
+|---|---|
+| [Board bounds](BOARDS.md) | Quadratic maximum in five rows and cubic delays in a square |
+| [Velocity and annuli](VELOCITY.md) | Rational limiting velocity for all finite seeds and a uniform annulus estimate for nontranslating ones |
+| [Diagonal strips](STRIPS.md) | Exact half-widths, diameter bounds and confinement tests |
+
+Run `./check-extensions.sh` for these modules and all three axiom audits. The [board report](BoardAudit.txt), [velocity report](VelocityAudit.txt) and [strip report](StripAudit.txt) list the theorem statements and dependencies.
+
+## Positive speed
+
 For a finite initial seed of the ordinary ant, the following conditions are equivalent in Lean.
 
 1. The ant eventually follows a translating trajectory.

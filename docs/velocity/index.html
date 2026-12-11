@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every finite seed has a rational limiting velocity | Langton’s ant</title>
+  <meta name="description" content="Both coordinates of the average velocity of Langton’s ant converge to rational numbers. Explore the exact path and read the proof in Lean.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Every finite seed has a rational limiting velocity">
+  <meta property="og:description" content="Both coordinates of the average velocity of Langton’s ant converge to rational numbers. Explore the exact path and read the proof in Lean.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/velocity/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/velocity/drift.png">
+  <meta property="og:image:alt" content="A 15-cell seed produces a staircase highway. The first 1,248 steps give a net displacement of (24, 24).">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/velocity/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../velocity/figures.css">
+  <script defer src="../velocity/orbits.js"></script>
+</head>
+<body class="orbit-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="../">All results</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+          <h1 id="title"><span>The ant’s</span><span>limiting</span><strong>velocity.</strong></h1>
+          <p class="hero-description">Start with any finite set of black squares. Divide the ant’s displacement by the number of steps. The resulting vector always converges, and both coordinates of its limit are rational.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#theorem">See why it converges</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Bridge.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure" data-example="velocity">
+          <div class="hero-figure-header"><span>A 15-cell seed</span><span><span data-read="phase">12 periods + 0 moves</span></span></div>
+          <div class="orbit-picture">
+            <img src="drift.svg" width="640" height="450" alt="A 15-cell seed produces a staircase highway. The first 1,248 steps give a net displacement of (24, 24).">
+          </div>
+          <div class="controls" hidden>
+            <div class="slider"><label for="n">Steps</label>
+              <input id="n" type="range" min="104" max="2496" value="1248">
+              <output data-read="n" for="n">1,248</output>
+            </div>
+          </div>
+          <div class="measurements" aria-live="polite" aria-atomic="true">
+            <div><small>Average velocity</small><b data-read="mean">(0.01923, 0.01923)</b></div>
+            <div><small>Scaled error</small><b data-read="residual">(0, 0)</b></div>
+          </div>
+          <figcaption class="hero-legend">
+            <span><i class="line violet" aria-hidden="true"></i>Head path</span>
+            <span><i class="line lime" aria-hidden="true"></i>Net displacement</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap paired section" id="theorem" aria-labelledby="theorem-heading">
+      <div>
+        <h2 id="theorem-heading">What does the vector measure?</h2>
+        <p>Let <var>p</var><sub>n</sub> be the head position after <var>n</var> steps. The ant turns left on black or right on white, flips the square, then moves one unit. The vector <strong>(<var>p</var><sub>n</sub> − <var>p</var><sub>0</sub>) / <var>n</var></strong> measures net progress per move.</p>
+        <p>In the example, every 104 moves give a shift of (2, 2). At any full period the average is exactly <strong>(1/52, 1/52)</strong>. Move the slider between periods to see how the actual position departs from that steady drift.</p>
+        <p>The displayed error is 104 times the displacement minus <var>n</var> times (2, 2). It repeats every 104 steps even as the ant travels arbitrarily far.</p>
+      </div>
+      <div class="theorem">
+        <div>
+          <h3>A translating tail</h3>
+          <span class="formula">Limit = (<var>d</var><sub>x</sub> / <var>P</var>, <var>d</var><sub>y</sub> / <var>P</var>)</span>
+          <p>After some time, each block of <var>P</var> moves repeats the headings and read colors with the same nonzero shift <var>d</var>.</p>
+        </div>
+        <div>
+          <h3>Any other finite seed</h3>
+          <span class="formula">Limit = (0, 0)</span>
+          <p>Whether any finite seed actually has this behavior remains open. The theorem covers both possibilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-tint" id="proof" aria-labelledby="proof-heading">
+      <div class="wrap section">
+        <div class="proof-intro">
+          <h2 id="proof-heading">Why oscillations cannot spoil the limit.</h2>
+          <p>There is no assumption about the eventual period or the direction of travel. The proof separates the two possible kinds of trajectory and controls the error in each coordinate.</p>
+        </div>
+        <ol class="proof-steps">
+          <li>
+            <span class="proof-number">01</span>
+            <h3>Separate drift from phase</h3>
+            <p>On a translating tail, the vector <var>P</var>(<var>p</var><sub>n</sub> − <var>p</var><sub>0</sub>) − <var>n</var><var>d</var> repeats every <var>P</var> steps. Its finitely many values give a constant bound. Dividing by <var>nP</var> makes the error vanish.</p>
+          </li>
+          <li>
+            <span class="proof-number">02</span>
+            <h3>Control the other case</h3>
+            <p>By the <a href="../positive-speed/">positive-speed theorem</a>, a finite seed without a translating tail has sublinear displacement. The larger absolute coordinate divided by time tends to zero, so each coordinate does too.</p>
+          </li>
+          <li>
+            <span class="proof-number">03</span>
+            <h3>Combine the coordinates</h3>
+            <p>The two scalar limits give convergence in the plane. The only possible limits are zero and integer displacement vectors divided by positive integer periods. Both give rational coordinates.</p>
+          </li>
+        </ol>
+        <p class="annotation"><strong>A zero limit still allows escape.</strong> The ant leaves every finite square. For a hypothetical seed with zero limiting velocity, the <a href="../annuli/">square-annulus theorem</a> says how long the ant must take to reach successively larger radii.</p>
+      </div>
+    </section>
+
+    <section class="lean" id="lean" aria-labelledby="lean-heading">
+      <div class="wrap section lean-layout">
+        <div>
+          <h2 id="lean-heading">Check it in Lean.</h2>
+          <p>The public theorem uses the same state and motion rule as the positive-speed proof. The Lean bridge proves agreement at every step and states convergence for the pair of real coordinates.</p>
+          <pre class="audit"><code><span>#print axioms</span> Langton.rational_velocity
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Bridge.lean"><strong>The vector theorem</strong><span>The limit and the formulas for each case</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Vector.lean"><strong>The coordinate argument</strong><span>Bounded periodic error and the zero-speed case</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/VELOCITY.md"><strong>Proof guide</strong><span>Definitions, dependencies and build commands</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/VelocityAudit.txt"><strong>Kernel audit</strong><span>Statements and axiom dependencies</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap footer-inner" aria-label="Related results">
+      <a href="../">← All results</a>
+      <a href="../positive-speed/">Positive speed</a>
+      <a href="../annuli/">Square annuli</a>
+      <a href="../strips/">Diagonal strips</a>
+    </nav>
+  </footer>
+</body>
+</html>

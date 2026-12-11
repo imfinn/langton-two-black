@@ -1,0 +1,93 @@
+/* Companion to the site's shortest-highway typography and layout. */
+.orbit-page .hero { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); }
+.orbit-page .hero h1 { font-size: clamp(3.15rem, 5.75vw, 5.5rem); letter-spacing: -.032em; line-height: .965; }
+.orbit-page .hero-figure-header { flex-wrap: wrap; gap: .35rem 1rem; }
+.orbit-page .hero-legend { gap: .45rem 1.15rem; }
+.orbit-picture svg, .orbit-picture img { width: 100%; height: auto; display: block; }
+.orbit-picture { aspect-ratio: 64/45; }
+.line { display:inline-block; width: .95rem; height: .22rem; border-radius: 2px; }
+.lime { background: var(--lime); }
+.violet { background: #bb9aff; }
+.peach { background: #ffb682; }
+.aqua { background: #70e4ea; }
+.controls { padding: .75rem 1.05rem .25rem; border-top: 1px solid var(--night-line); }
+.controls .slider {
+  display: grid;
+  align-items: center;
+  gap: .7rem;
+  grid-template-columns: 5.5rem minmax(2rem,1fr) 3.2rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.controls input { width: 100%; margin: 0; accent-color: var(--lime); min-height: 2.2rem; cursor: pointer; }
+.controls output { color: var(--lime); font: 600 .95rem var(--code); text-align: right; }
+.controls + .controls { padding-top: 0; border: 0; }
+.measurements { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; padding: .7rem 1.05rem 1rem; }
+.measurements div { display: grid; gap: .2rem; }
+.measurements div:last-child { margin-left: auto; }
+.measurements small { font-size: .85rem; color: var(--night-muted); }
+.measurements b { color: #fff; font: 600 clamp(.88rem,1.36vw,1.03rem) var(--code); }
+.measurements div:last-child b { color: var(--lime); }
+.orbit-page .hero-figure { max-width: 41.25rem; }
+.orbit-page .hero { padding-block: clamp(3.2rem,5.2vw,5.8rem); }
+.orbit-page .section { padding-block: clamp(3.7rem,7.5vw,7rem); }
+.orbit-page h2 { font-size: clamp(2.4rem,4.2vw,3.95rem); letter-spacing: -.035em; line-height: 1.04; }
+.orbit-page .proof-number { font-size: clamp(2.25rem,3.85vw,3.6rem); }
+.paired {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2rem clamp(3rem,6.5vw,6.65rem);
+  align-items: center;
+}
+.paired p, .annotation { color: var(--muted); margin-top: 1.12rem; font-size: 1.06rem; }
+.paired a, .proof-intro a, .proof-steps a, .annotation a {
+  color: var(--purple-dark);
+  font-weight: 600;
+  text-underline-offset: .17em;
+}
+.paired strong, .annotation strong { color: var(--ink); }
+.theorem {
+  padding: clamp(1.25rem,2.7vw,2.25rem);
+  border-radius: .95rem;
+  background: var(--lavender);
+}
+.theorem h3 { color: var(--purple-dark); font-size: 1.02rem; }
+.theorem .formula {
+  display: block;
+  margin-top: .82rem;
+  color: var(--ink);
+  font: 620 clamp(1.27rem,2.45vw,2.1rem)/1.25 var(--display);
+  letter-spacing: -.035em;
+}
+.theorem p { margin-top: .64rem; font-size: .99rem; }
+.theorem div + div { border-top: 1px solid #d4ceeb; margin-top: 1.2rem; padding-top: 1.2rem; }
+.paper-tint { background-color: #f1effa; }
+.orbit-page .lean-layout { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+.orbit-page .audit { font-size: clamp(.8rem,1.1vw,.93rem); }
+.orbit-page .site-footer a { color: var(--night-muted); }
+.orbit-page .hero-figure.inset { color: white; box-shadow: 0 1rem 2rem #11152320; }
+.orbit-page .lean code, .paired code { overflow-wrap: anywhere; }
+.orbit-page .nav-links { gap: clamp(.7rem,2.2vw,1.85rem); }
+@media (max-width: 56rem) {
+  .orbit-page .hero, .paired, .orbit-page .lean-layout { grid-template-columns: minmax(0,1fr); }
+  .orbit-page .hero h1 { font-size: clamp(3.45rem,9.75vw,5.5rem); }
+  .orbit-page .hero-description { max-width: 40rem; }
+  .orbit-page .wrap { width: min(100% - 3rem,42rem); }
+  .orbit-page .navigation { width: min(100% - 2.5rem,51rem); }
+  .paired .inset { grid-row: 2; }
+}
+@media (max-width: 36rem) {
+  .orbit-page .navigation { grid-template-columns: 1fr auto; }
+  .orbit-page .nav-links { grid-column: 1 / -1; grid-row: 2; gap: 1.55rem; padding-bottom: .65rem; }
+  .orbit-page .brand, .orbit-page .repository-link { margin-top: .6rem; }
+  .orbit-page .wrap { width: calc(100% - 2.4rem); }
+  .orbit-page .hero h1 { font-size: clamp(2.73rem,11.6vw,4.7rem); }
+  .orbit-page .hero-legend, .orbit-page .hero-figure-header { font-size: .8rem; gap: .4rem .9rem; }
+  .orbit-page .hero-figure-header, .orbit-page .hero-legend, .measurements, .controls { padding-inline: .75rem; }
+  .measurements { gap: .68rem 1.1rem; }
+  .measurements div:last-child { margin-left: 0; }
+  .measurements small { font-size: .8rem; }
+  .controls .slider { gap: .45rem; grid-template-columns: 5.3rem minmax(2rem,1fr) 2.95rem; }
+  .annotation, .paired p, .theorem p { font-size: 1rem; }
+  .orbit-page .proof-intro h2, .paired h2 { font-size: 2.5rem; }
+}

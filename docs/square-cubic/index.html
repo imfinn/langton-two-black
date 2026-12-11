@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>Cubic delay in a square | Langton’s ant</title>
+  <meta name="description" content="Stack five-row crossings to delay first exit and the start of the standard highway by at least cubic time. Replay the construction and check the Lean proof.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/square-cubic/">
+  <meta property="og:title" content="Cubic delay in a square">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/square-cubic/stack.png">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="stack.js" defer></script><script src="replay.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#replay">Replay</a><a href="#bounds">Bounds</a><a href="#proof">Proof</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Square boards &nbsp; / &nbsp; Lean 4.19.0</p>
+        <h1><span>Cubic delay</span><strong>in a square.</strong></h1>
+        <p class="hero-description">A 46 × 46 square holds the ant for 4,780 moves. Its permanent highway starts just 72 moves before it leaves. By stacking more five-row crossings, we can make both waiting times grow cubically with the side length.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the board ↓</a><a class="text-link" href="#proof">Read the proof</a></div>
+      </div>
+      <figure class="hero-figure">
+        <img src="stack.svg" width="580" height="554" alt="A heat map of the seven horizontal bands. The start is at bottom right. A green highway leaves the square to the upper left.">
+        <figcaption>Brighter cells receive more visits. <b>●</b> Start &nbsp; <em>●</em> Highway</figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="replay" class="wrap section duo" aria-labelledby="replay-title">
+    <div>
+      <h2 id="replay-title">Follow the turns.</h2>
+      <p>Start near the lower right, facing west. On white, turn right. On black, turn left. Flip the square and advance. The ant follows this rule on the entire plane, even after it leaves the square.</p>
+      <p>Each shaded band is five rows high. The shading helps you follow the layers. Only the dark cells count as black. The orange trail shows the last 72 moves.</p>
+      <label for="side">Side length <output id="size" for="side">46 × 46</output></label>
+      <input type="range" min="26" max="122" value="46" id="side">
+      <dl>
+        <div><dt>Layers</dt><dd id="layers">7</dd></div>
+        <div><dt>Moves in each layer</dt><dd id="cost">664</dd></div>
+        <div><dt>Highway begins</dt><dd id="onset">4,708</dd></div>
+        <div><dt>First exit</dt><dd id="exit">4,780</dd></div>
+      </dl>
+      <p class="tip">Try side 52 and then 53. Two more layers fit, even though the width of each crossing stays the same.</p>
+    </div>
+    <div class="panel">
+      <div class="status"><span id="stage">Layer 1 of 7</span><span id="point">(37, 3) W</span></div>
+      <canvas width="1100" height="1100" id="board" role="img" aria-label="Current ant position and black cells in the square. Use the time slider or step buttons to inspect the route."></canvas>
+      <noscript>The interactive replay needs JavaScript. The heat map above shows the complete 46 × 46 example.</noscript>
+      <label for="time">Move <output id="now" for="time">0 / 4,780</output></label>
+      <input type="range" id="time" min="0" max="4780" value="0">
+      <div class="actions"><button id="play">Play</button><button id="start">Start</button>
+        <button id="back" aria-label="One move back">−1</button><button id="next" aria-label="One move forward">+1</button>
+        <button id="launch">Highway</button><button id="finish">Exit</button></div>
+    </div>
+  </section>
+  <div class="pale">
+    <section class="wrap section duo" id="bounds" aria-labelledby="bounds-title">
+      <div>
+        <h2 id="bounds-title">Two clocks, one seed.</h2>
+        <p>Choose an integer side <i>N</i> ≥ 26. The ant and all the initial black cells must start inside the square. We allow the seed to change with <i>N</i>.</p>
+        <p>Among starts that eventually follow the exact <a href="../shortest-highway/">104-step highway</a>, write <b>H(N)</b> for the greatest time until that permanent pattern begins. Write <b>E(N)</b> for the greatest time to first land outside.</p>
+        <div class="formula">10 H(N) ≥ (N − 25)³<br>10 E(N) ≥ (N − 25)³ + 720</div>
+        <p>After division by <i>N</i>³, each maximum has lower limit at least <b>1/10</b>. The exit inequality also holds when all starts are allowed. A matching upper bound for squares remains open here.</p>
+      </div>
+      <div class="math">
+        <h3>Build the stack</h3>
+        <p>Use <i>n</i> = ⌊(N − 22)/4⌋ and <i>k</i> = ⌊(N − 13)/10⌋. Each tile spans 4<i>n</i> + 6 columns. One crossing takes exactly</p>
+        <div class="formula">T = 8n² + 52n + 64.</div>
+        <p>Rotate alternate tiles by half a turn. Connect each pair of layers with a six-move turn on the west and a fourteen-move turn on the east leading to the next layer. Finish with one last westbound crossing.</p>
+        <div class="formula">F = (2k + 1) T + 20k</div>
+        <p>The same seed starts its permanent highway at <b>F</b> and exits at <b>F + 72</b>. There are about <i>N</i>/5 layers, each taking about <i>N</i>²/2 moves. That gives the factor 1/10.</p>
+      </div>
+    </section>
+  </div>
+  <section id="proof" class="wrap section" aria-labelledby="proof-title">
+    <h2 id="proof-title">How can we tell it lasts forever?</h2>
+    <div class="proof-steps">
+      <article><h3>1. Keep the layers separate</h3><p>Each crossing only reads its own rectangle. The turns at the ends use fresh cells outside those rectangles. Lean joins these routes by induction, preserving the unused paint ahead.</p></article>
+      <article><h3>2. Repeat the launch</h3><p>Thirteen black cells prepare the last turn. After 104 steps the ant has moved two squares west and two north. The paint on every square needed ahead agrees with the shifted starting pattern. This lets Lean repeat the argument indefinitely.</p></article>
+      <article><h3>3. Rule out an earlier start</h3><p>At time <i>F</i> − 1 the ant reads white. Exactly 104 steps later it reads black. Any earlier permanent phase would require the two colors to agree. So <i>F</i> is the first possible onset.</p></article>
+    </div>
+  </section>
+  <section class="section lean"><div class="wrap lean-layout">
+    <div><h2>Check the proof.</h2>
+      <p>The proof uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Lean checks both the finite launch and the induction for unbounded sizes.</p>
+      <p>The <a href="verify.cjs">replay test</a> follows eight periods after launch for each slider setting. A side of 422 gives 81 layers and first exit at move 6,907,256.</p>
+    </div>
+    <ul class="proof-downloads">
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/SquareCubic.lean"><strong>Cubic lower bounds</strong><span>Exact witness, maxima and lower limits</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/SquareStack.lean"><strong>The square family</strong><span>Initial support, earliest onset and first exit</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/StackLaunch.lean"><strong>Highway induction</strong><span>The invariant for the infinite tail</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/BOARDS.md"><strong>Build the proof</strong><span>Guide to both board theorems</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/BoardAudit.txt"><strong>Axiom report</strong><span>Lean’s dependency list and theorem statements</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a href="../">All results</a><a href="../five-row-quadratic/">Quadratic time in five rows</a><a href="../shortest-highway/">The shortest highway →</a></div></footer>
+</body>
+</html>

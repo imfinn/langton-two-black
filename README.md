@@ -1,3 +1,38 @@
+# Langton’s ant in Lean
+
+**[Explore all 12 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/BOARDS.md)**
+
+This repository began with two black cells. It now holds the Lean projects, proof certificates and interactive examples for the full collection. Each project retains its own toolchain. The two-cell proof and paper follow the index below.
+
+| Illustrated guide | Result | Proof |
+|---|---|---|
+| [Five rows, quadratic time](https://imfinn.github.io/langton-ant/five-row-quadratic/) | Five rows have maximum first-exit time Θ(N²). | [Source](positive_speed/Langton/FiveQuadratic.lean) |
+| [Cubic delay in a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit and earliest permanent highway onset both admit Ω(N³) delays. | [Source](positive_speed/Langton/SquareCubic.lean) |
+| [The first five-row example](https://imfinn.github.io/langton-ant/five-row-delay/) | The earlier Ω(N√N) construction answers Etse’s fixed-height question. | [Source](five_row) |
+| [Two black cells, anywhere](https://imfinn.github.io/langton-ant/two-black/) | At most two black cells always give the exact 104-step highway. | [Source](exact_two_black) |
+| [The shortest highway](https://imfinn.github.io/langton-ant/shortest-highway/) | The minimum translating period from a finite seed is 104. | [Source](shortest_highway) |
+| [Three cells, a long detour](https://imfinn.github.io/langton-ant/three-black/) | Three cells can force arbitrarily many temporary repeats of a primitive 2,752-turn word. | [Source](positive_speed/WAVE.md) |
+| [Positive speed and translation](https://imfinn.github.io/langton-ant/positive-speed/) | Positive upper escape speed is equivalent to eventual translation for finite seeds. | [Source](positive_speed/Langton/Escape.lean) |
+| [Rational velocity](https://imfinn.github.io/langton-ant/velocity/) | Every finite seed has a rational limiting average velocity. | [Source](positive_speed/Langton/Velocity/Bridge.lean) |
+| [Crossing square annuli](https://imfinn.github.io/langton-ant/annuli/) | A nontranslating finite seed must take superlinear time to cross doubling annuli. | [Source](positive_speed/VELOCITY.md) |
+| [Diagonal strip widths](https://imfinn.github.io/langton-ant/strips/) | Exact half-widths and a lower bound B(D) ≥ max(41, D + 3) among confined seeds. | [Source](positive_speed/STRIPS.md) |
+| [Discovering new squares](https://imfinn.github.io/langton-ant/discovery/) | A square-root deficit bounds discovery on a fixed finite seed. | [Source](positive_speed/DISCOVERY.md) |
+| [A 36-word test](https://imfinn.github.io/langton-ant/markers/) | 36 markers detect every nonstandard physical ten-turn window. | [Source](positive_speed/MARKERS.md) |
+
+## Reproduce the results
+
+| What to check | Instructions |
+|---|---|
+| Five-row quadratic time, square cubic delays, velocity, annuli and strips | [Setup and audits](positive_speed/BOARDS.md) · Run `cd positive_speed && ./check-extensions.sh` |
+| Shortest highway | [Kernel certificates](shortest_highway/README.md) |
+| Escape speed, discovery, detours and markers | [Positive speed](positive_speed/README.md) · [Extended suite](positive_speed/DECEMBER.md) |
+| Original five-row delay | [Five-row project](five_row/README.md) |
+| Two black cells | [Exact highway identification](exact_two_black/README.md) · [Reproduce the original recurrence](REPRODUCIBILITY.md) |
+
+The new board, strip and velocity audits use only Lean’s standard axioms. The two-cell and three-cell constructions use additional native computation. Consult each project’s audit for the exact dependencies.
+
+---
+
 # Two black cells. Anywhere.
 
 **A computer-assisted proof for classical Langton's ant, checked with Lean.**

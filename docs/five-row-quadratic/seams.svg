@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img"><title>The 41 seam crossing counts of the 42-column witness compared to the universal bounds</title><g font-family="Inter, sans-serif" font-size="16"><text x="62" y="28" fill="#31334e" text-anchor="start">Crossings</text>
+<path d="M60 305L612 305" stroke="#d7d7e6" stroke-dasharray="none"/>
+<text x="49" y="310" fill="#55596f" text-anchor="end">0</text>
+<path d="M60 245L612 245" stroke="#d7d7e6" stroke-dasharray="none"/>
+<text x="49" y="250" fill="#55596f" text-anchor="end">60</text>
+<path d="M60 185L612 185" stroke="#d7d7e6" stroke-dasharray="none"/>
+<text x="49" y="190" fill="#55596f" text-anchor="end">120</text>
+<path d="M60 125L612 125" stroke="#d7d7e6" stroke-dasharray="none"/>
+<text x="49" y="130" fill="#55596f" text-anchor="end">180</text>
+<path d="M60 65L612 65" stroke="#d7d7e6" stroke-dasharray="none"/>
+<text x="49" y="70" fill="#55596f" text-anchor="end">240</text>
+<rect x="64" y="291" width="10.5" height="14" rx="2" fill="#c7baf5"/>
+<rect x="64" y="301" width="10.5" height="4" fill="#3c238d"/>
+<text x="69" y="329" fill="#55596f" text-anchor="middle">1</text>
+<rect x="77.35" y="279" width="10.5" height="26" rx="2" fill="#c7baf5"/>
+<rect x="77.35" y="299" width="10.5" height="6" fill="#3c238d"/>
+<rect x="90.7" y="267" width="10.5" height="38" rx="2" fill="#c7baf5"/>
+<rect x="90.7" y="291" width="10.5" height="14" fill="#3c238d"/>
+<rect x="104.05" y="255" width="10.5" height="50" rx="2" fill="#c7baf5"/>
+<rect x="104.05" y="296" width="10.5" height="9" fill="#3c238d"/>
+<rect x="117.4" y="243" width="10.5" height="62" rx="2" fill="#c7baf5"/>
+<rect x="117.4" y="292" width="10.5" height="13" fill="#3c238d"/>
+<rect x="130.75" y="231" width="10.5" height="74" rx="2" fill="#c7baf5"/>
+<rect x="130.75" y="294" width="10.5" height="11" fill="#3c238d"/>
+<rect x="144.1" y="219" width="10.5" height="86" rx="2" fill="#c7baf5"/>
+<rect x="144.1" y="290" width="10.5" height="15" fill="#3c238d"/>
+<rect x="157.45" y="207" width="10.5" height="98" rx="2" fill="#c7baf5"/>
+<rect x="157.45" y="292" width="10.5" height="13" fill="#3c238d"/>
+<rect x="170.8" y="195" width="10.5" height="110" rx="2" fill="#c7baf5"/>
+<rect x="170.8" y="288" width="10.5" height="17" fill="#3c238d"/>
+<rect x="184.14999999999998" y="183" width="10.5" height="122" rx="2" fill="#c7baf5"/>
+<rect x="184.14999999999998" y="290" width="10.5" height="15" fill="#3c238d"/>
+<rect x="197.5" y="171" width="10.5" height="134" rx="2" fill="#c7baf5"/>
+<rect x="197.5" y="286" width="10.5" height="19" fill="#3c238d"/>
+<text x="202.5" y="329" fill="#55596f" text-anchor="middle">11</text>
+<rect x="210.85" y="159" width="10.5" height="146" rx="2" fill="#c7baf5"/>
+<rect x="210.85" y="288" width="10.5" height="17" fill="#3c238d"/>
+<rect x="224.2" y="147" width="10.5" height="158" rx="2" fill="#c7baf5"/>
+<rect x="224.2" y="284" width="10.5" height="21" fill="#3c238d"/>
+<rect x="237.54999999999998" y="135" width="10.5" height="170" rx="2" fill="#c7baf5"/>
+<rect x="237.54999999999998" y="286" width="10.5" height="19" fill="#3c238d"/>
+<rect x="250.9" y="123" width="10.5" height="182" rx="2" fill="#c7baf5"/>
+<rect x="250.9" y="282" width="10.5" height="23" fill="#3c238d"/>
+<rect x="264.25" y="111" width="10.5" height="194" rx="2" fill="#c7baf5"/>
+<rect x="264.25" y="284" width="10.5" height="21" fill="#3c238d"/>
+<rect x="277.6" y="99" width="10.5" height="206" rx="2" fill="#c7baf5"/>
+<rect x="277.6" y="280" width="10.5" height="25" fill="#3c238d"/>
+<rect x="290.95" y="87" width="10.5" height="218" rx="2" fill="#c7baf5"/>
+<rect x="290.95" y="284" width="10.5" height="21" fill="#3c238d"/>
+<rect x="304.29999999999995" y="75" width="10.5" height="230" rx="2" fill="#c7baf5"/>
+<rect x="304.29999999999995" y="280" width="10.5" height="25" fill="#3c238d"/>
+<rect x="317.65" y="63" width="10.5" height="242" rx="2" fill="#c7baf5"/>
+<rect x="317.65" y="284" width="10.5" height="21" fill="#3c238d"/>
+<rect x="331" y="51" width="10.5" height="254" rx="2" fill="#c7baf5"/>
+<rect x="331" y="284" width="10.5" height="21" fill="#3c238d"/>
+<text x="336" y="329" fill="#55596f" text-anchor="middle">21</text>
+<rect x="344.34999999999997" y="63" width="10.5" height="242" rx="2" fill="#c7baf5"/>
+<rect x="344.34999999999997" y="285" width="10.5" height="20" fill="#3c238d"/>
+<rect x="357.7" y="75" width="10.5" height="230" rx="2" fill="#c7baf5"/>
+<rect x="357.7" y="281" width="10.5" height="24" fill="#3c238d"/>
+<rect x="371.05" y="87" width="10.5" height="218" rx="2" fill="#c7baf5"/>
+<rect x="371.05" y="285" width="10.5" height="20" fill="#3c238d"/>
+<rect x="384.4" y="99" width="10.5" height="206" rx="2" fill="#c7baf5"/>
+<rect x="384.4" y="281" width="10.5" height="24" fill="#3c238d"/>
+<rect x="397.75" y="111" width="10.5" height="194" rx="2" fill="#c7baf5"/>
+<rect x="397.75" y="285" width="10.5" height="20" fill="#3c238d"/>
+<rect x="411.09999999999997" y="123" width="10.5" height="182" rx="2" fill="#c7baf5"/>
+<rect x="411.09999999999997" y="283" width="10.5" height="22" fill="#3c238d"/>
+<rect x="424.45" y="135" width="10.5" height="170" rx="2" fill="#c7baf5"/>
+<rect x="424.45" y="287" width="10.5" height="18" fill="#3c238d"/>
+<rect x="437.8" y="147" width="10.5" height="158" rx="2" fill="#c7baf5"/>
+<rect x="437.8" y="285" width="10.5" height="20" fill="#3c238d"/>
+<rect x="451.15" y="159" width="10.5" height="146" rx="2" fill="#c7baf5"/>
+<rect x="451.15" y="289" width="10.5" height="16" fill="#3c238d"/>
+<rect x="464.5" y="171" width="10.5" height="134" rx="2" fill="#c7baf5"/>
+<rect x="464.5" y="287" width="10.5" height="18" fill="#3c238d"/>
+<text x="469.5" y="329" fill="#55596f" text-anchor="middle">31</text>
+<rect x="477.84999999999997" y="183" width="10.5" height="122" rx="2" fill="#c7baf5"/>
+<rect x="477.84999999999997" y="291" width="10.5" height="14" fill="#3c238d"/>
+<rect x="491.2" y="195" width="10.5" height="110" rx="2" fill="#c7baf5"/>
+<rect x="491.2" y="289" width="10.5" height="16" fill="#3c238d"/>
+<rect x="504.55" y="207" width="10.5" height="98" rx="2" fill="#c7baf5"/>
+<rect x="504.55" y="293" width="10.5" height="12" fill="#3c238d"/>
+<rect x="517.9" y="219" width="10.5" height="86" rx="2" fill="#c7baf5"/>
+<rect x="517.9" y="291" width="10.5" height="14" fill="#3c238d"/>
+<rect x="531.25" y="231" width="10.5" height="74" rx="2" fill="#c7baf5"/>
+<rect x="531.25" y="295" width="10.5" height="10" fill="#3c238d"/>
+<rect x="544.5999999999999" y="243" width="10.5" height="62" rx="2" fill="#c7baf5"/>
+<rect x="544.5999999999999" y="293" width="10.5" height="12" fill="#3c238d"/>
+<rect x="557.95" y="255" width="10.5" height="50" rx="2" fill="#c7baf5"/>
+<rect x="557.95" y="297" width="10.5" height="8" fill="#3c238d"/>
+<rect x="571.3" y="267" width="10.5" height="38" rx="2" fill="#c7baf5"/>
+<rect x="571.3" y="293" width="10.5" height="12" fill="#3c238d"/>
+<rect x="584.65" y="279" width="10.5" height="26" rx="2" fill="#c7baf5"/>
+<rect x="584.65" y="299" width="10.5" height="6" fill="#3c238d"/>
+<rect x="598" y="291" width="10.5" height="14" rx="2" fill="#c7baf5"/>
+<rect x="598" y="301" width="10.5" height="4" fill="#3c238d"/>
+<text x="603" y="329" fill="#55596f" text-anchor="middle">41</text>
+<text x="338" y="358" fill="#55596f" text-anchor="middle">Seam index</text></g></svg>

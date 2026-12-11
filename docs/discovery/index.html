@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many squares can Langton’s ant discover? | Langton’s ant</title>
+  <meta name="description" content="Explore a sharp bound on the number of different squares read by Langton’s ant. Every black-cell count has an example attaining equality.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How many squares can Langton’s ant discover?">
+  <meta property="og:description" content="Explore a sharp bound on the number of different squares read by Langton’s ant. Every black-cell count has an example attaining equality.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/discovery/">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/discovery/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../assets/seed-guides.css">
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="#equality">Equality</a>
+        <a href="#deficit">Long runs</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Langton’s ant / Discovery bounds</p>
+          <h1 id="title">
+            <span>How much</span>
+            <span>new ground</span>
+            <strong>can it cover?</strong>
+          </h1>
+          <p class="hero-description">Start with K black squares. In the first n steps, the ant reads at most ⌊(n + 7)/2⌋ + 2K different squares. For every K there is a starting pattern and a time that hit this bound exactly.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#equality">Build an example</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Discovery.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-figure-header">
+            <span><strong id="value">28</strong> of <b id="bound">28</b> allowed</span>
+            <span id="gap">Equality</span>
+          </div>
+          <img id="image" src="board.svg" width="680" height="310" alt="Three marks lie on the central row. After 37 steps, the ant has read 28 distinct squares.">
+          <figcaption class="hero-legend">
+            <span><i class="violet-fill" aria-hidden="true"></i>Read once</span>
+            <span><i class="lime-fill" aria-hidden="true"></i>Read again</span>
+            <span><i class="orange-ring" aria-hidden="true"></i>Initially black</span>
+          </figcaption>
+          <div class="hero-controls" id="controls" hidden>
+            <div class="cycle-scrubber">
+              <label for="ink">Black squares K</label>
+              <input type="range" id="ink" min="0" max="10" value="3">
+              <output for="ink" id="stock">3</output>
+            </div>
+            <div class="cycle-scrubber">
+              <label for="time">Steps n</label>
+              <input type="range" id="time" min="0" max="37" value="37">
+              <output for="time" id="ticker">37 / 37</output>
+            </div>
+            <div class="cycle-buttons">
+              <button class="button" type="button" data-step="-1" id="prev">−1 step</button>
+              <button class="button" type="button" data-step="1" id="next">+1 step</button>
+              <button class="button" type="button" data-step="0" id="end">Return to equality</button>
+            </div>
+          </div>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap proof section" id="equality" aria-labelledby="eq-title">
+      <div class="proof-intro">
+        <h2 id="eq-title">Line up the black squares.</h2>
+        <p>Start at the origin facing east. Place marks two squares apart at (0, 2), (0, 4), up to (0, 2K). North points right in the diagram. The dark dot marks the origin and the white dot shows the ant. Each move starts with a read, so a fresh landing counts only on the next step.</p>
+      </div>
+      <ol class="proof-steps">
+        <li>
+          <strong class="proof-number">7</strong>
+          <h3>Opening discoveries</h3>
+          <p>The ant turns right on white and left on black, flips the square, then moves. In the first eight reads it visits seven different squares.</p>
+        </li>
+        <li>
+          <strong class="proof-number">+6K</strong>
+          <h3>Six more per mark</h3>
+          <p>Each successive eight-step block reaches a black mark, reuses two squares and discovers six. Induction proves this for an arbitrarily long line of marks.</p>
+        </li>
+        <li>
+          <strong class="proof-number">+3</strong>
+          <h3>Finish in five reads</h3>
+          <p>The last five reads add three squares. At n = 8K + 13 the number of discoveries is 6K + 10. Even the blank board reaches equality with ten squares in thirteen reads.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="meaning section" id="deficit" aria-labelledby="deficit-title">
+      <div class="wrap meaning-layout">
+        <div class="light-panel">
+          <h3>Why the upper bound holds</h3>
+          <p>Separate first visits by the initial color of the square. Let W count white ones and B count black ones. A table of ten-read windows bounds the difference on any board.</p>
+          <div class="equations">
+            <div>2 |W − B| ≤ n + 7</div>
+            <div>R(n) = W + B = (W − B) + 2B</div>
+            <div><i>R(n) ≤ ⌊(n + 7)/2⌋ + 2K</i></div>
+          </div>
+          <p class="note">The last step uses B ≤ K. A repeat visit flips the color again, but it can never add another discovery.</p>
+        </div>
+        <div class="meaning-copy">
+          <h2 id="deficit-title">What if the seed stays fixed?</h2>
+          <p>Write R(n) for the number of different squares read. On any one finite seed, the gap between n/2 and R(n) eventually grows at least as fast as √n/4, up to a constant depending on K.</p>
+          <div class="equations"><div><i>√n ≤ 2(n − 2R(n)) + 169K + 231</i></div></div>
+          <p>The proof tracks new extremes of x + y and x − y. A second table, using thirteen reads, limits how quickly these ranges can grow while the ant keeps finding new squares. Their sizes bound the area available for discoveries.</p>
+          <p>The ratio R(n)/n might still approach one half. The square-root estimate leaves this question open.</p>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/DISCOVERY.md">Read the counting argument →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap motion section" aria-labelledby="drift-title">
+      <div class="motion-copy">
+        <h2 id="drift-title">Translation costs repeat visits.</h2>
+        <p>Suppose the ant eventually repeats its movement with period P and nonzero displacement D. Count discoveries during each complete period. Eventually this count settles at an integer r.</p>
+        <p>Once the count stabilizes, strictly fewer than half the reads per period can be new. Larger displacements force more repeat reads.</p>
+      </div>
+      <div class="light-panel">
+        <h3>Discovery budget per period</h3>
+        <div class="equations">
+          <div>|Dₓ| + |Dᵧ| ≤ 2(P − 2r)</div>
+          <div><i>2r &lt; P</i></div>
+        </div>
+        <p class="note">On the <a href="../shortest-highway/">standard highway</a>, P = 104 and the displacement has total length 4 along the axes. Substitution gives r ≤ 51. This is an upper bound.</p>
+      </div>
+    </section>
+
+    <section class="lean section" id="lean" aria-labelledby="lean-title">
+      <div class="wrap lean-layout">
+        <div>
+          <h2 id="lean-title">Check the proof.</h2>
+          <p>The equality construction uses only the standard Lean axioms. The bounds also depend on Lean.ofReduceBool for two finite table checks. The proof shows that every real ant trajectory satisfies the tests. The interactive diagram replays an example independently.</p>
+          <pre class="audit"><code>import Langton.Discovery
+open Langton.Discovery
+<span>#print axioms</span> finite_discovery_bound
+<span>#print axioms</span> discovery_bound_attained
+<span>#print axioms</span> sqrt_discovery_deficit
+<span>#print axioms</span> tail_discovery_bound</code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Discovery.lean"><strong>Finite bound</strong><span>Count discoveries using first colors.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiscoverySharp.lean"><strong>Equality examples</strong><span>Check the construction for every K.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiscoveryDeficit.lean"><strong>Square-root deficit</strong><span>Convert diagonal spans into an area bound.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiscoveryTranslator.lean"><strong>Translating tails</strong><span>Prove stabilization and the drift inequality.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/DISCOVERY.md"><strong>Proof guide and build</strong><span>Reproduce the checks with Lean 4.19.0.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/DecemberAudit.txt"><strong>Axiom audit</strong><span>Review the dependencies reported by Lean.</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="../">← All results</a>
+      <a href="../two-black/">Two black cells →</a>
+      <a href="../shortest-highway/">The shortest highway →</a>
+    </div>
+  </footer>
+</body>
+</html>

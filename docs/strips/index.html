@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exact widths of diagonal strips | Langton’s ant</title>
+  <meta name="description" content="Sixteen black cells can force arbitrarily wide diagonal strips. A Lean proof determines the exact half-width for a delayed turn and the blank orbit.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Exact widths of diagonal strips">
+  <meta property="og:description" content="Sixteen black cells can force arbitrarily wide diagonal strips. A Lean proof determines the exact half-width for a delayed turn and the blank orbit.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/strips/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/strips/turn.png">
+  <meta property="og:image:alt" content="One extra black square at (32, 30) turns the northeast highway to the northwest. A diagonal strip of half-width 39 contains the full head trajectory.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/strips/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../velocity/figures.css">
+  <script defer src="../velocity/orbits.js"></script>
+</head>
+<body class="orbit-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="../">All results</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+          <h1 id="title"><span>How wide</span><span>must a strip</span><strong>be?</strong></h1>
+          <p class="hero-description">Sixteen black squares suffice to force an arbitrarily wide diagonal strip. Move one square farther along a highway and the ant travels farther before turning. Lean gives the exact width needed to contain the entire path.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#theorem">See the exact width</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DelayedTurnWidth.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure" data-example="delayed">
+          <div class="hero-figure-header"><span>A delayed turn</span><span>Extra square at <span data-read="marker">(32, 30)</span></span></div>
+          <div class="orbit-picture">
+            <img src="turn.svg" width="640" height="450" alt="One extra black square at (32, 30) turns the northeast highway to the northwest. A diagonal strip of half-width 39 contains the full head trajectory.">
+          </div>
+          <div class="controls" hidden>
+            <div class="slider"><label for="j">Periods j</label>
+              <input id="j" type="range" min="2" max="36" value="15">
+              <output data-read="j" for="j">15</output>
+            </div>
+          </div>
+          <div class="measurements" aria-live="polite" aria-atomic="true">
+            <div><small>Seed diameter</small><b data-read="diameter">35</b></div>
+            <div><small>Peak x + y</small><b data-read="peak">71</b></div>
+            <div><small>Least half-width</small><b data-read="width">39</b></div>
+          </div>
+          <figcaption class="hero-legend">
+            <span><i class="line lime" aria-hidden="true"></i>Incoming</span>
+            <span><i class="line peach" aria-hidden="true"></i>Turn</span>
+            <span><i class="line aqua" aria-hidden="true"></i>Outgoing</span>
+            <span><i class="line violet" aria-hidden="true"></i>Strip</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap paired section" id="theorem" aria-labelledby="theorem-heading">
+      <div>
+        <h2 id="theorem-heading">One square changes the direction.</h2>
+        <p>A strip contains every position of the ant, including its starting square, if either <strong>|<var>x</var> + <var>y</var> − <var>s</var>| ≤ <var>w</var></strong> or <strong>|<var>x</var> − <var>y</var> − <var>s</var>| ≤ <var>w</var></strong> holds throughout the run. Choose one orientation and an integer center <var>s</var>. The half-width <var>w</var> counts diagonal levels.</p>
+        <p>Start from a <a href="../velocity/">15-cell highway seed</a> and add a black square at (2<var>j</var> + 2, 2<var>j</var>) for any integer <var>j</var> ≥ 2. The ant completes <var>j</var> periods heading northeast. After the turn it travels northwest, shifting by (−2, 2) every 104 steps.</p>
+        <p>The outgoing leg makes <var>x</var> − <var>y</var> unbounded. Only the strip using <var>x</var> + <var>y</var> can contain both legs. The slider moves the extra square while keeping the number of black squares fixed.</p>
+      </div>
+      <div class="theorem">
+        <div>
+          <h3>The delayed-turn family</h3>
+          <span class="formula">Least half-width = 2<var>j</var> + 9</span>
+          <p>A center of 2<var>j</var> + 2 works for the entire trajectory. The seed diameter is exactly 2<var>j</var> + 5, measured in the maximum coordinate distance and including the starting square.</p>
+        </div>
+        <div>
+          <h3>At the selected distance</h3>
+          <span class="formula">Peak level <span data-read="peak">71</span> at step <span data-read="time">2,105</span></span>
+          <p>The ant visits level −6 at step 54. It reaches its highest level, 4<var>j</var> + 11, at step 104<var>j</var> + 545. The two outer lines show one optimal strip.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-tint" id="proof" aria-labelledby="proof-heading">
+      <div class="wrap section">
+        <div class="proof-intro">
+          <h2 id="proof-heading">Why no narrower strip can work.</h2>
+          <p>The shortest interval covering the two extreme levels has length 4<var>j</var> + 17. Rounding half that length up gives 2<var>j</var> + 9. The hard part is proving that the ant never reaches a level beyond those extremes.</p>
+        </div>
+        <ol class="proof-steps">
+          <li>
+            <span class="proof-number">01</span>
+            <h3>Replay one incoming period</h3>
+            <p>A finite check places the first 104 positions between levels −6 and 3. Each later period starts four levels higher. The extra square lies beyond every position visited in the first <var>j</var> periods.</p>
+          </li>
+          <li>
+            <span class="proof-number">02</span>
+            <h3>Certify a reference turn</h3>
+            <p>For <var>j</var> = 2, the turn starts at step 208. A replay checks the turn and one full outgoing period. The ant reaches level 19 at step 753. After step 831 the new shift preserves the sum of the coordinates.</p>
+          </li>
+          <li>
+            <span class="proof-number">03</span>
+            <h3>Translate the reference path</h3>
+            <p>For every larger <var>j</var>, the relevant part of the board agrees with the reference after translation. The same turns occur with levels raised by 4(<var>j</var> − 2). The highest level becomes 4<var>j</var> + 11.</p>
+          </li>
+        </ol>
+        <p class="annotation"><strong>The number of black squares gives no uniform width bound.</strong> The construction has at most sixteen at every launch, but its least half-width tends to infinity. Each member of the family still fits a strip of its own.</p>
+      </div>
+    </section>
+
+    <section class="wrap section paired" aria-labelledby="blank-title">
+      <figure class="hero-figure inset">
+        <div class="hero-figure-header"><span>Diameter zero</span><span>Blank board · facing north</span></div>
+        <img src="blank.svg" width="640" height="450" alt="The blank orbit touches both boundaries x minus y equals minus 34 and 48. Its translating tail follows the strip southwest.">
+        <figcaption class="hero-legend">
+          <span><i class="line violet" aria-hidden="true"></i>Initial path</span>
+          <span><i class="line peach" aria-hidden="true"></i>Extremes</span>
+          <span><i class="line lime" aria-hidden="true"></i>Translating tail</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h2 id="blank-title">Even a blank board needs 41.</h2>
+        <p>Facing north, the ant reaches <var>x</var> − <var>y</var> = 48 at step 8,918 and −34 at step 9,922. The strip centered at 7 contains both, with half-width <strong>41</strong>. From step 10,095 the shift (−2, −2) preserves this coordinate.</p>
+        <p>At diameter zero the only other possible seed has one black square under the ant. One move leaves a blank board. Checking that extra position and rotating the headings gives the exact bound for the whole class.</p>
+      </div>
+    </section>
+
+    <section class="paper-tint" aria-labelledby="diameter-title">
+      <div class="wrap paired section">
+        <div>
+          <h2 id="diameter-title">What can diameter tell us?</h2>
+          <p>Let <var>B</var>(<var>D</var>) be the largest minimum half-width among <strong>confined</strong> seeds of diameter at most <var>D</var>. This maximum exists because only finitely many initial patterns remain after translating them into one square.</p>
+          <p>Lean can decide whether a finite seed fits a proposed width. A general computable upper bound for <var>B</var> would decide whether <em>any</em> width works. Conversely, such a decision procedure would let us compute the exact maximum.</p>
+          <p>Universal confinement remains open. For finite seeds it is equivalent to eventual translation along a diagonal, with the choice of diagonal allowed to depend on the seed.</p>
+        </div>
+        <div class="theorem">
+          <div>
+            <h3>All diameters</h3>
+            <span class="formula"><var>B</var>(<var>D</var>) ≥ max(41, <var>D</var> + 3)</span>
+            <p>The blank launch belongs to every diameter class. The delayed turns force linear growth.</p>
+          </div>
+          <div>
+            <h3>Odd diameters from 9 onward</h3>
+            <span class="formula"><var>B</var>(<var>D</var>) ≥ <var>D</var> + 4</span>
+            <p>At diameter 2<var>j</var> + 5, the delayed turn needs half-width 2<var>j</var> + 9. For the next even diameter the same seed still qualifies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lean" id="lean" aria-labelledby="lean-heading">
+      <div class="wrap section lean-layout">
+        <div>
+          <h2 id="lean-heading">Check it in Lean.</h2>
+          <p>The kernel checks the reference trajectories and the proof for every distance. The same project proves the fixed-width decision procedure and connects confinement to diagonal translation.</p>
+          <pre class="audit"><code><span>#print axioms</span> Langton.delayedTurn_strip_width_iff
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DelayedTurnWidth.lean"><strong>Exact width of each turn</strong><span>The full-orbit bound and the two witnesses</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/ZeroDiameter.lean"><strong>The blank orbit</strong><span>Diameter zero and the lower bound for all diameters</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiameterComputability.lean"><strong>The decision procedure</strong><span>Termination and correctness at a given width</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/STRIPS.md"><strong>Proof guide</strong><span>Clock, strip savings, diameter and build commands</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/StripAudit.txt"><strong>Kernel audit</strong><span>Statements and axiom dependencies</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap footer-inner" aria-label="Related results">
+      <a href="../">← All results</a>
+      <a href="../positive-speed/">Positive speed</a>
+      <a href="../velocity/">Rational velocity</a>
+      <a href="../annuli/">Square annuli</a>
+    </nav>
+  </footer>
+</body>
+</html>

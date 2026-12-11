@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossing times for square annuli | Langton’s ant</title>
+  <meta name="description" content="If a finite seed of Langton’s ant never settles into translation, crossing a wide square annulus eventually costs arbitrarily many steps per unit of width.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crossing times for square annuli">
+  <meta property="og:description" content="If a finite seed of Langton’s ant never settles into translation, crossing a wide square annulus eventually costs arbitrarily many steps per unit of width.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/annuli/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/annuli/crossing.png">
+  <meta property="og:image:alt" content="Starting on a blank board, the ant reaches radius 10 at step 891 and radius 18 at step 2,183. The intervening path returns inside the smaller square.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/annuli/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../velocity/figures.css">
+  <script defer src="../velocity/orbits.js"></script>
+</head>
+<body class="orbit-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="../">All results</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+          <h1 id="title"><span>Time to cross</span><span>a square</span><strong>annulus.</strong></h1>
+          <p class="hero-description">Suppose a finite seed never settles into translation. Then every sufficiently distant, sufficiently wide square annulus takes as many steps per unit of width as you ask for, or more.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#theorem">See the precise bound</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Bridge.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure" data-example="annuli">
+          <div class="hero-figure-header"><span>First arrivals</span><span>Blank board · facing north</span></div>
+          <div class="orbit-picture">
+            <img src="crossing.svg" width="640" height="450" alt="Starting on a blank board, the ant reaches radius 10 at step 891 and radius 18 at step 2,183. The intervening path returns inside the smaller square.">
+          </div>
+          <div class="controls" hidden>
+            <div class="slider"><label for="r">Radius r</label>
+              <input id="r" type="range" min="3" max="18" value="10">
+              <output data-read="r" for="r">10</output>
+            </div>
+            <div class="slider"><label for="d">Width d</label>
+              <input id="d" type="range" min="1" max="10" value="8">
+              <output data-read="d" for="d">8</output>
+            </div>
+          </div>
+          <div class="measurements" aria-live="polite" aria-atomic="true">
+            <div><small>Inner step</small><b data-read="a">891</b></div>
+            <div><small>Outer step</small><b data-read="b">2,183</b></div>
+            <div><small>Elapsed</small><b data-read="elapsed">1,292</b></div>
+            <div><small>Steps per unit</small><b data-read="ratio">161.5</b></div>
+          </div>
+          <figcaption class="hero-legend">
+            <span><i class="line peach" aria-hidden="true"></i>Inner square</span>
+            <span><i class="line lime" aria-hidden="true"></i>Outer square</span>
+            <span><i class="line aqua" aria-hidden="true"></i>Elapsed path</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap paired section" id="theorem" aria-labelledby="theorem-heading">
+      <div>
+        <h2 id="theorem-heading">Two radii, one clock.</h2>
+        <p>Draw two squares centered on the launch. The radius of a position is the larger of its horizontal and vertical distances from that point. Write <strong>τ(<var>r</var>)</strong> for the first step at which the radius reaches <var>r</var>.</p>
+        <p>The clock starts at the first visit to the inner boundary and stops at the first visit to the outer one. <strong>Every move counts</strong>, even when the ant returns inside the smaller square. Change the radius and width above to see the effect.</p>
+        <p>The blank board illustrates the measurement. Its ant eventually translates. The bound concerns a hypothetical finite seed that never does.</p>
+      </div>
+      <div class="theorem">
+        <div>
+          <h3>Uniform crossing bound</h3>
+          <span class="formula">τ(<var>r</var> + <var>d</var>) − τ(<var>r</var>) ≥ <var>kd</var></span>
+          <p>One threshold <var>R</var> works for all inner radii <var>r</var> ≥ <var>R</var>. For each integer <var>k</var> ≥ 1, every width <var>d</var> at least the cutoff for <var>k</var> works. The cutoff is independent of the seed and radius.</p>
+        </div>
+        <div>
+          <h3>Doubling the radius</h3>
+          <span class="formula">[τ(2<var>r</var>) − τ(<var>r</var>)] / <var>r</var> → +∞</span>
+          <p>Set <var>d</var> = <var>r</var>. As the radius tends to infinity, the average time per unit of radial gain exceeds any fixed target.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-tint" id="proof" aria-labelledby="proof-heading">
+      <div class="wrap section">
+        <div class="proof-intro">
+          <h2 id="proof-heading">Why the second crossing takes time.</h2>
+          <p>Knowing that both first arrivals are late says little about the gap between them. The proof controls the growth of the square containing the entire history over any long enough time interval.</p>
+        </div>
+        <ol class="proof-steps">
+          <li>
+            <span class="proof-number">01</span>
+            <h3>Start with a live square</h3>
+            <p>Take an initial radius large enough to enclose the launch and all black squares. Let <var>H</var>(<var>t</var>) be the larger of that radius and the greatest distance yet reached. All current ink lies inside this square.</p>
+          </li>
+          <li>
+            <span class="proof-number">02</span>
+            <h3>Bound growth in any window</h3>
+            <p>For a nontranslating orbit, a window of <var>n</var> steps starting at any time <var>a</var> satisfies <var>k</var>[<var>H</var>(<var>a</var> + <var>n</var>) − <var>H</var>(<var>a</var>)] ≤ <var>n</var> once <var>n</var> exceeds the explicit rate cutoff.</p>
+          </li>
+          <li>
+            <span class="proof-number">03</span>
+            <h3>Start at the inner boundary</h3>
+            <p>From τ(<var>r</var>) to τ(<var>r</var> + <var>d</var>), the historical radius increases by exactly <var>d</var>. Each move can add at most one, so choosing width at least the cutoff also gives a long enough time window.</p>
+          </li>
+        </ol>
+        <p class="annotation"><strong>What the bound leaves open.</strong> A fast excursion inside territory already visited need not enlarge the historical square. And this theorem gives no example of a finite seed without a translating tail. Such a seed would have <a href="../velocity/">zero limiting velocity</a>.</p>
+      </div>
+    </section>
+
+    <section class="lean" id="lean" aria-labelledby="lean-heading">
+      <div class="wrap section lean-layout">
+        <div>
+          <h2 id="lean-heading">Check it in Lean.</h2>
+          <p>The bridge uses the square escape clock to prove every first-passage time exists. The final statement requires only finite ink and the absence of eventual translation.</p>
+          <pre class="audit"><code><span>#print axioms</span> Langton.firstRadiusTime_annuli_uniform
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Bridge.lean"><strong>The public theorems</strong><span>Uniform annuli and the doubling limit</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Window51.lean"><strong>Historical square windows</strong><span>The recursive cutoff and box-crossing bound</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Velocity/Annular51.lean"><strong>Independent radii and widths</strong><span>Recenter at the launch and compare first arrivals</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/VELOCITY.md"><strong>Proof guide</strong><span>Definitions, dependencies and build commands</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/VelocityAudit.txt"><strong>Kernel audit</strong><span>Statements and axiom dependencies</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap footer-inner" aria-label="Related results">
+      <a href="../">← All results</a>
+      <a href="../positive-speed/">Positive speed</a>
+      <a href="../velocity/">Rational velocity</a>
+      <a href="../strips/">Diagonal strips</a>
+    </nav>
+  </footer>
+</body>
+</html>

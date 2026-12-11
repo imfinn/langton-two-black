@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An arbitrarily long detour from three black cells | Langton’s ant</title>
+  <meta name="description" content="Choose three black squares to produce as many repeats of a 2,752-turn word as desired, followed by the standard highway. Inspect the 36 markers for departures from the highway.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="An arbitrarily long detour from three black cells">
+  <meta property="og:description" content="Choose three black squares to produce as many repeats of a 2,752-turn word as desired, followed by the standard highway. Inspect the 36 markers for departures from the highway.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/three-black/">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/three-black/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../assets/seed-guides.css">
+  <script defer src="wave.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="#family">Seeds</a>
+        <a href="#markers">Markers</a>
+        <a href="#proof">Proof</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Langton’s ant / Finite seeds</p>
+          <h1 id="title">
+            <span>Three cells.</span>
+            <span>A 2,752-step</span>
+            <strong>detour.</strong>
+          </h1>
+          <p class="hero-description">Choose any number of repetitions. Three black cells can make the ant repeat this 2,752-turn pattern at least that many times before it settles onto the standard highway. The three positions change with the requested length.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#family">Choose the seed</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/WaveFamily.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-figure-header"><span>One complete block</span><span>Facing west at both ends</span></div>
+          <img src="wave.svg" width="580" height="476" alt="The path of one 2,752-step block goes from (−13, −50) to (−33, −70), moving twenty squares west and twenty south overall.">
+          <figcaption class="hero-legend">
+            <span><i class="violet-fill" aria-hidden="true"></i>Path, dark to light</span>
+            <span class="hero-drift">Shift <b>(−20, −20)</b></span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap motion section" id="family" aria-labelledby="family-title">
+      <div class="motion-copy">
+        <h2 id="family-title">Slide the triangle southwest.</h2>
+        <p>Start at the origin facing north. Paint the three listed cells black and leave the rest white. Increasing j by one shifts all three marks twenty squares west and twenty south. The ant starts in the same place.</p>
+        <p>Each shift delays the start of the repeated pattern by 4,160 steps and adds one complete block. We call this repeating stretch the wave. It always ends with 587 turns from the next block.</p>
+        <div class="equations">
+          <div>Wave starts at 167,037 + 4,160j</div>
+          <div>Wave lasts 22,603 + 2,752j steps</div>
+          <div><i>Highway by 229,376 + 6,912j</i></div>
+        </div>
+        <p>These formulas work for every integer j ≥ 0. Each seed in this family eventually reaches the highway. The question for arbitrary three-cell seeds remains open.</p>
+      </div>
+      <div class="light-panel">
+        <h3>Three initially black squares</h3>
+        <div id="param-controls" hidden>
+          <div class="cycle-scrubber">
+            <label for="parameter">Shift count j</label>
+            <input id="parameter" type="range" min="0" max="150" value="0">
+            <output id="j" for="parameter">0</output>
+          </div>
+        </div>
+        <p class="note" id="tri">(−399, −372) · (−600, −579) · (−200, −217)</p>
+        <div class="axis-strip" aria-hidden="true">
+          <i id="before" style="flex:167037"></i><i id="during" style="flex:22603"></i><i id="after" style="flex:39736"></i>
+        </div>
+        <ul class="plot-key" aria-label="Timeline key">
+          <li><i class="axis-a" aria-hidden="true"></i>Approach</li>
+          <li><i class="axis-b" aria-hidden="true"></i>Wave</li>
+          <li><i class="axis-c" aria-hidden="true"></i>Afterward</li>
+        </ul>
+        <table class="seed-data">
+          <tbody>
+            <tr><th scope="row">Wave starts at step</th><td id="onset">167,037</td></tr>
+            <tr><th scope="row">Steps in the wave</th><td id="length">22,603</td></tr>
+            <tr><th scope="row">Complete blocks</th><td id="blocks">8</td></tr>
+            <tr><th scope="row">Defects in complete blocks</th><td id="bad">10,592</td></tr>
+            <tr><th scope="row">Permanent highway by step</th><td id="cutoff">229,376</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The bar ends at the certified highway time. The permanent highway could begin earlier.</p>
+      </div>
+    </section>
+
+    <section class="meaning section" id="markers" aria-labelledby="marker-title">
+      <div class="wrap meaning-layout">
+        <div>
+          <div class="light-panel window-select" id="window-controls" hidden>
+            <h3>Read ten turns of the wave</h3>
+            <div class="window-readout">
+              <label for="offset">Offset <output for="offset" id="start">0</output></label>
+              <strong id="result"></strong>
+            </div>
+            <input type="range" min="0" max="2751" value="0" id="offset">
+            <div id="turns" class="turns"></div>
+            <p class="outcome" id="why" aria-live="polite"></p>
+            <div class="cycle-buttons">
+              <button type="button" class="button button-violet" data-defect="yes">Next defect</button>
+              <button type="button" class="button button-outline" data-defect="no">Next match</button>
+            </div>
+            <p class="note">R = right on white (0). L = left on black (1). The last nine windows continue into the next block.</p>
+          </div>
+          <div class="summary">
+            <h3>1,324 defects per block</h3>
+            <p>Start a ten-turn window at each of the 2,752 offsets. Exactly 1,324 starts produce defects, spanning 302 distinct words. Overlapping windows count separately. The 587 extra turns supply the end of every window, even in the last full block.</p>
+          </div>
+        </div>
+        <div class="meaning-copy">
+          <h2 id="marker-title">Spot a departure in ten turns.</h2>
+          <p>A <b>defect</b> is a sequence of ten turns absent from every phase of the <a href="../shortest-highway/">standard highway</a>. A single matching window can occur during a detour, so a match alone cannot establish a permanent highway.</p>
+          <p>Of 1,024 possible binary strings of length ten, an ordinary ant can produce 448. Only 84 occur on the highway. The other 364 each contain at least one of 36 short sequences called markers. Finding a complete marker inside any real ten-turn window is enough to certify a defect.</p>
+          <p>The shortest marker is <b>01010</b>, or right, left, right, left, right. Each wave block contains all 36 markers. This gives arbitrarily many occurrences of every marker as the seed varies.</p>
+          <a class="text-link text-link-violet" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/MARKERS.md">See the 36 markers →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap proof section" id="proof" aria-labelledby="proof-title">
+      <div class="proof-intro">
+        <h2 id="proof-title">Why the extra block fits.</h2>
+        <p>The proof cuts the initial board along x + y = −200 and x + y = −240. All three marks lie on the far side. The strip between the cuts starts blank. Lean checks that the ant’s journeys across the two cuts agree after a shift.</p>
+      </div>
+      <ol class="proof-steps">
+        <li>
+          <strong class="proof-number">185</strong>
+          <h3>Match the crossings</h3>
+          <p>Both cuts have 185 crossings, in the same order. The comparison includes position, heading and a record of which wave turns have been checked.</p>
+        </li>
+        <li>
+          <strong class="proof-number">+6,912</strong>
+          <h3>Insert a blank strip</h3>
+          <p>The crossing lists permit another copy of the strip. This adds 4,160 approach steps and 2,752 wave steps. The far region moves with the marks. Induction supplies any number of copies.</p>
+        </li>
+        <li>
+          <strong class="proof-number">104</strong>
+          <h3>Certify the permanent tail</h3>
+          <p>After the wave, the proof follows another 39,736 steps and checks one highway cycle. A half-plane of matching paint lets the ant repeat the cycle forever, moving two squares east and two south each time.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lean section" id="lean" aria-labelledby="lean-title">
+      <div class="wrap lean-layout">
+        <div>
+          <h2 id="lean-title">Check the proof.</h2>
+          <p>Lean 4.19.0 verifies the marker dictionary, word counts and general stitching argument using only the standard axioms. The concrete three-cell orbits additionally depend on Lean.ofReduceBool for the finite replay and continuation check.</p>
+          <pre class="audit"><code>import Langton.MarkersMinimal
+import Langton.WaveCounts
+open Langton
+<span>#print axioms</span> Markers.dictionary_minimal
+<span>#print axioms</span> threeBlack_wave
+<span>#print axioms</span> threeBlack_unbounded_defects</code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/WAVE.md"><strong>Reproduce the family</strong><span>Read the formulas, finite-board consequence and build instructions.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/WaveFamily.lean"><strong>Three-cell theorem</strong><span>Follow the complete construction and permanent highway.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/WaveCounts.lean"><strong>Count the defects</strong><span>Check multiplicities and unboundedness across the family.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/MarkersMinimal.lean"><strong>Marker dictionary</strong><span>Verify the minimal words and the short-window criterion.</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/DecemberAudit.txt"><strong>Axiom audit</strong><span>Inspect the proof dependencies.</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="../">← All results</a>
+      <a href="../two-black/">Two black cells →</a>
+      <a href="../discovery/">Discovery bounds →</a>
+    </div>
+  </footer>
+</body>
+</html>

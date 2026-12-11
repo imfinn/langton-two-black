@@ -7,9 +7,9 @@
   <title>The five-row delay | Langton’s ant</title>
   <meta name="description" content="Follow Langton’s ant through a family of five-row rectangles whose first-exit times grow at least as fast as width to the power 3/2.">
   <meta property="og:title" content="The five-row delay">
-  <meta property="og:image" content="https://imfinn.github.io/langton-two-black/five-row-delay/assets/column-by-time.png">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/five-row-delay/assets/column-by-time.png">
   <meta property="og:image:alt" content="Horizontal position of the ant over all 1,103 updates of a 26-column example.">
-  <link rel="canonical" href="https://imfinn.github.io/langton-two-black/five-row-delay/">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/five-row-delay/">
   <link rel="icon" href="../shortest-highway/assets/grid-mark.png" type="image/png">
   <link rel="stylesheet" href="../shortest-highway/style.css">
   <link rel="stylesheet" href="style.css">
@@ -30,6 +30,7 @@
       <div>
         <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
         <h1 id="title"><span>The five-row</span><strong>delay.</strong></h1>
+        <p style="margin-top:1.25rem"><a class="text-link" href="../five-row-quadratic/">New result · The quadratic five-row theorem →</a></p>
         <p class="hero-description">How long can an ant stay on a board just five rows high? In 26 columns, this ant takes 1,103 steps to leave. As the boards widen, the steps per column grow without bound.</p>
         <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the escape</a><a class="text-link" href="#sharp-bound">See the bound</a></div>
       </div>
@@ -106,7 +107,7 @@
 
   <section class="section lean" aria-labelledby="question-heading"><div class="wrap lean-layout">
     <div><h2 id="question-heading">Etse’s question.</h2><p>Let <i>S</i><sub>H,N</sub> be the maximum first-exit time over initial colourings and headed starts on an <i>H</i>-row board of width <i>N</i>. Etse asked whether a single function <i>f</i> could bound every such time by <i>f</i>(<i>H</i>)<i>N</i>.</p>
-    <p>At height five, the constructed ratios <i>T</i>(<i>n</i>)/<i>N</i>(<i>n</i>) exceed any fixed constant. This gives a negative answer. The uniform lower bound above gives an explicit coefficient for the maximum at every width <i>N</i> ≥ 26. Etse’s upper bound at height five is O(<i>N</i>³), leaving a gap in the exponent for the maximum.</p></div>
+    <p>At height five, the constructed ratios <i>T</i>(<i>n</i>)/<i>N</i>(<i>n</i>) exceed any fixed constant. This gives a negative answer. The uniform lower bound above gives an explicit coefficient for the maximum at every width <i>N</i> ≥ 26. A <a href="../five-row-quadratic/">later Lean proof</a> settles the growth rate at height five. The maximum is Θ(<i>N</i>²).</p></div>
     <ul class="proof-downloads">
       <li><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.49/LIPIcs.MFCS.2026.49.html#S5"><strong>How Long Can the Escaping Ant Be Confined?</strong><span>Kossi Roland Etse · MFCS 2026 · Theorem 12 gives the upper bound. Section 5 poses the fixed-height question.</span></a></li>
       <li><a href="https://www.kehao.me/papers/langtons-ant-four-row-escape/"><strong>Exact Escape Times of Langton’s Ant in Four Rows</strong><span>Hao Ke · 2026 preprint · Gives the four-row maximum 34N − 150 for N ≥ 13.</span></a></li>

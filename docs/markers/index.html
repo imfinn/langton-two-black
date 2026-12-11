@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 36-word test for the standard highway | Langton’s ant</title>
+  <meta name="description" content="Test ten turns of Langton’s ant. Every physically possible ten-turn word absent from the standard highway contains one of 36 short markers, proved in Lean.">
+  <meta name="theme-color" content="#111523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A 36-word test for the standard highway">
+  <meta property="og:description" content="Test ten turns of Langton’s ant. Every physically possible ten-turn word absent from the standard highway contains one of 36 short markers, proved in Lean.">
+  <meta property="og:url" content="https://imfinn.github.io/langton-ant/markers/">
+  <meta property="og:image" content="https://imfinn.github.io/langton-ant/markers/markers.png">
+  <meta property="og:image:alt" content="Turns three through seven in the physical word 1001010110 spell the shortest marker, 01010. The five moves are shown in green.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/markers/">
+  <link rel="icon" type="image/png" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../velocity/figures.css">
+  <link rel="stylesheet" href="markers.css">
+  <script defer src="explorer.js"></script>
+</head>
+<body class="orbit-page marker-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Langton’s ant
+      </a>
+      <div class="nav-links">
+        <a href="../">All results</a>
+        <a href="#dictionary">Dictionary</a>
+        <a href="#lean">Lean</a>
+      </div>
+      <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kernel-checked in Lean 4.19.0</p>
+          <h1 id="title"><span>Ten turns.</span><strong>36 markers.</strong></h1>
+          <p class="hero-description">Can a sequence of ten turns belong to the standard highway? For any actual ant, the answer is no exactly when one of 36 short words appears entirely inside those ten turns.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#dictionary">Browse all 36 markers</a>
+            <a class="text-link" href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Markers.lean">Read the Lean theorem</a>
+          </div>
+        </div>
+        <figure class="hero-figure" id="tester" tabindex="-1" aria-label="Ten-turn test">
+          <div class="hero-figure-header"><span>A ten-turn window</span><span>0 right · 1 left</span></div>
+          <div class="orbit-picture">
+            <div class="marker-image">
+              <img src="markers.svg" width="640" height="450" alt="Turns three through seven in the physical word 1001010110 spell the shortest marker, 01010.">
+            </div>
+            <div class="bits" role="group" aria-label="Flip any of the ten turns"></div>
+          </div>
+          <div class="verdict" aria-live="polite" aria-atomic="true">
+            <strong id="classification">Defect</strong>
+            <p id="reason">Turns 3–7 spell 01010. No starting phase of the standard highway contains this marker.</p>
+          </div>
+          <figcaption class="hero-legend">
+            <p class="instruction" hidden>Flip any digit above or try an example.</p>
+            <div class="samples" hidden>
+              <button type="button" data-sample="1001010110">Defect</button>
+              <button type="button" data-sample="1101000010">Match</button>
+              <button type="button" data-sample="0000000000">Impossible</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="wrap paired section" id="theorem" aria-labelledby="theorem-heading">
+      <div>
+        <h2 id="theorem-heading">What does a marker tell us?</h2>
+        <p>Use <strong>0</strong> for a white square and a right turn, <strong>1</strong> for a black square and a left turn. Each visit flips the square. Read the bits from left to right in time order. In the diagram the triangle marks the north-facing launch. Circles show the first color read at each site.</p>
+        <p>The <a href="../shortest-highway/">standard highway</a> repeats a 104-turn word. Compare the ten turns against every cyclic starting position, including windows crossing the boundary between periods. A physical window that never matches is called a <strong>defect</strong>.</p>
+        <p>The shortest marker is <strong>01010</strong>. Both 0101 and 1010 occur on the highway, but putting them together in this alternating sequence of five turns rules out every phase. A match of just ten turns cannot establish that a permanent highway has begun.</p>
+      </div>
+      <div class="theorem">
+        <div>
+          <h3>From binary words to possible paths</h3>
+          <span class="formula">1,024 words → 448 physical</span>
+          <p>An impossible word demands an inconsistent color on a repeated visit. Every accepted word can be realized on a finite initial board.</p>
+        </div>
+        <div>
+          <h3>Among the physical windows</h3>
+          <span class="formula">84 matches + 364 defects</span>
+          <p>These count distinct ten-turn words. The same word can occur at more than one phase or at many different times on a trajectory.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-tint" id="proof" aria-labelledby="proof-heading">
+      <div class="wrap section">
+        <div class="proof-intro">
+          <h2 id="proof-heading">Why these 36 suffice.</h2>
+          <p>The local test applies at every time and on any initial board. The finite census is small enough for Lean’s kernel to check every word.</p>
+        </div>
+        <ol class="proof-steps">
+          <li>
+            <span class="proof-number">01</span>
+            <h3>Check the prescribed walk</h3>
+            <p>A left or right turn determines the next position. Each return must ask for the opposite color from the previous visit to that square. Assign the required colors at first visits to obtain a finite witness.</p>
+          </li>
+          <li>
+            <span class="proof-number">02</span>
+            <h3>Find the minimal absences</h3>
+            <p>List every physical word of length at most ten that the highway never shows. Keep only words for which removing either end restores a highway match. Every shorter contiguous part then occurs too.</p>
+          </li>
+          <li>
+            <span class="proof-number">03</span>
+            <h3>Test all possible windows</h3>
+            <p>Lean verifies that the resulting dictionary contains 36 words. For each of the 448 physical ten-turn windows, the presence of a complete marker is equivalent to absence from all 104 phases.</p>
+          </li>
+        </ol>
+        <p class="annotation"><strong>One window gives at most one defect.</strong> Several markers may occur within it. Windows starting one step apart count separately. Defects occur arbitrarily late exactly when some fixed marker occurs arbitrarily late, because there are only finitely many markers.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="dictionary" aria-labelledby="dictionary-heading">
+      <div class="proof-intro">
+        <h2 id="dictionary-heading">The full dictionary.</h2>
+        <p>Each word is a physically possible sequence of turns. Select a word to see a ten-turn example containing it. The highlighted portion is one witness, even if the same window contains others.</p>
+      </div>
+      <dl class="dictionary">
+        <div><dt>5 turns</dt><dd><code>01010</code></dd></div>
+        <div><dt>6 turns</dt><dd><code>010011</code> <code>101001</code> <code>110111</code> <code>111011</code></dd></div>
+        <div><dt>7 turns</dt><dd><code>0100101</code> <code>1001001</code> <code>1001101</code> <code>1010111</code> <code>1100100</code> <code>1110010</code> <code>1110101</code></dd></div>
+        <div><dt>8 turns</dt><dd><code>00110011</code> <code>00110101</code> <code>01011010</code> <code>01100110</code> <code>10010111</code> <code>10011001</code> <code>10101101</code> <code>10110010</code> <code>10110100</code> <code>10111101</code> <code>11011001</code> <code>11011011</code> <code>11100111</code></dd></div>
+        <div><dt>9 turns</dt><dd><code>000101101</code> <code>001000010</code> <code>001011000</code> <code>001101101</code> <code>100101100</code> <code>101000011</code> <code>101011001</code> <code>101101100</code> <code>110000101</code></dd></div>
+        <div><dt>10 turns</dt><dd><code>0100001001</code> <code>1100001000</code></dd></div>
+      </dl>
+    </section>
+
+    <section class="paper-tint" aria-labelledby="repeats-heading">
+      <div class="wrap section paired">
+        <div>
+          <h2 id="repeats-heading">How often can markers recur?</h2>
+          <p>A 2,752-turn word contains all 36 markers. Treat it cyclically and 1,324 of its starting positions give defects, representing 302 distinct ten-turn words.</p>
+          <p>For every requested count <var>N</var>, a <a href="../three-black/">three-black-square seed</a> produces each marker at least <var>N</var> times before reaching the standard highway. The seed can change with <var>N</var>. Whether any single finite seed produces infinitely many defects remains open.</p>
+          <p>The <a href="../discovery/">site discovery theorem</a> asks a related question about the walk behind the words. How many distinct squares can the ant read in a given number of steps?</p>
+        </div>
+        <div class="theorem">
+          <div>
+            <h3>Lifetime counts for three specified seeds</h3>
+            <p>Start at the origin facing north. All unlisted squares are white.</p>
+            <table>
+              <thead><tr><th scope="col">Initially black</th><th scope="col">Defects</th></tr></thead>
+              <tbody>
+                <tr><td>None</td><td>4,542</td></tr>
+                <tr><td>(7, 7)</td><td>56,163</td></tr>
+                <tr><td>(−36, −11), (−2, −58)</td><td>146,154</td></tr>
+              </tbody>
+            </table>
+            <p>These counts cover the whole orbit of each listed seed. Larger totals from other placements have not been ruled out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lean" id="lean" aria-labelledby="lean-heading">
+      <div class="wrap section lean-layout">
+        <div>
+          <h2 id="lean-heading">Check it in Lean.</h2>
+          <p>The dictionary, local criterion, recurrence equivalence and counts in the 2,752-turn word use only Lean’s standard axioms. The three lifetime counts and the construction with three black squares also rely on <code>native_decide</code> and <code>Lean.ofReduceBool</code>.</p>
+          <pre class="audit"><code><span>#print axioms</span> Langton.Markers.marker_criterion
+<strong>[propext, Classical.choice, Quot.sound]</strong></code></pre>
+        </div>
+        <ul class="proof-downloads">
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/Markers.lean"><strong>The marker criterion</strong><span>Equivalence for every orbit and every starting time</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/MarkersMinimal.lean"><strong>The dictionary proof</strong><span>All physical minimal absences through ten turns</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/MarkersPhysical.lean"><strong>Testing a walk</strong><span>Revisits and finite witness boards</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/MARKERS.md"><strong>Proof guide</strong><span>Word counts, examples and verification commands</span></a></li>
+          <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/DecemberAudit.txt"><strong>Axiom audit</strong><span>Standard dependencies and native checks by theorem</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap footer-inner" aria-label="Related results">
+      <a href="../">← All results</a>
+      <a href="../shortest-highway/">Shortest highway</a>
+      <a href="../discovery/">Site discovery</a>
+      <a href="../three-black/">Three black squares</a>
+    </nav>
+  </footer>
+</body>
+</html>

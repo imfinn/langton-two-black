@@ -1,0 +1,21 @@
+.hero{padding-block:clamp(3.5rem,5vw,5.5rem);grid-template-columns:1.1fr 1fr}
+.cover{display:block;overflow:hidden;border:1px solid #434764;border-radius:1rem;background:#14192e;text-decoration:none;box-shadow:0 1.5rem 4rem #080a157a}
+.cover img{width:100%;max-height:25rem;display:block;object-fit:contain}
+.cover span{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#1b2036;color:var(--night-muted);padding:.85rem 1.25rem;font-size:.92rem}
+.cover b{color:var(--lime);font-size:1.3rem}
+.cover:hover{border-color:var(--lime)}
+.shelf{padding-block:clamp(3rem,5vw,5rem);border-bottom:1px solid var(--line)}
+.shelf h2{font-size:clamp(2.4rem,4.1vw,3.8rem);line-height:1.02;max-width:24em;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.65rem);margin-top:2.2rem}
+.guide{background:white;overflow:hidden;border-radius:1.05rem;border:1px solid var(--line);text-decoration:none;transition:box-shadow .18s,border-color .18s}
+.guide:hover,.guide:focus-visible{border-color:#835fff;box-shadow:0 .8rem 1.8rem #25136916}
+.plate{background:#14192e;aspect-ratio:1.7;display:grid;place-items:center;overflow:hidden}
+.plate img{display:block;height:100%;width:100%;min-height:0;object-fit:contain}
+.details{padding:clamp(1.1rem,1.8vw,1.55rem)}
+.details h3{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;font-size:clamp(1.35rem,1.9vw,1.65rem);letter-spacing:-.035em;line-height:1.09;text-wrap:balance}
+.details h3 span{color:var(--purple);font-family:var(--body);font-size:.8em}
+.details p{font-size:.96rem;color:var(--muted);line-height:1.55;margin-top:.85rem}
+.lean-layout{grid-template-columns:1fr 1fr}.lean h2{font-size:clamp(2.4rem,4vw,3.7rem)}
+@media(max-width:53rem){.navigation{grid-template-columns:1fr auto}.nav-links{display:none}.cards{gap:.8rem}.details{padding:1rem}}
+@media(max-width:47rem){.hero,.lean-layout{grid-template-columns:minmax(0,1fr)}.cover img{max-height:19rem}.cards{grid-template-columns:1fr;gap:1.55rem}.plate{aspect-ratio:1.85}.details{padding:1.35rem}.details h3{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){.guide{transition:none}}

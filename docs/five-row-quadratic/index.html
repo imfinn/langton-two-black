@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>Quadratic escape time in five rows | Langton’s ant</title>
+  <meta name="description" content="How long can Langton’s ant stay inside five rows? Replay an exact family and see why the maximum first-exit time grows quadratically in the width.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/five-row-quadratic/">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png" type="image/png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#replay">Replay</a><a href="#bounds">Bounds</a><a href="#proof">Proof</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-two-black">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">First exit &nbsp; / &nbsp; Lean 4.19.0</p>
+        <h1 id="title"><span>Five rows.</span><strong>Quadratic</strong><strong>delay.</strong></h1>
+        <p class="hero-description">On a board just five rows high, the longest possible wait for Langton’s ant to leave grows as the square of the width. One 42-column example keeps the ant busy for 1,321 moves.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#replay">Run the example ↓</a>
+          <a class="text-link" href="#proof">See the proof</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-figure-header"><span>Horizontal position</span><span>5 × 42</span></div>
+        <img src="circuits.svg" width="640" height="372" alt="The ant moves back and forth from the center. Its longest trips shift from right to left. It leaves under column 3.">
+        <figcaption class="hero-legend"><span><i class="legend-end" aria-hidden="true"></i>Start and center resets</span><span><i class="exit-mark" aria-hidden="true"></i>First exit</span></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="wrap section" id="replay" aria-labelledby="replay-title">
+    <div class="proof-intro">
+      <h2 id="replay-title">Watch the center reset.</h2>
+      <p>The ant turns right on white and left on black, flips that square, then moves forward. Each round restores the two central columns. The outer columns retain changes, so the next round takes a different path.</p>
+    </div>
+    <figure class="cycle-viewer">
+      <div class="cycle-controls setup">
+        <div class="cycle-scrubber"><label for="cols">Width</label><input id="cols" type="range" min="18" max="74" value="42"><output id="width" for="cols">42 columns</output></div>
+        <p id="explain">n = 6 · 42 active columns · 0 extra white</p>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="board" width="1200" height="222" role="img" aria-label="Board before the next read. The triangle shows the ant’s position and heading. The purple bar marks the center pair."></canvas>
+        <noscript>Enable JavaScript to run the interactive simulation. The graphs and proof below are available without it.</noscript>
+      </div>
+      <figcaption class="ant-state">
+        <span>Head <b id="location">(21, 2) west</b></span>
+        <b id="next">Black · turn left</b>
+        <span>Rounds <b id="circuits">0 / 10</b></span>
+      </figcaption>
+      <div class="cycle-controls">
+        <div class="cycle-scrubber"><label for="moves">Moves</label><input id="moves" type="range" min="0" max="1321" value="0"><output id="tick" for="moves">0 / 1,321</output></div>
+        <div class="cycle-buttons">
+          <button type="button" id="play" class="button button-violet">Play</button>
+          <button type="button" id="reset" class="button button-outline">Reset</button>
+          <button type="button" id="back" class="button button-outline">Back</button>
+          <button type="button" id="forward" class="button button-outline">Step</button>
+          <button type="button" id="circuit" class="button button-outline">Next reset</button>
+          <button type="button" id="exit" class="button button-outline">First exit</button>
+          <label class="speed">Speed
+            <select id="rate"><option value="8">8 moves/s</option><option value="60" selected>60 moves/s</option><option value="240">240 moves/s</option></select>
+          </label>
+        </div>
+      </div>
+    </figure>
+    <div class="key-row">
+      <ul class="plot-key" aria-label="Board legend">
+        <li><i class="key-black"></i>Black square</li>
+        <li><i class="key-trail"></i>Recent path</li>
+        <li><i class="key-ant"></i>Ant</li>
+      </ul>
+      <details><summary>Initial column masks</summary><p>From left to right, bit 0 marks the bottom square and bit 4 the top. The origin is at bottom left. The ant starts on the right column of the central pair facing west.</p>
+        <code id="mask"></code>
+      </details>
+    </div>
+    <div class="results">
+      <div><strong id="guarantee">1,164</strong><span>Uniform lower bound, rounded up</span></div>
+      <div><strong id="clock">1,321</strong><span>Exact exit for this example</span></div>
+      <div><strong id="ceiling">10,750</strong><span>Upper bound for every start</span></div>
+    </div>
+  </section>
+
+  <section class="section meaning" id="bounds" aria-labelledby="bounds-title">
+    <div class="wrap meaning-layout">
+      <div class="meaning-copy">
+        <h2 id="bounds-title">The maximum grows like N².</h2>
+        <p>Let <i>S</i>(5, <i>N</i>) be the greatest first-exit time over all initial colorings, starting cells and headings on a board of five rows and <i>N</i> columns. Count the move that lands outside.</p>
+        <p>For every integer <i>N</i> ≥ 18, the proof gives these bounds.</p>
+        <div class="equations">
+          <div>(<i>N</i>² + 18<i>N</i> − 193) / 2 ≤ <i>S</i>(5, <i>N</i>)</div>
+          <div><i>S</i>(5, <i>N</i>) ≤ 24⌊<i>N</i>²/4⌋ + 4(<i>N</i>−1) + 2</div>
+        </div>
+        <p>Both bounds are quadratic. The leading constants differ, so the exact maximum is still undetermined. The <a href="../five-row-delay/">earlier five-row construction</a> gave a lower bound proportional to <i>N</i><sup>3/2</sup>.</p>
+      </div>
+      <div class="family">
+        <h3>How to get the lower bound</h3>
+        <p>Choose <i>n</i> = ⌊(<i>N</i>−18)/4⌋. Build two arms with 2<i>n</i> + 8 columns each and put two columns between them. This uses width <i>W</i> = 4<i>n</i> + 18.</p>
+        <p>Each arm handles <i>n</i> + 4 visits in a total of 4<i>n</i>² + 54<i>n</i> + 132 moves. The center adds eight moves per round. After the last reset the ant takes four moves across the center, four per repeated block and thirteen to leave through the bottom.</p>
+        <p class="exact">T = 8n² + 120n + 313<br> &nbsp; = W²/2 + 12W − 65</p>
+        <p>The exit is at (3, −1), so adding up to three empty columns on the right changes nothing. Substituting <i>W</i> ≥ <i>N</i> − 3 gives the uniform lower bound. At width 42, the final 41 moves lift the count from 1,280 to 1,321.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="proof" aria-labelledby="proof-title">
+    <div class="proof-intro">
+      <h2 id="proof-title">Why every board has a limit.</h2>
+      <p>Draw a vertical line between each pair of neighboring columns. Every horizontal move inside the board crosses exactly one such line, called a seam. Bounding the crossings bounds the time.</p>
+    </div>
+    <ol class="proof-steps">
+      <li><span class="proof-number">01</span><h3>Pair the crossings</h3><p>Follow an excursion from a seam until the first crossing back. Since moves alternate axes, the entry and return rows have opposite parity. Their separation is one or three rows. Charge weight 1 or 5, respectively.</p></li>
+      <li><span class="proof-number">02</span><h3>Track the paint</h3><p>A column of five cells has 32 possible colorings. For each parity, a checked table assigns each coloring a number from 0 to 6. A returning excursion’s weight is at most the sum of the nested excursion weights one seam farther out plus the change in this number.</p></li>
+      <li><span class="proof-number">03</span><h3>Sum the changes</h3><p>Between calls the paint in the column stays fixed, so intermediate values cancel. Applying the argument from both directions bounds crossings at seam <i>i</i> by 12 min(<i>i</i>, <i>N</i>−<i>i</i>) + 2, allowing incomplete excursions at both ends.</p></li>
+    </ol>
+    <div class="meaning-layout seam-layout">
+      <figure class="blank-figure">
+        <img src="seams.svg" width="640" height="372" alt="For width 42 the upper bounds peak at 254 crossings at the middle seam. The example has at most 25 crossings at any seam.">
+        <figcaption><span class="bound-dot"></span> Universal bound <span class="actual-dot"></span> Actual crossings at width 42</figcaption>
+      </figure>
+      <div class="meaning-copy">
+        <h3>Shorter trips near either edge</h3>
+        <p>At width 42 a seam beside the edge allows at most 14 crossings. The middle seam allows 254. The example crosses that middle seam just 21 times.</p>
+        <p>Across all seams the distances to the nearer edge sum to ⌊<i>N</i>²/4⌋. Doubling the horizontal crossing estimate accounts for the alternating vertical moves. Two additional moves cover the possible imbalance and final exit.</p>
+        <p>A related five-row passage can be stacked in alternating directions to give a <a href="../square-cubic/">cubic lower bound in a square</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lean" aria-labelledby="lean-title"><div class="wrap lean-layout">
+    <div>
+      <h2 id="lean-title">Check it in Lean.</h2>
+      <p>The formal proof uses the ordinary one-cell update on the infinite grid. The lower construction certifies every pre-exit position and the final landing. The upper estimate allows arbitrary paint and any heading.</p>
+      <pre class="audit"><code><span>cd</span> positive_speed
+<span>lake build</span> Langton.FiveQuadratic
+<span>lake env lean</span> BoardAudit.lean</code></pre>
+      <p>The replay follows the same initial masks. A <a href="verify.cjs">separate check</a> compares all 57 slider settings with an independently rotated board.</p>
+    </div>
+    <ul class="proof-downloads">
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/FiveQuadratic.lean"><strong>Maximum and asymptotic order</strong><span>fiveRows_quadratic and fiveRows_theta</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardLowerExact.lean"><strong>Exact example</strong><span>The last sweep and bottom exit for every width</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardUpperCert.lean"><strong>Local certificate</strong><span>Weights and the two 32-entry tables</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/BoardUpper.lean"><strong>Upper bound</strong><span>Summing seam crossings along the actual path</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/BoardAudit.txt"><strong>Axiom audit</strong><span>Lean’s dependency report for the board theorems</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="../">All results</a>
+    <a href="../five-row-delay/">Earlier five-row delay</a>
+    <a href="../square-cubic/">Cubic delay in a square →</a>
+  </div>
+</footer>
+</body>
+</html>
