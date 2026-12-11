@@ -1,0 +1,107 @@
+'Langton.fresh_pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.deep_block_flat' depends on axioms: [propext, Quot.sound]
+'Langton.fixed_block_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.record_count_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.uniform_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.positive_speed_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.positiveUpperEscape_iff_linear_radius_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.eventuallyTranslating_iff_positiveUpperEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.eventuallyTranslating_iff_linear_radius_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.exits_square_by' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.quadratic_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.no_uniform_linear_square_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.linearlyReachesLargeRadii_iff_firstRadiusTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.firstRadiusTime_le_diagonal_excursion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.firstRadiusTime_le_diagonal_capacity_of_paint_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.linear_radius_times_of_diagonal_excursion_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.firstRadiusTime_le_capacity_of_eventually_in_diagonal_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.linear_radius_times_of_eventually_in_antidiagonal_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.large_diagonal_excursion_cost_of_not_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.time_le_excursion_cost_add_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diagonalStripSaving_iff_parallel_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diagonalStripSaving_iff_bounded_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.eitherDiagonalStripSaving_iff_diagonal_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.eitherDiagonalStripSaving_iff_bounded_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.crossingHighwaySeed_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.not_all_finite_seeds_have_fixed_orientation_strip_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.not_all_finite_seeds_have_antidiagonal_strip_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.delayedTurn_reference_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.delayedTurn_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.delayedTurn_strip_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.delayedTurn_strip_width_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.delayedTurnSeed_fits_diagonal_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.no_uniform_diagonal_strip_width_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.card_seedLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.checkDiameterStripPrefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fits_at_diameterWidthBound_of_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameterWidthBound_is_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.exists_monotone_diameter_bound_iff_all_finite_seeds_confined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.exists_seedDiameter_bound_iff_all_finite_seeds_diagonally_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langton.delayedTurnSeed_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameter_bound_function_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.checkDiagonalTail_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.checkDiagonalTail_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fitsDiagonalStrip_iff_check_of_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.decideStripWidth_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.confinementTestFromBound_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameterWidthFromConfinementTest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameterWidthBound_delayedTurn_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameterWidthBound_lower_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.diameterWidthBound_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.positive_speed_translates (c : Langton.State) (hfin : Langton.FiniteInk c)
+  (hfast : Langton.PositiveUpperEscape c) : Langton.EventuallyTranslating c
+Langton.exits_square_by (c : Langton.State) (r : ℕ) :
+  ∃ n ≤ Langton.squareEscapeTimeBound r, r < Langton.escapeRadius c n
+Langton.eventuallyTranslating_iff_linear_radius_times (c : Langton.State) (hfin : Langton.FiniteInk c) :
+  Langton.EventuallyTranslating c ↔ Langton.LinearlyReachesLargeRadii c
+Langton.no_uniform_linear_square_exit (A R₀ : ℕ) :
+  ∃ c, ∃ r ≥ R₀, Langton.FiniteInk c ∧ ∀ n ≤ A * r, Langton.escapeRadius c n ≤ r
+Langton.firstRadiusTime_le_diagonal_excursion_cost (c : Langton.State) (center : ℤ) (w r : ℕ) :
+  Langton.firstRadiusTime c r ≤
+    Langton.diagonalBandCapacity w r + Langton.diagonalExcursionCost c center w (Langton.firstRadiusTime c r)
+Langton.eitherDiagonalStripSaving_iff_diagonal_translation (c : Langton.State) (hfin : Langton.FiniteInk c) :
+  Langton.EitherDiagonalStripSaving c ↔
+    ∃ T P D, Langton.TranslatesFrom (Langton.run c T) P D ∧ (D.1 + D.2 = 0 ∨ D.1 - D.2 = 0)
+Langton.not_all_finite_seeds_have_fixed_orientation_strip_saving :
+  ¬∀ (c : Langton.State), Langton.FiniteInk c → Langton.DiagonalStripSaving c
+Langton.no_uniform_diagonal_strip_width_sixteen (w : ℕ) :
+  ∃ c, (∃ cells, cells.card ≤ 16 ∧ ∀ (p : Langton.Point), c.board p = true ↔ p ∈ cells) ∧ ¬Langton.FitsDiagonalStrip c w
+Langton.checkDiameterStripPrefix_iff (D w : ℕ) :
+  (∀ (n : ℕ), Langton.checkDiameterStripPrefix D w n = true) ↔
+    ∀ (c : Langton.State), Langton.FiniteInk c → Langton.SeedDiameterLE c D → Langton.FitsDiagonalStrip c w
+Langton.exists_seedDiameter_bound_iff_all_finite_seeds_diagonally_translate :
+  (∃ F,
+      ∀ (c : Langton.State) (hfin : Langton.FiniteInk c),
+        Langton.FitsDiagonalStrip c (F (Langton.seedDiameter c hfin))) ↔
+    ∀ (c : Langton.State),
+      Langton.FiniteInk c → ∃ T P D, Langton.TranslatesFrom (Langton.run c T) P D ∧ (D.1 + D.2 = 0 ∨ D.1 - D.2 = 0)
+Langton.diameter_bound_function_lower {F : ℕ → ℕ} (hF : Monotone F)
+  (bound :
+    ∀ (c : Langton.State) (hfin : Langton.FiniteInk c),
+      (∃ w, Langton.FitsDiagonalStrip c w) → Langton.FitsDiagonalStrip c (F (Langton.seedDiameter c hfin)))
+  (D : ℕ) (hD : 9 ≤ D) : D + 3 ≤ F D
+Langton.decideStripWidth_spec (l : Langton.SeedLabel) (w : ℕ) :
+  Langton.decideStripWidth l w = true ↔ Langton.FitsDiagonalStrip (Langton.seedOfLabel l) w
+Langton.confinementTestFromBound_spec (F : ℕ → ℕ) (upper : ∀ (D : ℕ), Langton.diameterWidthBound D ≤ F D)
+  (l : Langton.SeedLabel) :
+  Langton.confinementTestFromBound F l = true ↔ ∃ w, Langton.FitsDiagonalStrip (Langton.seedOfLabel l) w
+Langton.diameterWidthFromConfinementTest_eq (test : Langton.SeedLabel → Bool)
+  (spec : ∀ (l : Langton.SeedLabel), test l = true ↔ ∃ w, Langton.FitsDiagonalStrip (Langton.seedOfLabel l) w) (D : ℕ) :
+  Langton.diameterWidthFromConfinementTest test spec D = Langton.diameterWidthBound D
+Langton.delayedTurn_strip_width_iff (k w : ℕ) :
+  Langton.FitsDiagonalStrip (Langton.delayedTurnSeed (k + 2)) w ↔ 2 * (k + 2) + 9 ≤ w
+Langton.diameterWidthBound_delayedTurn_lower (k : ℕ) : 2 * (k + 2) + 9 ≤ Langton.diameterWidthBound (2 * (k + 2) + 5)
+Langton.diameterWidthBound_lower_all (D : ℕ) : max 41 (D + 3) ≤ Langton.diameterWidthBound D
+Langton.diameterWidthBound_zero : Langton.diameterWidthBound 0 = 41

@@ -1,0 +1,81 @@
+import Langton.Core
+import Langton.Window
+import Langton.Uniform
+import Langton.EscapeClock
+import Langton.ConfinementLower
+import Langton.StripCounterexample
+import Langton.DelayedTurnWidth
+import Langton.SeedDiameter
+import Langton.TailCertificate
+import Langton.DiameterComputability
+import Langton.ZeroDiameter
+
+#print axioms Langton.fresh_pump
+#print axioms Langton.deep_block_flat
+#print axioms Langton.fixed_block_proved
+#print axioms Langton.record_count_proved
+#print axioms Langton.uniform_affine
+#print axioms Langton.positive_speed_translates
+#print axioms Langton.positiveUpperEscape_iff_linear_radius_times
+#print axioms Langton.eventuallyTranslating_iff_positiveUpperEscape
+#print axioms Langton.eventuallyTranslating_iff_linear_radius_times
+#print axioms Langton.exits_square_by
+#print axioms Langton.quadratic_confinement
+#print axioms Langton.no_uniform_linear_square_exit
+#print axioms Langton.linearlyReachesLargeRadii_iff_firstRadiusTime
+#print axioms Langton.firstRadiusTime_le_diagonal_excursion_cost
+#print axioms Langton.firstRadiusTime_le_diagonal_capacity_of_paint_agrees
+#print axioms Langton.linear_radius_times_of_diagonal_excursion_saving
+#print axioms Langton.firstRadiusTime_le_capacity_of_eventually_in_diagonal_strip
+#print axioms Langton.linear_radius_times_of_eventually_in_antidiagonal_strip
+#print axioms Langton.large_diagonal_excursion_cost_of_not_linear
+#print axioms Langton.time_le_excursion_cost_add_of_crossing
+#print axioms Langton.diagonalStripSaving_iff_parallel_translation
+#print axioms Langton.diagonalStripSaving_iff_bounded_diagonal
+#print axioms Langton.eitherDiagonalStripSaving_iff_diagonal_translation
+#print axioms Langton.eitherDiagonalStripSaving_iff_bounded_diagonal
+#print axioms Langton.crossingHighwaySeed_translates
+#print axioms Langton.not_all_finite_seeds_have_fixed_orientation_strip_saving
+#print axioms Langton.not_all_finite_seeds_have_antidiagonal_strip_saving
+#print axioms Langton.delayedTurn_reference_translates
+#print axioms Langton.delayedTurn_path
+#print axioms Langton.delayedTurn_strip_width_iff
+#print axioms Langton.delayedTurn_strip_width_lower_bound
+#print axioms Langton.delayedTurnSeed_fits_diagonal_strip
+#print axioms Langton.no_uniform_diagonal_strip_width_sixteen
+#print axioms Langton.card_seedLabels
+#print axioms Langton.checkDiameterStripPrefix_iff
+#print axioms Langton.fits_at_diameterWidthBound_of_confined
+#print axioms Langton.diameterWidthBound_is_least
+#print axioms Langton.exists_monotone_diameter_bound_iff_all_finite_seeds_confined
+#print axioms Langton.exists_seedDiameter_bound_iff_all_finite_seeds_diagonally_translate
+#print axioms Langton.delayedTurnSeed_diameter
+#print axioms Langton.diameter_bound_function_lower
+#print axioms Langton.checkDiagonalTail_sound
+#print axioms Langton.checkDiagonalTail_complete
+#print axioms Langton.fitsDiagonalStrip_iff_check_of_translates
+#print axioms Langton.decideStripWidth_spec
+#print axioms Langton.confinementTestFromBound_spec
+#print axioms Langton.diameterWidthFromConfinementTest_eq
+#print axioms Langton.diameterWidthBound_delayedTurn_lower
+#print axioms Langton.diameterWidthBound_lower_all
+#print axioms Langton.diameterWidthBound_zero
+
+#check Langton.positive_speed_translates
+#check Langton.exits_square_by
+#check Langton.eventuallyTranslating_iff_linear_radius_times
+#check Langton.no_uniform_linear_square_exit
+#check Langton.firstRadiusTime_le_diagonal_excursion_cost
+#check Langton.eitherDiagonalStripSaving_iff_diagonal_translation
+#check Langton.not_all_finite_seeds_have_fixed_orientation_strip_saving
+#check Langton.no_uniform_diagonal_strip_width_sixteen
+#check Langton.checkDiameterStripPrefix_iff
+#check Langton.exists_seedDiameter_bound_iff_all_finite_seeds_diagonally_translate
+#check Langton.diameter_bound_function_lower
+#check Langton.decideStripWidth_spec
+#check Langton.confinementTestFromBound_spec
+#check Langton.diameterWidthFromConfinementTest_eq
+#check Langton.delayedTurn_strip_width_iff
+#check Langton.diameterWidthBound_delayedTurn_lower
+#check Langton.diameterWidthBound_lower_all
+#check Langton.diameterWidthBound_zero

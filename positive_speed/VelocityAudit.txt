@@ -1,0 +1,46 @@
+Langton.Velocity.rational_velocity (s : Langton.Velocity.State) (hf : Langton.Velocity.FiniteSeed s) :
+  ∃ vx vy,
+    Filter.Tendsto (Langton.Velocity.coordVelocity false s) Filter.atTop (nhds ↑vx) ∧
+      Filter.Tendsto (Langton.Velocity.coordVelocity true s) Filter.atTop (nhds ↑vy)
+'Langton.Velocity.rational_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.Velocity.Window51.launch_annuli_uniform {s : Langton.Velocity.State} (hf : Langton.Velocity.FiniteSeed s)
+  (hnt : ¬Langton.Velocity.Translating s) (hu : Langton.Velocity.Window51.LaunchUnbounded s) :
+  ∃ R,
+    ∀ r ≥ R,
+      ∀ (k d : ℕ),
+        Langton.Velocity.Window51.cutoff k ≤ d →
+          k * d ≤ Langton.Velocity.Window51.launchTau hu (r + d) - Langton.Velocity.Window51.launchTau hu r
+'Langton.Velocity.Window51.launch_annuli_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.Velocity.Window51.launch_annulus_ratio_tendsto {s : Langton.Velocity.State} (hf : Langton.Velocity.FiniteSeed s)
+  (hnt : ¬Langton.Velocity.Translating s) (hu : Langton.Velocity.Window51.LaunchUnbounded s) :
+  Filter.Tendsto (Langton.Velocity.Window51.launchAnnulusRatio hu) Filter.atTop Filter.atTop
+'Langton.Velocity.Window51.launch_annulus_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.Velocity.Window51.historical_square_window {s : Langton.Velocity.State} (hnt : ¬Langton.Velocity.Translating s)
+  {r : ℕ} (hb : Langton.Velocity.Window51.Box s r) (a n k : ℕ) (hn : Langton.Velocity.Window51.cutoff k ≤ n) :
+  k * (Langton.Velocity.Window51.boxRoof s r (a + n) - Langton.Velocity.Window51.boxRoof s r a) ≤ n
+'Langton.Velocity.Window51.historical_square_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.asVelocityState_run (c : Langton.State) (n : ℕ) :
+  Langton.asVelocityState (Langton.run c n) = Langton.Velocity.run (Langton.asVelocityState c) n
+'Langton.asVelocityState_run' depends on axioms: [propext, Quot.sound]
+Langton.rational_velocity (c : Langton.State) (hf : Langton.FiniteInk c) :
+  ∃ vx vy, Filter.Tendsto (Langton.meanVelocity c) Filter.atTop (nhds (↑vx, ↑vy))
+'Langton.rational_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.meanVelocity_of_translatesFrom {c : Langton.State} {T P : ℕ} {d : Langton.Point}
+  (h : Langton.TranslatesFrom (Langton.run c T) P d) :
+  Filter.Tendsto (Langton.meanVelocity c) Filter.atTop (nhds (↑d.1 / ↑P, ↑d.2 / ↑P))
+'Langton.meanVelocity_of_translatesFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.meanVelocity_of_nontranslator {c : Langton.State} (hf : Langton.FiniteInk c)
+  (hnt : ¬Langton.EventuallyTranslating c) : Filter.Tendsto (Langton.meanVelocity c) Filter.atTop (nhds 0)
+'Langton.meanVelocity_of_nontranslator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.firstRadiusTime_annuli_uniform {c : Langton.State} (hf : Langton.FiniteInk c)
+  (hnt : ¬Langton.EventuallyTranslating c) :
+  ∃ R,
+    ∀ r ≥ R,
+      ∀ (k d : ℕ),
+        Langton.Velocity.Window51.cutoff k ≤ d → k * d ≤ Langton.firstRadiusTime c (r + d) - Langton.firstRadiusTime c r
+'Langton.firstRadiusTime_annuli_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.firstRadiusTime_annulus_ratio_tendsto {c : Langton.State} (hf : Langton.FiniteInk c)
+  (hnt : ¬Langton.EventuallyTranslating c) :
+  Filter.Tendsto (fun r => ↑(Langton.firstRadiusTime c (2 * r) - Langton.firstRadiusTime c r) / ↑r) Filter.atTop
+    Filter.atTop
+'Langton.firstRadiusTime_annulus_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

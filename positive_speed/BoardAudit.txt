@@ -1,0 +1,58 @@
+'Langton.Tile.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Tile.Arms.witness_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.BoardUpper.strip_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.fiveRows_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Stack.checked' depends on axioms: [propext, Quot.sound]
+'Langton.Stack.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Stack.Ready.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Stack.Ready.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Stack.first_of_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Stack.square_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.startsIn_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.squareClock_lower' depends on axioms: [propext, Quot.sound]
+'Langton.square_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_exit_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_onset_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.fiveRows_firstExit (c : Langton.State) (N : ℕ) : ∃ t ≤ Langton.fiveUpper N, Langton.FirstExit N 5 c t
+Langton.fiveRows_witness (N : ℕ) (h : 18 ≤ N) :
+  ∃ c t,
+    Langton.StartsIn N 5 c ∧
+      Langton.FiniteInk c ∧
+        Langton.FirstExit N 5 c t ∧
+          (Langton.run c t).pos = (3, -1) ∧
+            t = 8 * ((N - 18) / 4) * ((N - 18) / 4) + 120 * ((N - 18) / 4) + 313 ∧ N * N + 18 * N ≤ 2 * t + 193
+Langton.fiveRows_quadratic (N : ℕ) (h : 18 ≤ N) :
+  IsGreatest (Langton.fiveExits N) (Langton.maxFiveExit N) ∧
+    N * N + 18 * N ≤ 2 * Langton.maxFiveExit N + 193 ∧ Langton.maxFiveExit N ≤ 24 * (N * N / 4) + 4 * (N - 1) + 2
+Langton.fiveRows_theta : (fun N => ↑(Langton.maxFiveExit N)) =Θ[Filter.atTop] fun N => ↑N ^ 2
+Langton.square_witness (N : ℕ) (hN : 26 ≤ N) :
+  ∃ s,
+    Langton.StartsIn N N s ∧
+      Langton.FiniteInk s ∧
+        Langton.FirstExit N N s (Langton.squareClock N + 72) ∧
+          Langton.FirstStandard s (Langton.squareClock N) ∧
+            Langton.TranslatesFrom (Langton.run s (Langton.squareClock N)) 104 (-2, 2) ∧
+              ∀ (j : ℕ), Langton.read s (Langton.squareClock N + j) = Langton.Markers.standardBit (80 + j)
+Langton.square_cubic (N : ℕ) (hN : 26 ≤ N) :
+  IsGreatest (Langton.squareExits N) (Langton.maxSquareExit N) ∧
+    IsGreatest (Langton.squareOnsets N) (Langton.maxSquareOnset N) ∧
+      (N - 25) ^ 3 + 720 ≤ 10 * Langton.maxSquareExit N ∧ (N - 25) ^ 3 ≤ 10 * Langton.maxSquareOnset N
+Langton.square_firstExit (c : Langton.State) (N : ℕ) : ∃! t, Langton.FirstExit N N c t
+Langton.unrestricted_square_cubic (N : ℕ) (hN : 26 ≤ N) :
+  IsGreatest (Langton.allSquareExits N) (Langton.unrestrictedSquareExit N) ∧
+    (N - 25) ^ 3 + 720 ≤ 10 * Langton.unrestrictedSquareExit N
+Langton.square_exit_liminf : 1 / 10 ≤ Filter.liminf (fun n => ↑(Langton.maxSquareExit n) / ↑n ^ 3) Filter.atTop
+Langton.square_onset_liminf : 1 / 10 ≤ Filter.liminf (fun n => ↑(Langton.maxSquareOnset n) / ↑n ^ 3) Filter.atTop
+Langton.unrestricted_square_liminf :
+  1 / 10 ≤ Filter.liminf (fun n => ↑(Langton.unrestrictedSquareExit n) / ↑n ^ 3) Filter.atTop
