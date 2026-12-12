@@ -1,0 +1,171 @@
+def Langton.Packed.duration : ℕ → ℕ → ℕ :=
+fun n m => m * (40 * n ^ 2 + 160 * n + 83) + (m - 1) * (4 * n + 17)
+def Langton.Packed.clock : ℕ → ℕ :=
+fun N => Packed.duration ((N - 13) / 4) ((N + 1) / 8)
+def Langton.DiagonalVisits.visits : ℕ → ℤ → State → ℕ → ℤ → ℕ :=
+fun N b s n j => ∑ i ∈ Finset.range n, if Reversal.z N b (run s i).pos = j then 1 else 0
+def Langton.DiagonalVisits.Center : ℕ → Prop :=
+fun C =>
+  ∀ (N : ℕ) (s : State) (t : ℕ),
+    StartsIn N N s → FirstExit N N s t → DiagonalVisits.visits N (-1) s (t - 1) 0 ≤ C * N ^ 2
+def Langton.DiagonalVisits.Peak : ℕ → Prop :=
+fun C =>
+  ∀ (N : ℕ) (s : State) (t : ℕ),
+    StartsIn N N s →
+      FirstExit N N s t → ∃ b, Diagonal.Sign 1 b ∧ ∀ (j : ℤ), DiagonalVisits.visits N b s (t - 1) j ≤ C * N ^ 2
+def Langton.DiagonalVisits.Both : ℕ → Prop :=
+fun C =>
+  ∀ (N : ℕ) (s : State) (t : ℕ),
+    StartsIn N N s →
+      FirstExit N N s t → ∀ (b : ℤ), Diagonal.Sign 1 b → ∀ (j : ℤ), DiagonalVisits.visits N b s (t - 1) j ≤ C * N ^ 2
+def Langton.DiagonalVisits.InteriorPeak : ℕ → Prop :=
+fun C =>
+  ∀ (N : ℕ) (s : State) (t : ℕ),
+    StartsIn N N s →
+      FirstExit N N s t →
+        ∃ b,
+          Diagonal.Sign 1 b ∧
+            ∀ (j : ℤ),
+              12 * Nat.log 2 N < 5 * DiagonalVisits.depth N j → DiagonalVisits.visits N b s (t - 1) j ≤ C * N ^ 2
+structure Langton.Amplifier.Reset (s : State) (t : ℕ) (a : ℤ) (w : ℕ) : Prop
+number of parameters: 4
+fields:
+  Langton.Amplifier.Reset.start : s.pos.1 < a ∨ a + ↑w ≤ s.pos.1
+  Langton.Amplifier.Reset.finish : (run s t).pos.1 < a ∨ a + ↑w ≤ (run s t).pos.1
+  Langton.Amplifier.Reset.touch : ∃ i < t, a ≤ (run s i).pos.1 ∧ (run s i).pos.1 < a + ↑w
+  Langton.Amplifier.Reset.restored : ∀ (y : ℤ), Amplifier.Restored s t a w y
+constructor:
+  Langton.Amplifier.Reset.mk {s : State} {t : ℕ} {a : ℤ} {w : ℕ} (start : s.pos.1 < a ∨ a + ↑w ≤ s.pos.1)
+    (finish : (run s t).pos.1 < a ∨ a + ↑w ≤ (run s t).pos.1)
+    (touch : ∃ i < t, a ≤ (run s i).pos.1 ∧ (run s i).pos.1 < a + ↑w)
+    (restored : ∀ (y : ℤ), Amplifier.Restored s t a w y) : Amplifier.Reset s t a w
+Langton.Packed.stack {n m N : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hx : 4 * n + 13 ≤ N) (hy : 8 * m ≤ N + 1) :
+  ∃ s, StartsIn N N s ∧ FirstExit N N s (Packed.duration n m)
+Langton.Packed.witness (N : ℕ) (hN : 26 ≤ N) :
+  ∃ s t, StartsIn N N s ∧ FirstExit N N s t ∧ 5 * (N - 8) ^ 3 ≤ 16 * t ∧ 16 * t ≤ 5 * N ^ 3
+Langton.Packed.square_lower (N : ℕ) (hN : 26 ≤ N) : 5 * (N - 8) ^ 3 ≤ 16 * unrestrictedSquareExit N
+Langton.Packed.clock_spec (N : ℕ) (hN : 26 ≤ N) :
+  ∃ s,
+    StartsIn N N s ∧
+      FirstExit N N s (Packed.clock N) ∧ 5 * (N - 8) ^ 3 ≤ 16 * Packed.clock N ∧ 16 * Packed.clock N ≤ 5 * N ^ 3
+Langton.Packed.clock_limit : Filter.Tendsto (fun N => ↑(Packed.clock N) / ↑N ^ 3) Filter.atTop (nhds (5 / 16))
+Langton.unrestricted_square_liminf_five_sixteenths :
+  5 / 16 ≤ Filter.liminf (fun n => ↑(unrestrictedSquareExit n) / ↑n ^ 3) Filter.atTop
+Langton.DiagonalVisits.visits_le_residual {N n : ℕ} {b : ℤ} {s : State} {g : ℕ → ℤ} (hb : Diagonal.Sign 1 b)
+  (stay : ∀ i < n, InBoard N N (run s i).pos) (hg : Reversal.Adjacent N b s n g) (j : ℤ) :
+  ↑(DiagonalVisits.visits N b s n j) ≤ Reversal.residual b s n g + ↑N + 2
+Langton.DiagonalVisits.peak_of_reversal {C : ℕ} (h : Reversal.Budget C) : DiagonalVisits.Peak (C + 3)
+Langton.DiagonalVisits.time_of_peak {N t : ℕ} {b : ℤ} {s : State} {K : ℕ} (hb : Diagonal.Sign 1 b)
+  (ht : FirstExit N N s t) (hk : ∀ (j : ℤ), DiagonalVisits.visits N b s (t - 1) j ≤ K) : t ≤ 1 + (2 * N - 1) * K
+Langton.DiagonalVisits.cubic_of_peak {C : ℕ} (h : DiagonalVisits.Peak C) (N : ℕ) :
+  unrestrictedSquareExit N ≤ 1 + 2 * C * N ^ 3
+Langton.DiagonalVisits.quadratic_needed (N : ℕ) (hN : 76 ≤ N) :
+  ∃ s t,
+    StartsIn N N s ∧
+      FirstExit N N s t ∧ ∀ (b : ℤ), Diagonal.Sign 1 b → ∃ j, N ^ 2 ≤ 16 * DiagonalVisits.visits N b s (t - 1) j
+Langton.Fold.doubled {N t : ℕ} {s : State} (hs : StartsIn N N s) (ht : FirstExit N N s t) :
+  ∃ r T,
+    StartsIn (2 * N) (2 * N) r ∧
+      FirstExit (2 * N) (2 * N) r T ∧
+        2 * t ≤ T ∧
+          ∀ i < t,
+            (run r i).pos = (run s i).pos + Fold.off N (run s t).dir ∧
+              (run r (t + i)).pos = Fold.reflect N (run s t).dir (run s (t - 1 - i)).pos + Fold.off N (run s t).dir
+Langton.DiagonalVisits.main_diagonal (N : ℕ) (s : State) (n : ℕ) :
+  DiagonalVisits.visits N (-1) s n 0 = ∑ i ∈ Finset.range n, if (run s i).pos.1 = (run s i).pos.2 then 1 else 0
+Langton.DiagonalVisits.peak_of_center {C : ℕ} (h : DiagonalVisits.Center C) : DiagonalVisits.Peak (4 * C)
+Langton.DiagonalVisits.both_of_peak {C : ℕ} (h : DiagonalVisits.Peak C) : DiagonalVisits.Both (4 * C + 1)
+Langton.DiagonalVisits.peak_iff_center : (∃ C, DiagonalVisits.Peak C) ↔ ∃ C, DiagonalVisits.Center C
+Langton.DiagonalVisits.peak_iff_both : (∃ C, DiagonalVisits.Peak C) ↔ ∃ C, DiagonalVisits.Both C
+Langton.DiagonalVisits.cubic_of_center {C : ℕ} (h : DiagonalVisits.Center C) (N : ℕ) :
+  unrestrictedSquareExit N ≤ 1 + 8 * C * N ^ 3
+Langton.DiagonalVisits.center_lower (N : ℕ) (hn : 152 ≤ N) :
+  ∃ s t, StartsIn N N s ∧ FirstExit N N s t ∧ (N - 1) ^ 2 ≤ 64 * DiagonalVisits.visits N (-1) s (t - 1) 0
+Langton.DiagonalVisits.corner_bound {N t : ℕ} {s : State} {a c : ℤ} (hs : Diagonal.Sign a c) (ht : FirstExit N N s t)
+  (d : ℕ) : ↑(DiagonalVisits.cornerVisits N a c s (t - 1) d) ≤ 400077 * (57 / 32) ^ d
+Langton.DiagonalVisits.corner_quadratic {N t : ℕ} {s : State} {a c : ℤ} (hs : Diagonal.Sign a c)
+  (ht : FirstExit N N s t) (hn : 0 < N) {d : ℕ} (hd : 5 * d ≤ 12 * Nat.log 2 N) :
+  DiagonalVisits.cornerVisits N a c s (t - 1) d ≤ 400077 * N ^ 2
+Langton.DiagonalVisits.visits_depth {N t : ℕ} {s : State} {b : ℤ} (hb : Diagonal.Sign 1 b) (ht : FirstExit N N s t)
+  (j : ℤ) : ↑(DiagonalVisits.visits N b s (t - 1) j) ≤ 400077 * (57 / 32) ^ DiagonalVisits.depth N j
+Langton.DiagonalVisits.visits_fringe {N t : ℕ} {s : State} {b : ℤ} (hb : Diagonal.Sign 1 b) (ht : FirstExit N N s t)
+  (hn : 0 < N) {j : ℤ} (hj : 5 * DiagonalVisits.depth N j ≤ 12 * Nat.log 2 N) :
+  DiagonalVisits.visits N b s (t - 1) j ≤ 400077 * N ^ 2
+Langton.DiagonalVisits.peak_iff_interior : (∃ C, DiagonalVisits.Peak C) ↔ ∃ C, DiagonalVisits.InteriorPeak C
+Langton.DiagonalVisits.cubic_of_interior {C : ℕ} (h : DiagonalVisits.InteriorPeak C) (N : ℕ) :
+  unrestrictedSquareExit N ≤ 1 + 2 * max C 400077 * N ^ 3
+Langton.DiagonalVisits.Ten.record :
+  FirstExit 10 10 DiagonalVisits.Ten.seed 594 ∧
+    DiagonalVisits.visits 10 1 DiagonalVisits.Ten.seed 593 1 = 101 ∧
+      DiagonalVisits.visits 10 (-1) DiagonalVisits.Ten.seed 593 (-1) = 104
+Langton.DiagonalVisits.not_peak_one : ¬DiagonalVisits.Peak 1
+Langton.DiagonalVisits.Twelve.record :
+  FirstExit 12 12 DiagonalVisits.Twelve.seed 899 ∧
+    DiagonalVisits.visits 12 1 DiagonalVisits.Twelve.seed 898 2 = 85 ∧
+      DiagonalVisits.visits 12 (-1) DiagonalVisits.Twelve.seed 898 0 = 155
+Langton.DiagonalVisits.not_center_one : ¬DiagonalVisits.Center 1
+Langton.Amplifier.bounded_transfer {s : State} {t : ℕ} {top : Bool} {y a : ℤ} {w : ℕ}
+  (h : Amplifier.Margin top s t a w y) : |Amplifier.crossings s t a y - Amplifier.crossings s t (a + ↑w) y| ≤ ↑w
+Langton.Amplifier.exact_transfer {s : State} {t : ℕ} {top : Bool} {y a : ℤ} {w : ℕ} (h : Amplifier.Margin top s t a w y)
+  (hr : Amplifier.Restored s t a w y) : Amplifier.crossings s t a y = Amplifier.crossings s t (a + ↑w) y
+Langton.Amplifier.equal_repetitions {s : State} {t : ℕ} {top : Bool} {y a : ℤ} {w : ℕ}
+  (h : Amplifier.Margin top s t a w y) (hr : Amplifier.Restored s t a w y) {p q m : ℕ} (hm : 0 < m)
+  (left : Amplifier.crossings s t a y = ↑(p * m)) (right : Amplifier.crossings s t (a + ↑w) y = ↑(q * m)) : p = q
+Langton.Amplifier.common_minimum {s : State} {t : ℕ} {a : ℤ} {w : ℕ} (h : Amplifier.Reset s t a w) :
+  ∃ y,
+    0 < Amplifier.crossings s t a y ∧
+      Amplifier.crossings s t a y = Amplifier.crossings s t (a + ↑w) y ∧
+        ∀ z < y, Amplifier.crossings s t a z = 0 ∧ Amplifier.crossings s t (a + ↑w) z = 0
+Langton.Amplifier.no_amplifier {s : State} {t : ℕ} {a : ℤ} {w : ℕ} (h : Amplifier.Reset s t a w) (m : ℤ → ℕ) (p q : ℕ)
+  (shift : ℤ) (left : ∀ (y : ℤ), Amplifier.crossings s t a y = ↑(p * m y))
+  (right : ∀ (y : ℤ), Amplifier.crossings s t (a + ↑w) y = ↑(q * m (y - shift))) : shift = 0 ∧ p = q
+'Langton.Packed.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.reflected_run' depends on axioms: [propext, Quot.sound]
+'Langton.Packed.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.duration_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.clock_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.clock_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Packed.clock_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_liminf_five_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.visits_le_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_of_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.time_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.cubic_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.quadratic_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Fold.undo' depends on axioms: [propext, Quot.sound]
+'Langton.Fold.undo_run' depends on axioms: [propext, Quot.sound]
+'Langton.Fold.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Fold.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.main_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_of_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.both_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_iff_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_iff_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.cubic_of_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.corner_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.visits_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.visits_fringe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_of_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.peak_iff_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.cubic_of_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.Ten.starts' depends on axioms: [propext]
+'Langton.DiagonalVisits.Ten.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.not_peak_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.Twelve.starts' depends on axioms: [propext]
+'Langton.DiagonalVisits.Twelve.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.DiagonalVisits.not_center_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.edge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.bounded_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.exact_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.equal_repetitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.common_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Amplifier.no_amplifier' depends on axioms: [propext, Classical.choice, Quot.sound]

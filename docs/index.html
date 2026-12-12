@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111523">
   <title>Langton’s ant | Illustrated proofs in Lean</title>
-  <meta name="description" content="Explore twelve illustrated guides to Langton’s ant. Replay exact examples, read each theorem and inspect the Lean proofs.">
+  <meta name="description" content="Explore thirteen illustrated guides to Langton’s ant. Replay exact examples, read each theorem and inspect the Lean proofs.">
   <link rel="canonical" href="https://imfinn.github.io/langton-ant/">
   <meta property="og:title" content="Langton’s ant | Illustrated proofs in Lean">
   <meta property="og:image" content="https://imfinn.github.io/langton-ant/shortest-highway/assets/three-periods.png">
@@ -25,7 +25,7 @@
 <main id="main">
   <div class="opening"><section class="wrap hero">
     <div>
-      <p class="eyebrow">12 illustrated guides &nbsp; / &nbsp; Lean 4</p>
+      <p class="eyebrow">13 illustrated guides &nbsp; / &nbsp; Lean 4</p>
       <h1>Where does <strong>the ant go?</strong></h1>
       <p class="hero-description">Turn right on white and left on black. Flip the square and take one step. From this simple rule come long delays, diagonal highways and a question still open for finite seeds.</p>
       <div class="hero-actions"><a class="button button-lime" href="#boards">Explore the results ↓</a><a class="text-link" href="#checking">Check the proofs</a></div>
@@ -38,6 +38,9 @@
   <section class="wrap shelf" id="boards" aria-labelledby="boards-title">
     <h2 id="boards-title">How long can the ant stay inside?</h2>
     <div class="cards">
+      <a class="guide" href="square-stacks/"><div class="plate"><img loading="lazy" src="square-stacks/packed.svg" alt=""></div>
+        <div class="details"><h3>Seven rows at a time <span aria-hidden="true">↗</span></h3><p>Replay 12,579 moves on a 39 × 39 board. See how reflecting alternate strips raises the cubic lower bound to 5/16 and why counting one diagonal could help close the gap.</p></div>
+      </a>
       <a class="guide" href="five-row-quadratic/"><div class="plate"><img loading="lazy" src="five-row-quadratic/circuits.svg" alt=""></div>
         <div class="details"><h3>Five rows and the limit ½ <span aria-hidden="true">↗</span></h3><p>The maximum time divided by N² tends to ½. Replay one long run, then see how the proof bounds every possible start.</p></div>
       </a>
@@ -94,7 +97,7 @@
   <section class="section lean" id="checking"><div class="wrap lean-layout">
     <div><h2>What’s still open?</h2>
     <p>Does every finite black pattern eventually lead to the standard highway? The two-cell theorem answers one case. The speed theorem characterizes translation but leaves open whether every finite seed has positive upper escape speed.</p>
-    <p>The board constructions use different seeds as the boards grow. They give long finite waits. Each ant in the square construction eventually joins the highway.</p></div>
+    <p>The board constructions use different seeds as the boards grow. The five-row layers give a long delay followed by a permanent highway. The seven-row strips give a longer first-exit delay. What happens after that exit remains open here.</p></div>
     <div><h2>Check the proofs.</h2>
     <p>Each guide links to the Lean source and its trust assumptions. The new board, velocity, annulus and strip proofs use only standard Lean axioms. Some larger computations, including the two-cell and three-cell certificates, also rely on native evaluation.</p>
     <div class="hero-actions"><a class="button button-lime" href="https://github.com/imfinn/langton-ant">Project index ↗</a><a class="text-link" href="https://github.com/imfinn/langton-two-black">Proof repository ↗</a></div></div>

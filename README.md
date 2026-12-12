@@ -1,12 +1,13 @@
 # Langton’s ant in Lean
 
-**[Explore all 12 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/GROWTH.md)**
+**[Explore all 13 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/GROWTH.md)**
 
 This repository began with two black cells. It now holds the Lean projects, proof certificates and interactive examples for the full collection. Each project retains its own toolchain. The two-cell proof and paper follow the index below.
 
 | Illustrated guide | Result | Proof |
 |---|---|---|
 | [Five rows and the limit ½](https://imfinn.github.io/langton-ant/five-row-quadratic/) | The maximum first-exit time is N²/2 + Θ(N). | [Source](positive_speed/Langton/FiveConstant.lean) |
+| [Seven-row strips and the 5/16 lower bound](https://imfinn.github.io/langton-ant/square-stacks/) | For every N ≥ 26, some start lasts at least 5(N − 8)³/16 moves. The family’s normalized time tends to 5/16. | [Source](positive_speed/Langton/PackedLimit.lean) |
 | [First exit from a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit has a cubic lower bound and an exponential upper bound with base (3 + √17)/4. | [Source](positive_speed/Langton/SquareCritical.lean) |
 | [The first five-row example](https://imfinn.github.io/langton-ant/five-row-delay/) | The earlier Ω(N√N) construction answers Etse’s fixed-height question. | [Source](five_row) |
 | [Two black cells, anywhere](https://imfinn.github.io/langton-ant/two-black/) | At most two black cells always give the exact 104-step highway. | [Source](exact_two_black) |
@@ -23,6 +24,8 @@ This repository began with two black cells. It now holds the Lean projects, proo
 
 | What to check | Instructions |
 |---|---|
+| Reflected strips, diagonal visits and crossing counts | [Proof guide](positive_speed/PACKED.md) · [Audit](positive_speed/PackedAudit.txt) · Run `cd positive_speed && ./check-packed.sh` |
+| Neighboring columns and the equal-color counterexample | [Columns](positive_speed/PAIRS.md) · [Pairs of reads](positive_speed/TWINS.md) · Run `cd positive_speed && ./check-pairs.sh && ./check-twins.sh` |
 | Exact five-row limit and square upper bounds | [Proof and certificate guide](positive_speed/GROWTH.md) · [Axiom audit](positive_speed/GrowthAudit.txt) · Run `cd positive_speed && ./check-growth.sh` |
 | Five-row construction, square cubic delays, velocity, annuli and strips | [Setup and audits](positive_speed/BOARDS.md) · Run `cd positive_speed && ./check-extensions.sh` |
 | Shortest highway | [Kernel certificates](shortest_highway/README.md) |

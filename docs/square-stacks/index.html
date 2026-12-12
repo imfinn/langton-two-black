@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>Seven-row strips and the 5/16 lower bound | Langton’s ant</title>
+  <meta name="description" content="Replay a long first exit from a square. See how reflected seven-row strips give a cubic lower bound with coefficient 5/16, and explore a diagonal counting problem.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/square-stacks/">
+  <meta property="og:title" content="Langton’s ant · Seven-row strips and the 5/16 lower bound">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#replay">Replay</a><a href="#bound">The proof</a><a href="#diagonals">Diagonals</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Square boards &nbsp; / &nbsp; Lean 4.19.0</p>
+        <h1><span>12,579 moves</span><strong>on a 39 × 39</strong><strong>board.</strong></h1>
+        <p class="hero-description">One ant works its way down five strips, turning back and forth before it leaves the square. For larger boards, divide the exit time by the side length cubed. The ratio approaches <b>5/16</b>.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#replay">Replay the board ↓</a><a class="text-link" href="#bound">Where 5/16 comes from</a></div>
+      </div>
+      <figure class="hero-figure">
+        <img src="packed.svg" width="580" height="550" alt="Five horizontal bands with bright centers. Four orange zigzags alternate left and right to link them. The ant begins at the top right and leaves at the bottom.">
+        <figcaption class="hero-legend">
+          <span><i class="ramp"></i> 0 to 39 visits per cell</span>
+          <span><i class="swatch"></i> Connecting paths</span>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="replay" class="wrap section duo" aria-labelledby="replay-title">
+    <div class="copy">
+      <p class="kicker">01 &nbsp; / &nbsp; One continuous run</p>
+      <h2 id="replay-title">Follow a strip.</h2>
+      <p>The ant starts near the upper right, facing west. It turns right on white or left on black, flips the cell and moves one step. The first step that lands outside counts toward the exit time.</p>
+      <p>Jump to a <b>connector</b> and step forward. The ant uses cells it just painted to zigzag to the next strip. Every other strip mirrors the first and swaps black with white.</p>
+      <label for="side">Side length <output id="size" for="side">39 × 39</output></label>
+      <input id="side" type="range" min="26" max="127" step="1" value="39" aria-describedby="hint">
+      <dl>
+        <div><dt>Seven-row strips</dt><dd id="layers">5</dd></div>
+        <div><dt>Moves per strip</dt><dd id="cost">2,483</dd></div>
+        <div><dt>Moves per connector</dt><dd id="link">41</dd></div>
+        <div><dt>First exit</dt><dd id="exit">12,579</dd></div>
+      </dl>
+      <p id="hint" class="tip">Try moving from side 30 to 31. The extra row lets a fourth strip fit, while each strip still takes 1,363 moves.</p>
+    </div>
+    <div class="panel" role="group" aria-label="Board replay">
+      <div class="status"><span id="stage">Strip 1 of 5</span><span id="point">(34, 37) W</span></div>
+      <canvas id="board" width="1032" height="1032" role="img" aria-label="Replay of the reflected stack. The orange line is the recent path and the arrow marks the ant."></canvas>
+      <noscript>The replay and diagonal controls need JavaScript. The heat map above shows the completed example for side 39.</noscript>
+      <div class="mode">
+        <label for="heat"><input type="checkbox" id="heat"> Heat map</label>
+        <span id="key">Current paint · last 64 moves</span>
+      </div>
+      <label for="time">Move <output id="now" for="time" aria-live="off">0 / 12,579</output></label>
+      <input id="time" type="range" min="0" max="12579" step="1" value="0">
+      <div class="actions">
+        <button id="play">Play</button><button id="reset">Reset</button>
+        <button id="back" aria-label="One move back">−1</button><button id="next" aria-label="One move forward">+1</button>
+        <button id="connector" title="Jump to the next connector">Connector</button><button id="finish">Exit</button>
+      </div>
+    </div>
+  </section>
+  <div class="pale">
+    <section id="bound" class="wrap section duo" aria-labelledby="bound-title">
+      <div class="copy">
+        <p class="kicker">02 &nbsp; / &nbsp; The lower bound</p>
+        <h2 id="bound-title">Seven rows of work. One row of space.</h2>
+        <p>Near the end of a strip, the ant leaves a continuous stretch of black cells along the bottom edge. On the way to the next strip, every four moves take the ant two columns west. It reads two white cells in the gap and two black cells on that edge. In the mirrored strip, the same trick works with white cells.</p>
+        <p>We can therefore start a new strip every eight rows. A strip takes about <b>5<i>N</i>²/2</b> moves on a board of side <i>N</i>. Fitting about <b><i>N</i>/8</b> strips gives the coefficient <b>5/16</b>. The shorter connectors contribute only a quadratic term.</p>
+      </div>
+      <div class="math">
+        <h3>Count every move</h3>
+        <p>For any integer <i>N</i> ≥ 26, choose the strip parameter <i>n</i> and the number of strips <i>m</i> by rounding down.</p>
+        <div class="formula">n = ⌊(N − 13)/4⌋<br>m = ⌊(N + 1)/8⌋</div>
+        <p>Each strip takes <i>L</i> moves, including <i>n</i> rounds of 40<i>n</i> + 140 moves each. Each connector takes <i>C</i> moves. The last strip exits directly.</p>
+        <div class="formula">L = 40n² + 160n + 83<br>C = 4n + 17<br>t = mL + (m − 1)C</div>
+        <div class="example"><b id="example-size">Side 39</b><span id="example-time">5 × 2,483 + 4 × 41 = 12,579</span></div>
+      </div>
+    </section>
+  </div>
+  <section class="wrap section duo" aria-labelledby="scope-title">
+    <div class="copy">
+      <h2 id="scope-title">What does this prove?</h2>
+      <p>For these particular starting boards, Lean puts the first exit time <i>t</i> between two cubic expressions.</p>
+      <div class="formula">5(N − 8)³ ≤ 16t ≤ 5N³</div>
+      <p>Divide by 16<i>N</i>³. Both endpoints approach 5/16, giving the exact limit of <i>t</i>/<i>N</i>³ for this family.</p>
+    </div>
+    <div class="copy">
+      <h3>How long can any start last?</h3>
+      <p>Let <b>T(N)</b> be the largest first exit time over every initial coloring, starting cell and heading inside the square. It must be at least as large as the exit time of our example.</p>
+      <div class="formula">lim inf<sub>N → ∞</sub> T(N) / N³ ≥ 5/16</div>
+      <p>A matching cubic upper bound remains open here. This construction makes no claim about what happens after exit. The <a href="../square-cubic/">earlier square construction</a> also controls when the ant enters a permanent highway.</p>
+    </div>
+  </section>
+  <div class="night">
+    <section id="diagonals" class="wrap section duo" aria-labelledby="diagonal-title">
+      <div class="copy">
+        <p class="kicker">03 &nbsp; / &nbsp; An open question</p>
+        <h2 id="diagonal-title">How busy can one diagonal get?</h2>
+        <p>Count the locations of the ant before each move except the final exit move. Group them by <i>x</i> + <i>y</i> or by <i>x</i> − <i>y</i>. Either choice gives 2<i>N</i> − 1 diagonals.</p>
+        <p>Suppose each run lets us choose one direction in which <b>every diagonal</b> gets at most <i>K</i> · <i>N</i>² visits for a universal <i>K</i>. Adding those counts would give a cubic upper bound.</p>
+        <p><b>Can we take <i>K</i> = 1?</b> The 10 × 10 board exits on move 594. Of its first 593 moves, 101 start on <i>x</i> + <i>y</i> = 10 and 104 on <i>x</i> − <i>y</i> = −1. Both exceed 100.</p>
+        <p><b>What about the main diagonal alone?</b> Select the 12 × 12 board. The ant leaves on move 899. Of the first 898 moves, 155 start on <i>x</i> = <i>y</i>. That exceeds 12² = 144. A larger constant might work.</p>
+      </div>
+      <figure class="diagonal">
+        <div class="switch" role="group" aria-label="Example board">
+          <button id="ten" aria-pressed="true">10 × 10</button><button id="twelve" aria-pressed="false">12 × 12</button>
+        </div>
+        <div class="switch" role="group" aria-label="Diagonal direction">
+          <button id="plus" aria-pressed="true">x + y</button><button id="minus" aria-pressed="false">x − y</button>
+        </div>
+        <svg id="grid" viewBox="0 0 360 360" role="img" aria-label="Ten by ten board. Each cell shows its visit count. The selected diagonal is highlighted."></svg>
+        <figcaption>
+          <div class="status" aria-live="polite"><span id="line">x + y = 10</span><strong id="count">101 visits</strong></div>
+          <label for="level">Select diagonal <span id="range">0 to 18</span></label>
+          <input type="range" id="level" min="0" max="18" value="10" step="1">
+          <p>The origin is at the bottom left. Choose a direction to highlight its busiest diagonal, then move the slider to compare visit counts.</p>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+  <section class="wrap section duo" aria-labelledby="center-title">
+    <div class="copy">
+      <h2 id="center-title">One fixed line would suffice.</h2>
+      <p>Suppose we could bound visits to <b><i>x</i> = <i>y</i></b> by <i>C N</i>² for every start. Slide the original board inside a square twice its size until a chosen diagonal parallel to that line sits on the larger square’s main diagonal. The same moves still occur there. The price of doubling the side is a factor of four.</p>
+      <div class="formula">T(N) ≤ 1 + 8C N³</div>
+      <p>This follows by adding the bounds for the 2<i>N</i> − 1 parallel lines. Finding such a universal <i>C</i> remains open.</p>
+    </div>
+    <div class="copy">
+      <h3>Could choosing the direction help?</h3>
+      <p>Only by a constant factor. Place a mirror image of the board beside its exit edge. Start the copy with the colors left at exit, swapping black and white. The ant crosses the edge and retraces its journey in reverse on the reflected board. Every busy diagonal in the first half now has a counterpart running the other way.</p>
+      <p>Lean proves that a quadratic bound for the better direction in every run would give a quadratic bound for both directions, with a larger constant. It also proves a bound for visits near each corner.</p>
+      <p><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiagonalCenter.lean">Read the reduction in Lean →</a></p>
+    </div>
+  </section>
+  <section class="wrap section duo" aria-labelledby="pair-title">
+    <div class="copy">
+      <p class="kicker">04 &nbsp; / &nbsp; An earlier approach</p>
+      <h2 id="pair-title">Two moves apart.</h2>
+      <p>Compare the colors read at moves <i>i</i> and <i>i</i> + 2, skipping the middle read. Count two whites as <b>W</b> and two blacks as <b>B</b>. A quadratic bound on the smaller count would imply a cubic upper bound on time.</p>
+      <p>A different family of boards places a seven-row strip every <b>ten rows</b>. For every <i>N</i> ≥ 76, one such start forces both counts to reach at least <i>N</i>³/40. So that proposed quadratic estimate fails.</p>
+      <p><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/TWINS.md">Read the equal-pair proof →</a></p>
+    </div>
+    <figure class="pairs">
+      <h3>One 100 × 100 example</h3>
+      <p>The ant leaves on move 230,575.</p>
+      <div class="bar-label"><span>White pairs</span><b>48,657</b></div><div class="bar white"></div>
+      <div class="bar-label"><span>Black pairs</span><b>47,778</b></div><div class="bar black"></div>
+      <div class="bar-label"><span>N²</span><b>10,000</b></div><div class="bar area"></div>
+      <figcaption>Independent replay of ten strips with <i>n</i> = 22. The theorem proves a lower bound for both counts.</figcaption>
+    </figure>
+  </section>
+  <section class="section lean" aria-labelledby="sources"><div class="wrap lean-layout">
+    <div><h2 id="sources">Check the proof.</h2>
+      <p>Lean checks the local turns and joins them into a complete first exit. The kernel audit uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+      <pre class="audit"><code><span>cd</span> positive_speed
+<span>./check-packed.sh</span>
+<span>./check-twins.sh</span>
+<span>./check-pairs.sh</span>
+<span>node</span> ../docs/square-stacks/verify.cjs</code></pre>
+      <p>The <a href="verify.cjs">replay test</a> checks each side length on the slider and both diagonal examples independently of Lean.</p>
+    </div>
+    <ul class="proof-downloads">
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/PACKED.md"><strong>Proof guide</strong><span>Construction, statements and reproduction</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/PackedTile.lean"><strong>Seven-row strip</strong><span>The black row left by the final sweep</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/PackedSquare.lean"><strong>Reflected stack</strong><span>Joining strips and computing the exit time</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/PackedLimit.lean"><strong>The 5/16 limit</strong><span>The exact family limit and the unrestricted lower bound</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiagonalVisits.lean"><strong>The busiest diagonal</strong><span>Why a quadratic estimate would suffice</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiagonalTen.lean"><strong>Two counterexamples</strong><span>Kernel replay on sides 10 and 12</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/AMPLIFICATION.md"><strong>Can repetitions multiply?</strong><span>What restoring the paint rules out</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a href="../">All results</a><a href="../square-cubic/">Square bounds and highways</a><a href="../five-row-quadratic/">Five rows and the limit ½ →</a></div></footer>
+</body>
+</html>

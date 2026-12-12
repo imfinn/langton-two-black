@@ -1,0 +1,117 @@
+def Langton.PairChronology.twins : State → ℕ → Bool → ℕ :=
+fun s t b => ∑ i ∈ Finset.range (t - 2), if Langton.read s i = b ∧ Langton.read s (i + 2) = b then 1 else 0
+def Langton.PairChronology.rarer : State → ℕ → ℕ :=
+fun s t => min (PairChronology.twins s t false) (PairChronology.twins s t true)
+def Langton.PairChronology.Budget : ℕ → Prop :=
+fun C => ∀ (N : ℕ) (s : State) (t : ℕ), StartsIn N N s → FirstExit N N s t → PairChronology.rarer s t ≤ C * N ^ 2
+def Langton.Twin.duration : ℕ → ℕ → ℕ :=
+fun n K => K * (40 * n ^ 2 + 160 * n + 83) + (K - 1) * (4 * n + 17)
+def Langton.Twin.maxRarer : ℕ → ℕ :=
+fun N => sSup (Twin.rarerCounts N)
+def Langton.Twin.rarerCounts : ℕ → Set ℕ :=
+fun N => Times N N fun s r => ∃ t, FirstExit N N s t ∧ PairChronology.rarer s t = r
+Langton.TwinTile.round (j k : ℕ) :
+  TwinTile.Pass (TwinTile.mid j (k + 1)) (2 * (↑j + ↑k) + 7) 1 Dir.east (40 * (j + k + 1) + 140)
+    (TwinTile.mid (j + 1) k) (2 * (↑j + ↑k) + 7) 1 Dir.east (16 * (j + k + 1) + 70)
+Langton.TwinTile.pass (n : ℕ) (hn : 1 ≤ n) :
+  TwinTile.Pass (TwinTile.seed n) (4 * ↑n + 7) 5 Dir.west (40 * n ^ 2 + 160 * n + 83)
+    (TwinTile.G ++ TwinTile.rep TwinTile.X' n ++ [33, 84, 67, 97, 49] ++ TwinTile.rep TwinTile.A n) (2 * ↑n + 4) (-1)
+    Dir.south (n * (16 * n + 70))
+Langton.Twin.stack {n K N : ℕ} (hn : 1 ≤ n) (hK : 1 ≤ K) (hx : 4 * n + 11 ≤ N) (hy : 10 * K ≤ N) :
+  ∃ s,
+    StartsIn N N s ∧
+      FirstExit N N s (Twin.duration n K) ∧
+        K * (n * (16 * n + 70)) ≤
+          PairChronology.twins s (Twin.duration n K) false + PairChronology.twins s (Twin.duration n K) true
+Langton.Twin.duration_upper {n K N : ℕ} (hx : 4 * n + 11 ≤ N) (hy : 10 * K ≤ N) : 4 * Twin.duration n K ≤ N ^ 3
+Langton.Twin.witness (N : ℕ) (hN : 15 ≤ N) :
+  ∃ s t,
+    StartsIn N N s ∧
+      FirstExit N N s t ∧
+        (N - 9) ^ 3 ≤ 4 * t ∧
+          4 * t ≤ N ^ 3 ∧ (N - 9) ^ 3 ≤ 10 * (PairChronology.twins s t false + PairChronology.twins s t true)
+Langton.Twin.square_lower (N : ℕ) (hN : 15 ≤ N) : (N - 9) ^ 3 ≤ 4 * unrestrictedSquareExit N
+Langton.unrestricted_square_liminf_quarter :
+  1 / 4 ≤ Filter.liminf (fun n => ↑(unrestrictedSquareExit n) / ↑n ^ 3) Filter.atTop
+Langton.Twin.cubic_both (N : ℕ) (hN : 76 ≤ N) :
+  ∃ s t,
+    StartsIn N N s ∧ FirstExit N N s t ∧ (N - 9) ^ 3 ≤ 4 * t ∧ 4 * t ≤ N ^ 3 ∧ N ^ 3 ≤ 40 * PairChronology.rarer s t
+Langton.Twin.cubic_rarer (N : ℕ) (hN : 76 ≤ N) :
+  ∃ s t, StartsIn N N s ∧ FirstExit N N s t ∧ N ^ 3 ≤ 40 * PairChronology.rarer s t
+Langton.Twin.exceeds (C N : ℕ) (hN : max 76 (40 * C + 1) ≤ N) :
+  ∃ s t, StartsIn N N s ∧ FirstExit N N s t ∧ C * N ^ 2 < PairChronology.rarer s t
+Langton.Twin.not_budget : ¬∃ C, PairChronology.Budget C
+Langton.Twin.maxRarer_attained (N : ℕ) (hN : 0 < N) : IsGreatest (Twin.rarerCounts N) (Twin.maxRarer N)
+Langton.Twin.maxRarer_cubic_real (N : ℕ) (hN : 76 ≤ N) : ↑N ^ 3 / 40 ≤ ↑(Twin.maxRarer N)
+Langton.Twin.cubic_isBigO_maxRarer : (fun N => ↑N ^ 3) =O[Filter.atTop] fun N => ↑(Twin.maxRarer N)
+Langton.Twin.eventually_lt_maxRarer (C : ℝ) : ∀ᶠ (N : ℕ) in Filter.atTop, C * ↑N ^ 2 < ↑(Twin.maxRarer N)
+Langton.Twin.maxRarer_not_isBigO : ¬(fun N => ↑(Twin.maxRarer N)) =O[Filter.atTop] fun N => ↑N ^ 2
+def Langton.Reversal.Adjacent : ℕ → ℤ → State → ℕ → (ℕ → ℤ) → Prop :=
+fun N b s n g => ∀ i < n, |2 * Reversal.z N b (run s i).pos - g i| ≤ 1
+def Langton.Reversal.residual : ℤ → State → ℕ → (ℕ → ℤ) → ℤ :=
+fun b s n g => ∑ j ∈ Finset.image g (Finset.range n), |∑ i ∈ {i ∈ Finset.range n | g i = j}, Reversal.drop b (run s i)|
+def Langton.Reversal.Budget : ℕ → Prop :=
+fun C =>
+  ∀ (N : ℕ) (s : State) (t : ℕ),
+    StartsIn N N s →
+      FirstExit N N s t →
+        ∃ b g, Diagonal.Sign 1 b ∧ Reversal.Adjacent N b s (t - 1) g ∧ Reversal.residual b s (t - 1) g ≤ ↑C * ↑N ^ 2
+Langton.Reversal.time_bound {N : ℕ} {b : ℤ} {s : State} {g : ℕ → ℤ} {t : ℕ} (hb : Diagonal.Sign 1 b)
+  (hs : StartsIn N N s) (ht : FirstExit N N s t) (hg : Reversal.Adjacent N b s (t - 1) g) :
+  ↑t ≤ 1 + 4 * ↑N + ↑N ^ 2 + 2 * ↑N * Reversal.residual b s (t - 1) g
+Langton.Reversal.cubic_of_budget {C : ℕ} (h : Reversal.Budget C) (N : ℕ) :
+  unrestrictedSquareExit N ≤ (2 * C + 6) * N ^ 3
+Langton.Reversal.quadratic_needed (N : ℕ) (hN : 76 ≤ N) :
+  ∃ s t,
+    StartsIn N N s ∧
+      FirstExit N N s t ∧
+        ∀ (b : ℤ) (g : ℕ → ℤ),
+          Diagonal.Sign 1 b → Reversal.Adjacent N b s (t - 1) g → ↑N ^ 2 ≤ 16 * Reversal.residual b s (t - 1) g
+'Langton.PairChronology.hits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.holds_append' depends on axioms: [propext, Quot.sound]
+'Langton.TwinTile.Pass.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.Pass.padL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.Pass.padR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.pass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.middleRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.middleLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.TwinTile.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.hits_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.Route.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.Route.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.square_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.duration_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.unrestricted_square_liminf_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.cubic_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.cubic_rarer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.not_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.rarerCounts_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.rarer_le_maxRarer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.maxRarer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.maxRarer_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.maxRarer_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.maxRarer_cubic_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.cubic_isBigO_maxRarer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.eventually_lt_maxRarer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Twin.maxRarer_not_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.step_identity' depends on axioms: [propext, Quot.sound]
+'Langton.Reversal.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.drop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.cubic_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.Reversal.quadratic_needed' depends on axioms: [propext, Classical.choice, Quot.sound]

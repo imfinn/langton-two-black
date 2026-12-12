@@ -98,16 +98,16 @@
         <p class="eyebrow">First exit &nbsp; / &nbsp; All starting boards</p>
         <h2 id="upper-title">How long could any board last?</h2>
         <p>Let <b>T(N)</b> be the greatest number of moves until first exit over every initial coloring, position and heading inside an <i>N</i> × <i>N</i> square. Count the move that lands outside.</p>
-        <p>The stacked example gives a cubic lower bound. The Lean proof also gives an exponential upper bound with base <b class="base">α = (3 + √17)/4 ≈ 1.7807764</b>.</p>
+        <p>A <a href="../square-stacks/">second construction with seven-row strips</a> gives a longer delay. For this family, the exit time divided by <i>N</i>³ tends to <b>5/16</b>. The Lean proof also gives an exponential upper bound with base <b class="base">α = (3 + √17)/4 ≈ 1.7807764</b>.</p>
         <p>The upper estimate needs no assumption about eventual highway behavior. It bounds the first exit only. The gap between cubic and exponential growth remains.</p>
       </div>
       <div class="sandwich">
         <p>For every side <i>N</i> ≥ 26</p>
-        <div class="formula">T(N) ≥ ((N − 25)³ + 720) / 10</div>
+        <div class="formula">T(N) ≥ 5(N − 8)³ / 16</div>
         <div class="formula">T(N) ≤ 1 + 76,356,000,000 · α<sup>N−1</sup></div>
         <p>The coefficient in this upper estimate is large. A second Lean bound has a smaller multiplier and a slightly larger base.</p>
         <div class="formula">T(N) ≤ 1 + 2,285,109 · (57/32)<sup>N−1</sup></div>
-        <p>Both inequalities apply. Use whichever gives the smaller value at the chosen width.</p>
+        <p>Both upper bounds apply. Use whichever gives the smaller value at the chosen width.</p>
       </div>
     </section>
   </div>
@@ -187,6 +187,7 @@
     </div>
     <ul class="proof-downloads">
       <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/SquareCubic.lean"><strong>Cubic lower bounds</strong><span>Exact witness, maxima and lower limits</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/PackedLimit.lean"><strong>Stronger unrestricted lower bound</strong><span>The 5/16 family and its exact limit</span></a></li>
       <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/SquareCritical.lean"><strong>Exponential upper bound</strong><span>From four diagonal estimates to first exit</span></a></li>
       <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/CriticalCertificate.lean"><strong>The 95-state certificate</strong><span>Integer tables checked by kernel reduction</span></a></li>
       <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/DiagonalBarrier.lean"><strong>A limit on the one-weight method</strong><span>Why the base has to exceed α in that proof</span></a></li>

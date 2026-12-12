@@ -1,0 +1,105 @@
+Langton.square_pair_transfer {N t : ℕ} {s : State} (ht : FirstExit N N s t) (i : ℕ) :
+  SquareSeam.crossings s t (i + 2) ≤ 4 * (N * N / 4) + 4 * N * SquareSeam.crossings s t i + 2 ∧
+    SquareSeam.crossings s t i ≤ 4 * (N * N / 4) + 4 * N * SquareSeam.crossings s t (i + 2) + 2
+Langton.square_second_seam {N t : ℕ} {s : State} (ht : FirstExit N N s t) (hN : 3 ≤ N) (i : ℕ)
+  (hi : i = 1 ∨ i = N - 3) : SquareSeam.crossings s t i ≤ 4 * (N * N / 4) + 2
+Langton.SquareSeam.boundary_sum {N t : ℕ} {s : State} (ht : FirstExit N N s t) :
+  ∑ i ∈ SquareSeam.boundaryCuts N, SquareSeam.crossings s t i ≤ 64 * N ^ 3
+Langton.square_cubic_iff_core : (∃ C, ∀ (N : ℕ), unrestrictedSquareExit N ≤ C * N ^ 3) ↔ ∃ C, SquareSeam.CoreBudget C
+Langton.PairChronology.time_bound {N t : ℕ} {s : State} (ht : FirstExit N N s t) :
+  t ≤ 2 * N * (PairChronology.twins s t false + PairChronology.twins s t true + 1) + 1
+Langton.PairChronology.rarer_bound {N t : ℕ} {s : State} (ht : FirstExit N N s t) :
+  t ≤ 2 * N * (2 * PairChronology.rarer s t + N ^ 2 + 3) + 1
+Langton.PairChronology.average {C : ℕ} (b : PairChronology.Budget C) : SquareSeam.Average (4 * C + 9)
+Langton.square_cubic_of_twins (h : ∃ C, PairChronology.Budget C) :
+  (fun N => ↑(unrestrictedSquareExit N)) =Θ[Filter.atTop] fun N => ↑N ^ 3
+Langton.PairChronology.many_twins (N : ℕ) (hN : 50 ≤ N) :
+  ∃ s t,
+    StartsIn N N s ∧
+      FirstExit N N s t ∧ N ^ 2 ≤ 160 * (PairChronology.twins s t false + PairChronology.twins s t true + 1)
+Langton.PairWitness.repeated_pair (k : ℕ) (hk : 2 ≤ k) (he : k % 2 = 0) :
+  ∃ s q,
+    StartsIn (k + 6) (k + 6) s ∧
+      (∀ j ≤ q, InBoard (k + 6) (k + 6) (run s j).pos) ∧
+        PairWitness.view 2 (run s q) = PairWitness.view 2 s ∧
+          SquareSeam.crossings s (q + 1) 1 = 4 ∧
+            SquareSeam.crossings s (q + 1) 2 = 4 * k + 4 ∧ SquareSeam.crossings s (q + 1) 3 = 4
+Langton.PairWitness.no_local_transfer (B : ℕ → ℕ → ℝ) (P : ℕ → ℕ → Point × Dir × (ℤ → Bool × Bool) → ℝ) :
+  ¬∀ (N i : ℕ) (s : State) (q : ℕ),
+      0 < i →
+        i + 2 < N →
+          StartsIn N N s →
+            (∀ j ≤ q, InBoard N N (run s j).pos) →
+              ↑(SquareSeam.crossings s (q + 1) i) ≤
+                B (SquareSeam.crossings s (q + 1) (i - 1)) (SquareSeam.crossings s (q + 1) (i + 1)) +
+                  (P N i (PairWitness.view i (run s q)) - P N i (PairWitness.view i s))
+Langton.PairDriven.cubic_trace (m : ℕ) :
+  ∃ w w' f ys,
+    List.length w = 18 * m + 2 ∧
+      List.length w' = 18 * m + 2 ∧
+        List.length f = 18 * m + 2 ∧ m ^ 3 ≤ ys.length ∧ PairDriven.requests 0 ys w f = some (w', f)
+Langton.PairDriven.no_quadratic_trace :
+  ¬∃ C,
+      ∀ (w w' : PairDriven.Wall) (f : PairDriven.Face) (ys : List ℕ),
+        List.length w = List.length f → PairDriven.requests 0 ys w f = some (w', f) → ys.length ≤ C * List.length f ^ 2
+Langton.PairAmplifier.price_growth {k : ℕ} {P : ℕ → PairAmplifier.Price} {M : ℝ} (h : PairAmplifier.Transfer k P)
+  (floor : ∀ j ≤ 4 * k, 1 ≤ PairAmplifier.edge (P 0) j) (cap : ∀ j ≤ 4 * k, PairAmplifier.edge (P k) j ≤ M) :
+  (7 / 5) ^ k ≤ M
+Langton.PairAmplifier.stationary_triples (c : ℕ → ℕ → ℕ → ℝ)
+  (h :
+    ∀ (w : List PairAmplifier.Visit),
+      PairAmplifier.legal 0 w = true →
+        PairAmplifier.charge3 c (PairAmplifier.tape true w) ≤ PairAmplifier.charge3 c (PairAmplifier.tape false w)) :
+  c 2 3 2 + c 3 2 3 ≤ 0
+'Langton.PairGate.Seen.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.v.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.v.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.Visit.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.Credit.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairGate.wall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_pair_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_second_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SquareSeam.outer_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SquareSeam.boundary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.SquareSeam.core_to_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_cubic_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.advances' depends on axioms: [propext, Quot.sound]
+'Langton.PairChronology.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.rarer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.cubic_per_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.many_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.square_cubic_of_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairWitness.repeated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairWitness.no_local_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairDriven.cubic_requests' depends on axioms: [propext, Quot.sound]
+'Langton.PairDriven.no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairDriven.Driven.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairDriven.cubic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairDriven.no_quadratic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.circuit_legal' depends on axioms: [propext]
+'Langton.PairAmplifier.mirror_legal' depends on axioms: [propext]
+'Langton.PairAmplifier.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.price_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.no_polynomial_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.triple_legal' depends on axioms: [propext]
+'Langton.PairAmplifier.triple_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairAmplifier.stationary_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Langton.PairChronology.Replay.run48 :
+  StartsIn 48 48 (PairChronology.Replay.actual PairChronology.Replay.example48) ∧
+    FirstExit 48 48 (PairChronology.Replay.actual PairChronology.Replay.example48) 28688 ∧
+      PairChronology.twins (PairChronology.Replay.actual PairChronology.Replay.example48) 28688 false = 7187 ∧
+        PairChronology.twins (PairChronology.Replay.actual PairChronology.Replay.example48) 28688 true = 7187
+Langton.PairChronology.Replay.necessary_constant {C : ℕ} (h : PairChronology.Budget C) : 4 ≤ C
+'Langton.PairChronology.Replay.exact_step' depends on axioms: [propext, Quot.sound]
+'Langton.PairChronology.Replay.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.Replay.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.Replay.checked48' depends on axioms: [propext]
+'Langton.PairChronology.Replay.run48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.PairChronology.Replay.necessary_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

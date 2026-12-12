@@ -1,13 +1,13 @@
 # First exit for Langton’s ant
 
-[Five-row limit](Langton/FiveConstant.lean) · [Square upper bound](Langton/SquareCritical.lean) · [Axiom report](GrowthAudit.txt) · [Reproduction script](check-growth.sh)
+[Five-row limit](Langton/FiveConstant.lean) · [Square lower bound](PACKED.md) · [Square upper bound](Langton/SquareCritical.lean) · [Axiom report](GrowthAudit.txt) · [Reproduction script](check-growth.sh)
 
 Take the usual ant on the plane. On white it turns right, on black it turns left, then it flips the cell and moves one step. A board is the set of integer sites in $[0,w)\times[0,h)$. First exit counts the step landing outside. The maximum allows **every internal starting cell, heading and initial coloring** with black sites inside. The upper bounds also permit arbitrary paint outside. See [Core](Langton/Core.lean) and [SquareStack](Langton/SquareStack.lean).
 
 | Board | Result for the maximum first-exit time | Lean trust |
 | --- | --- | --- |
 | $N$ columns, five rows | $M_5(N)=N^2/2+\Theta(N)$, hence $M_5(N)/N^2\to 1/2$ | Standard axioms only |
-| $N$ by $N$ | $T(N)=O(\alpha^N)$ for $\alpha=(3+\sqrt{17})/4\approx1.7807764064$ | Standard axioms only |
+| $N$ by $N$ | $\liminf T(N)/N^3\ge 5/16$ and $T(N)=O(\alpha^N)$ for $\alpha=(3+\sqrt{17})/4\approx1.7807764064$ | Standard axioms only |
 
 The square lower bound is cubic. **Whether $T(N)=O(N^3)$ remains unresolved by these arguments.** No conclusion about highway onset follows from an upper bound on first exit.
 
@@ -47,12 +47,12 @@ The [certificate guide](sharp_certificate/README.md) describes the search and th
 For $N\ge26$, let $T(N)$ be `unrestrictedSquareExit N`. The available inequalities are
 
 $$
-\frac{(N-25)^3+720}{10}\le T(N)\le
+\frac{5(N-8)^3}{16}\le T(N)\le
 1+\min\left\{2{,}285{,}109\left(\frac{57}{32}\right)^{N-1},
 76{,}356{,}000{,}000\,\alpha^{N-1}\right\}.
 $$
 
-[SquareCubic](Langton/SquareCubic.lean) proves the lower bound. [SquareDiagonal](Langton/SquareDiagonal.lean) and [SquareCritical](Langton/SquareCritical.lean) prove the two upper estimates. The smaller coefficient makes the first estimate useful for many finite widths. The second gives the smaller asymptotic base. The exponential order improves the $O(3^N)$ bound in [Hao Ke’s clock paper](https://www.kehao.me/papers/langtons-ant-clock/). This comparison makes no claim of priority.
+[PackedLimit](Langton/PackedLimit.lean) proves the lower bound and the exact limit $5/16$ for one family. The [construction and proof guide](PACKED.md) also covers the reduction to counting visits to the main diagonal. The earlier [SquareCubic](Langton/SquareCubic.lean) family gives $1/10$ and controls highway onset as well. [SquareDiagonal](Langton/SquareDiagonal.lean) and [SquareCritical](Langton/SquareCritical.lean) prove the two upper estimates. The smaller coefficient makes the first estimate useful for many finite widths. The second gives the smaller asymptotic base. The exponential order improves the $O(3^N)$ bound in [Hao Ke’s clock paper](https://www.kehao.me/papers/langtons-ant-clock/). This comparison makes no claim of priority.
 
 ### Why signs of moves help
 
