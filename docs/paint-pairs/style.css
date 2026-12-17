@@ -1,0 +1,66 @@
+/* Shared by the two guides to disjoint paint patterns. */
+.hero h1 {font-size:clamp(2.9rem,5.85vw,5.65rem);letter-spacing:-.04em;line-height:.97}
+.hero-description b {color:white}
+.hero .eyebrow {font-size:clamp(.7rem,3.1vw,.84rem);word-spacing:.1em}
+.hero-legend {gap:.55rem 1.1rem}
+.hero-legend i {display:inline-block;width:.78rem;height:.78rem;background:#dcf98c}
+.hero-legend .write {border-radius:50%;background:transparent;border:2px solid #c6adff}
+.hero-legend .read,.hero-legend .outer {background:#c6adff;border-radius:50%}
+.hero-legend .row {background:#ffa77f;transform:rotate(45deg);width:.68rem;height:.68rem}
+.duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(2rem,6vw,6rem)}
+.duo h2,.lean h2 {font-size:clamp(2.55rem,4.35vw,4.25rem);line-height:1.04;text-wrap:balance;letter-spacing:-.045em}
+.duo h3 {font-size:clamp(1.6rem,2.4vw,2rem)}
+.duo p {color:var(--muted);margin-top:1.08em}
+.duo p b {color:var(--ink)}
+.duo p a {font-weight:600;color:var(--purple-dark);text-underline-offset:.2em}
+.duo .kicker {margin:0 0 1.1rem;font:600 .86rem/1.5 var(--code);color:var(--purple-dark)}
+.panel {border-radius:1.05rem;border:1px solid #383d5b;padding:clamp(1rem,2.2vw,1.5rem);background:#14192e;color:white;width:100%}
+.panel :focus-visible {outline-color:var(--lime)}
+.panel svg {display:block;width:100%;height:auto}
+.label,.readout,.choice {display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+.label,.readout {font:600 clamp(.83rem,1.25vw,1rem)/1.5 var(--code);color:#dde0f8}
+.readout {border-top:1px solid #434965;padding-top:.9rem;margin-top:.55rem}
+.readout b,output {color:var(--lime)}
+.panel figcaption p {color:inherit}
+.panel figcaption {margin-top:.85rem;font-size:.93rem;color:#cccee4}
+input[type=range] {display:block;width:100%;cursor:pointer;accent-color:var(--lime);margin:.35rem 0 .7rem;min-height:1.8rem}
+button {flex:1;min-height:2.8rem;border-radius:.55rem;border:1px solid #565c7a;background:#262c48;color:white;font-size:.92rem;cursor:pointer;font-weight:600;padding:.4rem .5rem}
+button:hover {border-color:var(--lime)}
+button[aria-pressed=true] {background:var(--lime);border-color:transparent;color:var(--night)}
+.pale {background:#efedfc}
+.math {padding:clamp(1.35rem,3.9vw,3.1rem);border-radius:1.1rem;background:#fff}
+.formula {font:720 clamp(1.35rem,2.5vw,2.1rem)/1.28 var(--display);letter-spacing:-.02em;margin-top:1rem;color:var(--purple-dark)}
+.rule {margin-top:1.15rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+.lean-layout>* {min-width:0}
+.lean code {overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark) {
+  :root {color-scheme:dark;--ink:#f5f4ff;--muted:#c0c3d8;--paper:#1d223b;--line:#424963;--purple-dark:#cdbbff}
+  .pale {background:#252945}
+  .math {background:#191e35}
+}
+@media (max-width:62rem) {
+  .duo {gap:2.2rem}
+  .hero h1 {font-size:6.1vw}
+  .hero-legend {font-size:.78rem}
+}
+@media (max-width:50rem) {
+  .hero,.duo,.lean-layout {grid-template-columns:minmax(0,1fr)}
+  .hero h1 {font-size:clamp(2.8rem,10vw,5.25rem)}
+  .hero-figure,.panel {width:min(100%,34rem);justify-self:center}
+  .navigation {grid-template-columns:1fr auto}
+  .nav-links {display:none}
+}
+@media (max-width:28rem) {
+  .brand,.repository-link {margin-top:0}
+  .hero h1 {font-size:11.7vw}
+  .duo h2,.lean h2 {font-size:2.4rem}
+  .hero-legend {font-size:.75rem;gap:.55rem .85rem}
+  .duo {gap:1.8rem}
+  .hero-legend span {gap:.35rem}
+  .section {padding-block:3.5rem}
+}
+@media (max-width:22rem) {
+  .navigation {gap:.4rem}
+  .brand {font-size:1.07rem}
+}
+#reason {display:block;margin-top:.55rem;min-height:4.9em}

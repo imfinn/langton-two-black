@@ -1,0 +1,7 @@
+four 2 607 calls, 96 versions, depth 2
+triple 2 612 calls, 98 versions, depth 1
+four 4 991 calls, 96 versions, depth 2
+triple 4 730 calls, 113 versions, depth 1
+four 8 1759 calls, 96 versions, depth 2
+triple 8 1502 calls, 246 versions, depth 1
+zoned [2, 4, 8] 3295 calls, 288 versions, depth 2

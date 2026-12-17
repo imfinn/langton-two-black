@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>Crossings and nested pairs | Langton’s ant</title>
+  <meta name="description" content="Follow four real paint lifetimes on a white board. Test when they form a crossing path or a nested pair and see the linear counting theorem proved in Lean.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/paint-pairs/">
+  <meta property="og:title" content="Langton’s ant · Crossings and nested pairs">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pairs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#example">Try the test</a><a href="#count">The bound</a><a href="#proof">The proof</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Paint lifetimes / B91 / Lean 4.19.0</p>
+        <h1><span>Crossings and</span><strong>nested pairs.</strong></h1>
+        <p class="hero-description">The ant paints two squares black before it returns to either one. Which does it erase first? That order tells us whether two lifetimes cross or one encloses the other. Count enough of these patterns and you can bound the length of a run.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#example">Test four lifetimes ↓</a><a class="text-link" href="#count">Read the theorem</a></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-figure-header"><span>First 64 calls</span><span>Time runs right →</span></div>
+        <img src="hero.svg" width="640" height="418" alt="The lifetime from 2 to 50 crosses 7 to 59, which crosses 55 to 63. The lifetime from 2 to 50 also encloses 11 to 19.">
+        <figcaption class="hero-legend"><span><i class="write"></i> Paint black</span><span><i class="read"></i> Erase</span><span>Dates in order, gaps compressed</span></figcaption>
+      </figure>
+    </section>
+  </div>
+  <section class="wrap section duo" id="example" aria-labelledby="example-title">
+    <div>
+      <p class="kicker">01 / A blank board</p>
+      <h2 id="example-title">One lifetime does two jobs.</h2>
+      <p>Start at the origin facing north. Each call reads the square, turns, flips its color and moves. Number the first call zero. Follow just four <a href="../paint-lifetimes/">paint lifetimes</a>, each from a write of black paint to the very next visit to that square.</p>
+      <p><b>Crossings.</b> A starts first, B starts while A is live, A ends, then B ends. Write this as A → B. The same happens for B → C. Each arrow requires a distance greater than <i>R</i>, measured by the larger of the horizontal and vertical gaps.</p>
+      <p><b>Aligned nest.</b> J begins and ends inside A. Both sites lie in row −1, three columns apart. They must be farther apart than <i>D</i>, and the three time gaps must each be at least <i>L</i>. Here those gaps are 9, 8 and 31 calls.</p>
+      <p>Try a distance threshold of <b>2</b>. Both arrows disappear. Now raise the time margin to <b>9</b> and see which gap fails.</p>
+    </div>
+    <figure class="panel" aria-label="Test the four selected versions">
+      <div class="label"><span>Four sites</span><span>Write → erase</span></div>
+      <svg id="board" viewBox="0 0 480 286" role="img" aria-label="The first 64 calls on a white board with four selected sites and their paint and erase dates"></svg>
+      <label class="label" for="distance">Distance threshold <output for="distance" id="gap">R = D = 1</output></label>
+      <input id="distance" type="range" min="0" max="4" value="1">
+      <label class="label" for="margin">Time margin <output for="margin" id="lag">L = 4</output></label>
+      <input id="margin" type="range" min="1" max="12" value="4">
+      <figcaption aria-live="polite" aria-atomic="true">
+        <div class="readout"><span>Paths <b id="paths">1</b></span><span>Nests <b id="nests">1</b></span><span>Holes <b id="holes">56</b></span></div>
+        <span id="reason">Both arrow distances are 2. The nested pair spans 3 columns and has a shortest gap of 8 calls.</span>
+        <noscript>The diagram controls require JavaScript.</noscript>
+      </figcaption>
+
+    </figure>
+  </section>
+  <div class="pale">
+    <section class="wrap section duo" id="count" aria-labelledby="count-title">
+      <div>
+        <p class="kicker">02 / The counting theorem</p>
+        <h2 id="count-title">What if most calls are paired?</h2>
+        <p>Record <i>T</i> calls from any starting state. Select any collection of completed lifetimes. A <b>hole</b> is a call outside the selected endpoints. Only the endpoints count, even if many other lifetimes are live at that call.</p>
+        <p>Fix a path length <i>k</i> ≥ 1, a time margin <i>L</i> ≥ 1 and distance thresholds <i>R</i>, <i>D</i> ≥ 0, all integers. The two thresholds can differ. There is a positive constant <i>C</i> depending only on these four choices.</p>
+        <p>If holes account for a vanishing fraction as recordings grow, the combined number of disjoint paths and pairs must grow at least linearly. The proof establishes that such a <i>C</i> exists without giving its numerical value.</p>
+      </div>
+      <div class="math">
+        <h3>For every recording</h3>
+        <div class="formula">T ≤ C (e + m + n)</div>
+        <p><b>e</b> counts the holes.</p>
+        <p><b>m</b> is the largest number of paths of <i>k</i> arrows that can be chosen without reusing a lifetime. Each path uses <i>k</i> + 1 lifetimes.</p>
+        <p><b>n</b> is the largest number of aligned nested pairs that can be chosen without reusing a lifetime.</p>
+        <p class="rule">The two maxima are independent. With our original settings and <i>k</i> = 2, <b>m = n = 1</b>. Both use A. The four chosen lifetimes cover eight calls, leaving <b>e = 56</b>.</p>
+      </div>
+    </section>
+  </div>
+  <section class="wrap section duo" id="proof" aria-labelledby="proof-title">
+    <div>
+      <p class="kicker">03 / The contradiction</p>
+      <h2 id="proof-title">Two turns must disagree.</h2>
+      <p>Suppose all three counts could be tiny relative to the recording. Remove the lifetimes used by maximal collections of paths and pairs. Most calls remain paired, yet the survivors cannot form either pattern.</p>
+      <p>Choose a random call in each of these increasingly long recordings. A limiting model keeps the order of calls, each call’s partner, and the actual turns. Each fixed neighborhood of the chosen call is free of holes with probability one in the limit.</p>
+    </div>
+    <div>
+      <h3>At the edge of the visited sites</h3>
+      <p>Using recurrence and the missing patterns, the proof traps the visited sites in a suitable quadrant below a height bound. At an extreme site the available neighbors and the incoming axis force both visits to turn the same way.</p>
+      <p>But a matched pair must turn <b>right on white</b> at its first visit and <b>left on black</b> at its second. That rules out the proposed limit.</p>
+      <p><b>One collection also works.</b> Combine paths and pairs, never reuse a lifetime, and stop when nothing more fits. If you selected <i>s</i> objects, then <b>T ≤ C′ (e + s)</b> for a possibly different constant <i>C′</i>.</p>
+      <p><a href="../paint-grids/">What if a nest must contain more than two lifetimes? →</a></p>
+    </div>
+  </section>
+  <section class="section lean" aria-labelledby="sources"><div class="wrap lean-layout">
+    <div>
+      <h2 id="sources">Check the proof.</h2>
+      <p>Lean proves the bound for every length, including zero. The audit lists only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> for the main results.</p>
+      <pre class="audit"><code><span>cd</span> positive_speed
+<span>lake build</span> Langton Langton.B91Max
+<span>lake env lean</span> --trust=0 B91Audit.lean</code></pre>
+      <p>The <a href="pairs.js">interactive example</a> computes the first 64 calls independently in JavaScript. The theorem applies to arbitrary starting boards.</p>
+    </div>
+    <ul class="proof-downloads">
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/B91.md"><strong>Proof guide</strong><span>The argument and the build instructions</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B91Max.lean"><strong>The two counting rules</strong><span>Independent maxima and maximal mixed collections</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B91Matched.lean"><strong>The limiting model</strong><span>Chronology and actual matched calls</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B91Quadrant.lean"><strong>The quadrant argument</strong><span>Why the two forced turns contradict each other</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/B91Audit.txt"><strong>Verification report</strong><span>Lean statements and axiom dependencies</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a href="../#paint">All paint results</a><a href="../paint-lifetimes/">Paint lifetimes</a><a href="../paint-grids/">Deeper nests and renewal grids →</a></div></footer>
+</body>
+</html>

@@ -1,11 +1,16 @@
 # Langton’s ant in Lean
 
-**[Explore all 13 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Board proof guide](positive_speed/GROWTH.md)**
+**[Explore all 18 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Four-rank proof guide](positive_speed/K4.md) · [Board proof guide](positive_speed/GROWTH.md)**
 
 This repository began with two black cells. It now holds the Lean projects, proof certificates and interactive examples for the full collection. Each project retains its own toolchain. The two-cell proof and paper follow the index below.
 
 | Illustrated guide | Result | Proof |
 |---|---|---|
+| [Five lifetimes, four arrows](https://imfinn.github.io/langton-ant/four-ranks/) | With a fixed cap on each line, holes and disjoint four-arrow paths suffice. Without the cap, add aligned nests. | [Source](positive_speed/Langton/K4.lean) |
+| [How long does paint last?](https://imfinn.github.io/langton-ant/paint-lifetimes/) | An effective bound turns enough low-paint observations into a path of completed lifetimes. | [Source](positive_speed/Langton/F63Observable.lean) |
+| [Crossings and nested pairs](https://imfinn.github.io/langton-ant/paint-pairs/) | Holes, paths and aligned nested pairs give a linear bound for every recording. | [Source](positive_speed/Langton/B91Max.lean) |
+| [Deeper nests and renewal grids](https://imfinn.github.io/langton-ant/paint-grids/) | At any fixed depth the alternative allows aligned nests or renewal grids. | [Source](positive_speed/Langton/B92.lean) |
+| [Thirty moves on two rows](https://imfinn.github.io/langton-ant/two-rows/) | An explicit inequality bounds visits using width, entries and disjoint crossing paths. | [Source](positive_speed/Langton/F63C72.lean) |
 | [Five rows and the limit ½](https://imfinn.github.io/langton-ant/five-row-quadratic/) | The maximum first-exit time is N²/2 + Θ(N). | [Source](positive_speed/Langton/FiveConstant.lean) |
 | [Seven-row strips and the 5/16 lower bound](https://imfinn.github.io/langton-ant/square-stacks/) | For every N ≥ 26, some start lasts at least 5(N − 8)³/16 moves. The family’s normalized time tends to 5/16. | [Source](positive_speed/Langton/PackedLimit.lean) |
 | [First exit from a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit has a cubic lower bound and an exponential upper bound with base (3 + √17)/4. | [Source](positive_speed/Langton/SquareCritical.lean) |
@@ -24,6 +29,8 @@ This repository began with two black cells. It now holds the Lean projects, proo
 
 | What to check | Instructions |
 |---|---|
+| Paint lifetimes and two-row traffic | [Observation and traffic theorems](positive_speed/F63.md) · [Audit](positive_speed/F63Audit.txt) · Run `cd positive_speed && ./check-paint.sh` for the whole suite |
+| Pairs, renewal grids and the four-rank theorem | [Pairs](positive_speed/B91.md) · [Grids](positive_speed/B92.md) · [Four ranks](positive_speed/K4.md) · [Kernel replay](positive_speed/K4Replay.txt) |
 | Reflected strips, diagonal visits and crossing counts | [Proof guide](positive_speed/PACKED.md) · [Audit](positive_speed/PackedAudit.txt) · Run `cd positive_speed && ./check-packed.sh` |
 | Neighboring columns and the equal-color counterexample | [Columns](positive_speed/PAIRS.md) · [Pairs of reads](positive_speed/TWINS.md) · Run `cd positive_speed && ./check-pairs.sh && ./check-twins.sh` |
 | Exact five-row limit and square upper bounds | [Proof and certificate guide](positive_speed/GROWTH.md) · [Axiom audit](positive_speed/GrowthAudit.txt) · Run `cd positive_speed && ./check-growth.sh` |
@@ -33,7 +40,7 @@ This repository began with two black cells. It now holds the Lean projects, proo
 | Original five-row delay | [Five-row project](five_row/README.md) |
 | Two black cells | [Exact highway identification](exact_two_black/README.md) · [Reproduce the original recurrence](REPRODUCIBILITY.md) |
 
-The new board, strip and velocity audits use only Lean’s standard axioms. The two-cell and three-cell constructions use additional native computation. Consult each project’s audit for the exact dependencies.
+The paint, board, strip and velocity audits use only Lean’s standard axioms. The two-cell and three-cell constructions use additional native computation. Consult each project’s audit for the exact dependencies.
 
 ---
 

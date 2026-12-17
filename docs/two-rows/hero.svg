@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="536" viewBox="0 0 610 536" role="img" aria-labelledby="title desc">
+<title id="title">Thirty moves in three sweeps</title><desc id="desc">The six-column board before moves one, eleven and twenty-one. Each ten-move path starts at a circle. The final arrow exits north from the last column.</desc>
+<defs><g id="plate"><rect x="-3" y="-3" width="390" height="134" rx="9" fill="#343b5b"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="65.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="129.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="193.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="257.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="321.5" y="1.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="1.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="65.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="129.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="193.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="257.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+<rect x="321.5" y="65.5" width="61" height="61" rx="5" fill="#d5d7eb"/>
+</g></defs><rect width="610" height="536" fill="#14192e"/>
+<g transform="translate(174 20)"><use href="#plate"/>
+<rect x="1" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="65" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="129" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="193" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="257" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<g text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="600"><text x="-87" y="40" font-size="14" letter-spacing="2" fill="#a6accf">MOVES</text><text x="-87" y="74" font-size="26" fill="#dcf98c">01–10</text></g>
+<path d="M-119 97 H-55 l-11 -9 M-55 97 l-11 9" stroke="#dcf98c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M32 32L96 32L96 96L160 96L160 32L224 32L224 96L288 96L288 32L352 32L352 96" stroke="#14192e" stroke-width="15" fill="none"/><path d="M32 32L96 32L96 96L160 96L160 32L224 32L224 96L288 96L288 32L352 32L352 96" stroke="#dcf98c" stroke-width="8" fill="none"/>
+<circle cx="32" cy="32" r="11" fill="#14192e" stroke="#dcf98c" stroke-width="5"/>
+<path d="M0 -13 L12 10 L0 6 L-12 10Z" transform="translate(352 96) rotate(180)" fill="#dcf98c" stroke="#14192e" stroke-width="4"/></g></g>
+<g transform="translate(174 201)"><use href="#plate"/>
+<rect x="65" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="129" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="193" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="257" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="321" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<g text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="600"><text x="-87" y="40" font-size="14" letter-spacing="2" fill="#a6accf">MOVES</text><text x="-87" y="74" font-size="26" fill="#c1a4ff">11–20</text></g>
+<path d="M-55 97 H-119 l11 -9 M-119 97 l11 9" stroke="#c1a4ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M352 96L288 96L288 32L224 32L224 96L160 96L160 32L96 32L96 96L32 96L32 32" stroke="#14192e" stroke-width="15" fill="none"/><path d="M352 96L288 96L288 32L224 32L224 96L160 96L160 32L96 32L96 96L32 96L32 32" stroke="#c1a4ff" stroke-width="8" fill="none"/>
+<circle cx="352" cy="96" r="11" fill="#14192e" stroke="#c1a4ff" stroke-width="5"/>
+<path d="M0 -13 L12 10 L0 6 L-12 10Z" transform="translate(32 32) rotate(0)" fill="#c1a4ff" stroke="#14192e" stroke-width="4"/></g></g>
+<g transform="translate(174 382)"><use href="#plate"/>
+<rect x="321" y="1" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="321" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="257" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="193" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="129" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="65" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<rect x="1" y="65" width="62" height="62" rx="5" fill="#101323"/>
+<g text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="600"><text x="-87" y="40" font-size="14" letter-spacing="2" fill="#a6accf">MOVES</text><text x="-87" y="74" font-size="26" fill="#83e6df">21–30</text></g>
+<path d="M-119 97 H-55 l-11 -9 M-55 97 l-11 9" stroke="#83e6df" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M32 32L96 32L96 96L160 96L160 32L224 32L224 96L288 96L288 32L352 32L352 -32" stroke="#14192e" stroke-width="15" fill="none"/><path d="M32 32L96 32L96 96L160 96L160 32L224 32L224 96L288 96L288 32L352 32L352 -32" stroke="#83e6df" stroke-width="8" fill="none"/>
+<circle cx="32" cy="32" r="11" fill="#14192e" stroke="#83e6df" stroke-width="5"/>
+<path d="M0 -13 L12 10 L0 6 L-12 10Z" transform="translate(352 -32) rotate(0)" fill="#83e6df" stroke="#14192e" stroke-width="4"/></g></g>
+</svg>

@@ -1,0 +1,401 @@
+def Langton.F63.Genuine : Langton.State → ℕ → V → Prop :=
+fun c T I =>
+  ∃ w r,
+    I.w = w + 1 ∧
+      I.r = r + 1 ∧
+        w < r ∧
+          r < T ∧
+            (Langton.run c w).pos = I.site ∧
+              Langton.read c w = false ∧
+                (Langton.run c r).pos = I.site ∧
+                  Langton.read c r = true ∧ ∀ (t : ℕ), w < t → t < r → (Langton.run c t).pos ≠ I.site
+structure Langton.F63.Valid (c : Langton.State) (T : ℕ) (I : V) : Prop
+number of parameters: 3
+fields:
+  Langton.F63.Valid.order : I.w < I.r
+  Langton.F63.Valid.limit : I.r ≤ T + 1
+  Langton.F63.Valid.seen : 0 < I.w ∨ I.r ≤ T
+  Langton.F63.Valid.writer : ∀ (i : ℕ), I.w = i + 1 → (Langton.run c i).pos = I.site ∧ Langton.read c i = false
+  Langton.F63.Valid.eraser : ∀ (i : ℕ), I.r = i + 1 → i < T → (Langton.run c i).pos = I.site ∧ Langton.read c i = true
+  Langton.F63.Valid.unused : ∀ (t : ℕ), I.w ≤ t → t + 1 < I.r → (Langton.run c t).pos ≠ I.site
+  Langton.F63.Valid.painted : ∀ (t : ℕ), Live I t → (Langton.run c t).board I.site = true
+constructor:
+  Langton.F63.Valid.mk {c : Langton.State} {T : ℕ} {I : V} (order : I.w < I.r) (limit : I.r ≤ T + 1)
+    (seen : 0 < I.w ∨ I.r ≤ T)
+    (writer : ∀ (i : ℕ), I.w = i + 1 → (Langton.run c i).pos = I.site ∧ Langton.read c i = false)
+    (eraser : ∀ (i : ℕ), I.r = i + 1 → i < T → (Langton.run c i).pos = I.site ∧ Langton.read c i = true)
+    (unused : ∀ (t : ℕ), I.w ≤ t → t + 1 < I.r → (Langton.run c t).pos ≠ I.site)
+    (painted : ∀ (t : ℕ), Live I t → (Langton.run c t).board I.site = true) : Valid c T I
+def Langton.F63.Live : V → ℕ → Prop :=
+fun I t => I.w ≤ t ∧ t < I.r
+def Langton.F63.Arrow : ℕ → V → V → Prop :=
+fun R I J => I.w < J.w ∧ J.w < I.r ∧ I.r < J.r ∧ R < max (I.site.1 - J.site.1).natAbs (I.site.2 - J.site.2).natAbs
+def Langton.F63.Path : Finset V → ℕ → ℕ → (ℕ → V) → Prop :=
+fun S R k f => (∀ i ≤ k, f i ∈ S) ∧ ∀ i < k, Arrow R (f i) (f (i + 1))
+def Langton.F63.Packing : Finset V → ℕ → ℕ → Finset (Finset V) → Prop :=
+fun S R k P => (∀ U ∈ P, PathSet S R k U) ∧ ∀ U ∈ P, ∀ W ∈ P, U ≠ W → Disjoint U W
+def Langton.F63.CompletedPath : Langton.State → ℕ → ℕ → ℕ → (ℕ → V) → Prop :=
+fun c T R k f => (∀ i ≤ k, Genuine c T (f i)) ∧ ∀ i < k, Arrow R (f i) (f (i + 1))
+def Langton.F63.Low : Langton.State → ℕ → ℕ → Prop :=
+fun c K t => ∃ B, B.card ≤ K ∧ ∀ (p : Langton.Point), (Langton.run c t).board p = true → p ∈ B
+def Langton.F63.B91.Transfer : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun R k D L =>
+  ∀ (A : ℕ → B91.Recording R k D L),
+    B91.Sparse A →
+      ∃ X x μ,
+        ∃ (_ : MeasureTheory.IsProbabilityMeasure μ),
+          ∃ S G,
+            MeasureTheory.MeasurePreserving (⇑S) μ μ ∧
+              Roles.Shift G S ∧
+                (∀ (t : ℤ) (n : ℕ), MeasurableSet {x | (G x).Width t n}) ∧
+                  (∀ᵐ (x : X) ∂μ, (G x).Represented) ∧ ∀ᵐ (x : X) ∂μ, B91.Realizes A (G x)
+def Langton.F63.Traffic.Lag : ℕ → ℕ → Finset V → Finset (Finset V) → Prop :=
+fun R k S M =>
+  ∀ U ∈ M,
+    ∃ f,
+      Langton.F63.Path S R k f ∧
+        U = Finset.image f (Finset.range (k + 1)) ∧ ∀ i < k, (f (i + 1)).w + (2 * R + 1) ≤ (f i).r
+structure Langton.F63.Traffic.Control.Check (d : ℕ) : Prop
+number of parameters: 1
+fields:
+  Langton.F63.Traffic.Control.Check.ink : Langton.FiniteInk (Traffic.Control.seed d)
+  Langton.F63.Traffic.Control.Check.visits_all : ∀ (T : ℕ),
+      0 < T →
+        T ≤ 6 * d →
+          Traffic.visits (Traffic.Control.seed d) T 0 0 (d + 1) = Finset.range T ∧
+            Traffic.runCount (Traffic.visits (Traffic.Control.seed d) T 0 0 (d + 1)) T = 1
+  Langton.F63.Traffic.Control.Check.exit : (Langton.run (Traffic.Control.seed d) (6 * d)).pos = (↑d, 2) ∧
+      (Langton.run (Traffic.Control.seed d) (6 * d)).dir = Langton.Dir.north
+  Langton.F63.Traffic.Control.Check.short : ∀ (R : ℕ) (f : ℕ → V), ¬CompletedPath (Traffic.Control.seed d) (4 * d) R 1 f
+  Langton.F63.Traffic.Control.Check.long : ∀ (R : ℕ) (f : ℕ → V), ¬CompletedPath (Traffic.Control.seed d) (6 * d) R 2 f
+constructor:
+  Langton.F63.Traffic.Control.Check.mk {d : ℕ} (ink : Langton.FiniteInk (Traffic.Control.seed d))
+    (visits_all :
+      ∀ (T : ℕ),
+        0 < T →
+          T ≤ 6 * d →
+            Traffic.visits (Traffic.Control.seed d) T 0 0 (d + 1) = Finset.range T ∧
+              Traffic.runCount (Traffic.visits (Traffic.Control.seed d) T 0 0 (d + 1)) T = 1)
+    (exit :
+      (Langton.run (Traffic.Control.seed d) (6 * d)).pos = (↑d, 2) ∧
+        (Langton.run (Traffic.Control.seed d) (6 * d)).dir = Langton.Dir.north)
+    (short : ∀ (R : ℕ) (f : ℕ → V), ¬CompletedPath (Traffic.Control.seed d) (4 * d) R 1 f)
+    (long : ∀ (R : ℕ) (f : ℕ → V), ¬CompletedPath (Traffic.Control.seed d) (6 * d) R 2 f) : Traffic.Control.Check d
+Langton.F63.genuine_iff {c : Langton.State} {T : ℕ} {I : V} : Genuine c T I ↔ Valid c T I ∧ Full T I
+Langton.F63.censor {c : Langton.State} {S : Finset V} {R k T : ℕ} {f : ℕ → V} (h : Sound c T S)
+  (p : Langton.F63.Path S R (k + 2) f) : CompletedPath c T R k fun i => f (i + 1)
+Langton.F63.checkPath_iff (s : Langton.State) (T R k : ℕ) : checkPath s T R k = true ↔ ∃ f, CompletedPath s T R k f
+Langton.F63.race_at (s : Langton.State) (n R k : ℕ) (free : Free s n R k) : AtClock (raceClock R k) s n
+Langton.F63.effective_clock (R k : ℕ) : RankedClock (raceClock R k) R k
+Langton.F63.translation_or_chain (c : Langton.State) (hf : Langton.FiniteInk c) (R k : ℕ) :
+  Langton.EventuallyTranslating c ∨ ∃ T f, CompletedPath c T R k f
+Langton.F63.arbitrarily_late_chains (c : Langton.State) (hf : Langton.FiniteInk c)
+  (nt : ¬Langton.EventuallyTranslating c) (a R k : ℕ) : ∃ T f, CompletedPath (Langton.run c a) T R k f
+Langton.F63.effective_packing {c : Langton.State} {S : Finset V} {T R k K : ℕ} {M : Finset ℕ} (hk : 0 < k)
+  (h : Sound c T S) (marks : ∀ t ∈ M, t < T ∧ (active S t).card ≤ K) :
+  ∃ P,
+    Packing S R k P ∧
+      M.card ≤ effectiveC R k * ((holes S T).card + 1 + 2 * (k + 1) * P.card) * (2 * K + 1) ^ ((k + 1) / 2)
+Langton.F63.equation_one {c : Langton.State} {S : Finset V} {T k : ℕ} (hk : 0 < k) (s : Sound c T S) (R K : ℕ) :
+  (shallow S T K).card ≤
+    effectiveC R k * ((holes S T).card + 1 + 2 * (k + 1) * packingNumber S R k) * (2 * K + 1) ^ ((k + 1) / 2)
+Langton.F63.exact_depth {c : Langton.State} {S : Finset V} {T : ℕ} (h : Sound c T S) (all : ∀ t < T, Has S t) {t : ℕ}
+  (le : t ≤ T) : (active S t).card = (queriedBlack c T t).card
+Langton.F63.trimmed_packing {c : Langton.State} {S : Finset V} {T R k K D L : ℕ} {M : Finset ℕ} (hk : 0 < k)
+  (s : Sound c T S) (marks : ∀ t ∈ M, t < T ∧ (trimmed c T S t D L).card ≤ K) :
+  ∃ P,
+    Packing S R k P ∧
+      M.card ≤
+        effectiveC R k * ((holes S T).card + 1 + 2 * (k + 1) * P.card) *
+          (2 * (K + 2 * L + (2 * D + 1) ^ 2) + 1) ^ ((k + 1) / 2)
+Langton.F63.effective_observable (c : Langton.State) (a T K R k : ℕ) (M : Finset ℕ)
+  (marks : ∀ t ∈ M, t < T ∧ Low c K (a + t)) (many : effectiveC R (k + 2) * (2 * K + 1) ^ ((k + 1) / 2 + 1) < M.card) :
+  ∃ f, CompletedPath (Langton.run c a) T R k f
+Langton.F63.observable_test (c : Langton.State) (T K R k : ℕ)
+  (many : effectiveC R (k + 2) * (2 * K + 1) ^ ((k + 1) / 2 + 1) < (cheap c T K).card) : checkPath c T R k = true
+Langton.F63.successive_windows (c : Langton.State) (a T K R k n : ℕ) (M : Finset ℕ)
+  (marks : ∀ t ∈ M, t < T ∧ Low c K (a + t))
+  (many : n * (effectiveC R (k + 2) * (2 * K + 1) ^ ((k + 1) / 2 + 1) + 1) ≤ M.card) :
+  ∃ lo hi,
+    (∀ (i : Fin n),
+        lo i ∈ M ∧
+          hi i ∈ M ∧ lo i ≤ hi i ∧ hi i < T ∧ ∃ f, CompletedPath (Langton.run c (a + lo i)) (hi i + 1 - lo i) R k f) ∧
+      ∀ (i j : Fin n), i < j → hi i < lo j
+Langton.F63.line_occupancy {c : Langton.State} {T : ℕ} {S : Finset V} {R k D L h : ℕ} {rank : V → ℕ} (hs : Sound c T S)
+  (full : ∀ I ∈ S, Full T I) (hr : Ranked S R k rank) (hL : 0 < L) (none : ¬LineNest S h D L) (t : ℕ) (col : Bool)
+  (z : ℤ) : (lineAt S t col z).card ≤ L + k * (max R D + 1) * (L * (h - 1))
+Langton.F63.pack_lines {S : Finset V} {c : Langton.State} {T : ℕ} (hs : Sound c T S) (full : ∀ I ∈ S, Full T I)
+  (R k h D L : ℕ) (hk : 0 < k) (hh : 0 < h) (hL : 0 < L) :
+  ∃ P Q U ρ,
+    Packing S R k P ∧
+      NestPacking S h D L Q ∧
+        U ⊆ S ∧
+          Ranked U R k ρ ∧
+            ¬LineNest U h D L ∧
+              (holes U T).card ≤ (holes S T).card + 2 * (k + 1) * P.card + 2 * h * Q.card ∧
+                ∀ (t : ℕ) (col : Bool) (z : ℤ), (lineAt U t col z).card ≤ L + k * (max R D + 1) * (L * (h - 1))
+Langton.F63.few_lines {c : Langton.State} {S : Finset V} {T R k h D L : ℕ} {M : Finset ℕ} (hk : 0 < k) (hh : 0 < h)
+  (hl : 0 < L) (s : Sound c T S) (full : ∀ I ∈ S, Full T I) (W : ℕ)
+  (marks : ∀ t ∈ M, t < T ∧ ∃ col Z, Z.card ≤ W ∧ ∀ I ∈ active S t, axis col I.site ∈ Z) :
+  ∃ P Q, Packing S R k P ∧ NestPacking S h D L Q ∧ M.card ≤ lineC R k h D L W * ((holes S T).card + 1 + P.card + Q.card)
+Langton.F63.bounded_axis {c : Langton.State} {S : Finset V} {T R k h D L : ℕ} (hk : 0 < k) (hh : 0 < h) (hl : 0 < L)
+  (s : Sound c T S) (full : ∀ I ∈ S, Full T I) (col : Bool) (Z : Finset ℤ)
+  (inside : ∀ i < T, axis col (Langton.run c i).pos ∈ Z) :
+  ∃ P Q, Packing S R k P ∧ NestPacking S h D L Q ∧ T ≤ lineC R k h D L Z.card * ((holes S T).card + 1 + P.card + Q.card)
+Langton.F63.reduce_lines {R k h D L : ℕ} (hk : 0 < k) (hh : 0 < h) (hl : 0 < L) :
+  LineEstimate R k h D L ↔ Residual R k h D L
+Langton.F63.costly_fraction {T K N : ℕ} {S : Finset V} {col : Bool} (c : Langton.State) (ht : 0 < T) (hn : 0 < N)
+  (cap : ∀ t < T, ∀ (z : ℤ), (lineAt S t col z).card ≤ K) : ↑(costly c T S col N).card / ↑T ≤ ↑K / ↑N
+Langton.F63.B91.sequence_iff {R k D L : ℕ} : ¬Residual R k 2 D L ↔ ∃ A, B91.Sparse A
+Langton.F63.Roles.no_stationary_counterexample.{u_1, u_2} {X : Type u_1} {α : Type u_2} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {k D : ℕ} (G : X → Roles α k) (S : X ≃ᵐ X) [NeZero μ]
+  (pres : MeasureTheory.MeasurePreserving (⇑S) μ μ) (hs : Roles.Shift G S)
+  (tests : ∀ (t : ℤ) (n : ℕ), MeasurableSet {x | (G x).Width t n}) (rep : ∀ᵐ (x : X) ∂μ, (G x).Represented)
+  (near : ∀ᵐ (x : X) ∂μ, (G x).Near D) : False
+Langton.F63.Roles.unbounded_width.{u_1, u_2} {X : Type u_1} {α : Type u_2} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] {k : ℕ} (G : X → Roles α k) (S : X ≃ᵐ X)
+  (pres : MeasureTheory.MeasurePreserving (⇑S) μ μ) (hs : Roles.Shift G S)
+  (tests : ∀ (t : ℤ) (n : ℕ), MeasurableSet {x | (G x).Width t n}) : ∀ᵐ (x : X) ∂μ, ∀ (t : ℤ) (n : ℕ), ¬(G x).Width t n
+Langton.F63.B91.linear_of_transfer {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) (h : B91.Transfer R k D L) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (c : Langton.State) (T : ℕ) (S : Finset V),
+        T₀ ≤ T →
+          (∀ I ∈ S, Genuine c T I) →
+            ∃ P Q, Packing S R k P ∧ NestPacking S 2 D L Q ∧ T ≤ C * ((holes S T).card + P.card + Q.card)
+Langton.F63.Traffic.mem_pairs {c : Langton.State} {T W : ℕ} {x y : ℤ} {I : V} :
+  I ∈ Traffic.pairs c T x y W ↔ Genuine c T I ∧ Traffic.InRect x y W I.site
+Langton.F63.Traffic.two_rows (c : Langton.State) (T : ℕ) (x y : ℤ) (W R k : ℕ) :
+  let P := Traffic.visits c T x y W;
+  let S := Traffic.pairs c T x y W;
+  ∃ M,
+    Packing S R k M ∧
+      Traffic.Lag R k S M ∧
+        P.card ≤ 2 * (k + 1) * W + 4 * (k + 1) * M.card + Traffic.cost k (2 * (R + 1)) * Traffic.runCount P T
+Langton.F63.Traffic.traffic_max (c : Langton.State) (T : ℕ) (x y : ℤ) (W R k : ℕ) :
+  let P := Traffic.visits c T x y W;
+  let m := packingNumber (Traffic.pairs c T x y W) R k;
+  P.card ≤ 2 * (k + 1) * W + 4 * (k + 1) * m + ((20 * k + 32) * (2 * (R + 1)) - 6) * Traffic.runCount P T
+Langton.F63.Traffic.omit_dates (c : Langton.State) (T : ℕ) (x y : ℤ) (W R k : ℕ) (O : Finset ℕ) (A : Finset V)
+  (retain : ∀ (I : V), Genuine c T I → Traffic.InRect x y W I.site → (∀ t ∈ O, ¬EndAt I t) → I ∈ A) :
+  let P := Traffic.visits c T x y W;
+  ∃ N,
+    Packing A R k N ∧
+      Traffic.Lag R k A N ∧
+        P.card ≤
+          2 * (k + 1) * W + 4 * (k + 1) * (N.card + (O ∩ P).card) + Traffic.cost k (2 * (R + 1)) * Traffic.runCount P T
+Langton.F63.Traffic.exterior_traffic {c : Langton.State} {T W : ℕ} {x : ℤ}
+  (span : ∀ t < T, x ≤ (Langton.run c t).pos.1 ∧ (Langton.run c t).pos.1 < x + ↑W) (y : ℤ) (R k : ℕ) :
+  let S := Traffic.pairs c T x y W;
+  ∃ M,
+    Packing S R k M ∧
+      Traffic.Lag R k S M ∧
+        (Traffic.visits c T x y W).card ≤
+          2 * (k + 1) * W + 4 * (k + 1) * M.card +
+            Traffic.cost k (2 * (R + 1)) * (1 + (Traffic.exterior c T y).card / 2)
+Langton.F63.Traffic.floor_pressure {W q I v k m n : ℕ} (hn : 2 ≤ n) (vis : q ≤ 3 * I + v)
+  (bound : 4 * I * W + v ≤ 2 * (k + 1) * W + 4 * (k + 1) * m + Traffic.cost k n * q) :
+  4 * I * W ≤ (Traffic.cost k n - 1) * v + 4 * (k + 1) * m + 2 * (k + 1) * W + 3 * Traffic.cost k n * I ∧
+    (k + 1 ≤ I → 3 * Traffic.cost k n ≤ W → I * W ≤ (Traffic.cost k n - 1) * v + 4 * (k + 1) * m)
+Langton.F63.Traffic.Control.width_four : Traffic.Control.Check 3
+Langton.F63.Traffic.Control.width_six : Traffic.Control.Check 5
+'Langton.F63.effectiveC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.raceClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.estimate_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.inherits_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.linear_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.sequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.bound_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.bound_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.max_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.min_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.no_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Calls.no_global_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Clock.ranked' depends on axioms: [propext, Quot.sound]
+'Langton.F63.ColumnTrace.external_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.backward' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Roles.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.closed' does not depend on any axioms
+'Langton.F63.Roles.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.exclude_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.forward' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Roles.no_bilateral_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.no_stationary_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.open_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.represented_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Roles.unbounded_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Clean.tileLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Clean.versionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Clean.versions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Control.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Control.width_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Control.width_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Cut.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Cut.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Cut.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Cut.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Cut.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Pieces.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Traversals.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Traversals.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.transmit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.Visit.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.WholeAt.tile' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Traffic.all_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.boundary' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Traffic.clip' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Traffic.count_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.discard_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.exterior_traffic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.floor_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.list_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.omit_dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.opposite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.phase_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.tile_of_range' depends on axioms: [propext, Quot.sound]
+'Langton.F63.Traffic.traffic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.traffic_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.twice_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.visit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.Traffic.visit_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.actual_return' depends on axioms: [propext, Quot.sound]
+'Langton.F63.arbitrarily_late_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.atCall' depends on axioms: [propext]
+'Langton.F63.axis_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.bounded_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.censor' depends on axioms: [propext, Quot.sound]
+'Langton.F63.changes_in_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.checkPath_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.checkSeal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.checkSeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.checkSeal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.clipped_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.clock_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.costly_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.costly_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.costly_of_no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.detected' depends on axioms: [propext, Quot.sound]
+'Langton.F63.effective_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.effective_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.effective_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.effective_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.enclosed_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.enclosed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.end_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.equation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.eventual_iff_seal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.exact_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.external_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.external_column_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.far_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.far_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.few_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.finite_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.finite_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.finite_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.finite_observable_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.finite_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.first_in' does not depend on any axioms
+'Langton.F63.founders_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.free_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.free_mono' does not depend on any axioms
+'Langton.F63.free_ranked' depends on axioms: [propext, Quot.sound]
+'Langton.F63.free_reverse' depends on axioms: [propext, Quot.sound]
+'Langton.F63.full_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.genuine' depends on axioms: [propext, Quot.sound]
+'Langton.F63.genuine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.height_add' depends on axioms: [propext]
+'Langton.F63.height_neg_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.holes_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.holes_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.ink_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.inverse_pos' depends on axioms: [propext, Quot.sound]
+'Langton.F63.inverse_run' depends on axioms: [propext, Quot.sound]
+'Langton.F63.inverse_run_pos' depends on axioms: [propext, Quot.sound]
+'Langton.F63.inverse_step' depends on axioms: [propext, Quot.sound]
+'Langton.F63.last_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.late_mask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.late_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.ledger_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.line_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.line_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.line_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.live_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.margin_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.mem_lineAt' depends on axioms: [propext, Quot.sound]
+'Langton.F63.mem_packings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.next_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.observable_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.observed_to_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.pack_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.pack_nests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.pack_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.packing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.pairTest_iff' depends on axioms: [propext]
+'Langton.F63.pair_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.path_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.path_strict' depends on axioms: [propext, Quot.sound]
+'Langton.F63.peel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.peel_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.peel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.peel_with_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.previous_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.previous_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.price' depends on axioms: [propext, Quot.sound]
+'Langton.F63.queried_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.race_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.ranked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.ranked_no_path' depends on axioms: [propext, Quot.sound]
+'Langton.F63.ranked_of_no_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.recurrent_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.recurrent_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.recurrent_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.recurrent_reroots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.reduce_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.reroot_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.restart_founders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.return_bound_of_seal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.reverse_call' depends on axioms: [propext, Quot.sound]
+'Langton.F63.reverse_clock' depends on axioms: [propext, Quot.sound]
+'Langton.F63.same_mask_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.short_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.short_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.site_paint_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.straddling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.successive_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.sup_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.sup_symm' depends on axioms: [propext, Quot.sound]
+'Langton.F63.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.threshold' depends on axioms: [propext]
+'Langton.F63.translates_of_late_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.translates_of_many_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.translates_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.translation_or_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.trimmed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.trimmed_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.unchanged' depends on axioms: [propext, Quot.sound]
+'Langton.LinePaint.across_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.LinePaint.displacement_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.LinePaint.line_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.LinePaint.two_column_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.LinePaint.two_paint_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.LinePaint.two_row_changes' depends on axioms: [propext, Classical.choice, Quot.sound]

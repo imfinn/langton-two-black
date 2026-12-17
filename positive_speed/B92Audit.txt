@@ -1,0 +1,107 @@
+Langton.F63.B92.stationary_graph {R k D L : ℕ} (A : ℕ → Recording R k D L) (sp : Sparse A) :
+  ∃ μ φ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      StrictMono φ ∧
+        (∀ (w : Word), MeasureTheory.MeasurePreserving (⇑(shift w)) μ μ) ∧
+          (∀ (U : Set Film), IsClopen U → Filter.Tendsto (fun i => freq (A (φ i)).root U) Filter.atTop (nhds (μ U))) ∧
+            ∀ᵐ (x : Film) ∂μ,
+              ∃ h,
+                Filter.Tendsto (fun i => (A (h.n i)).T) Filter.atTop Filter.atTop ∧
+                  (∀ (a b : ↑h.Role), (Set.Icc a b).Finite) ∧ h.Priority ∧ Escapes x ∧ Recurs x
+Langton.F63.B92.Replay.source_period {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x) (w : Word)
+  (src : ∀ (v : Word), h.role v = h.role w → h.role v ≤ h.role (v * B91.star)) :
+  ∃ p, 0 < p ∧ p ≤ Q R k ∧ ∀ (z : ℤ), Replay.signed x (w * tick ^ (z + ↑p)) = Replay.signed x (w * tick ^ z)
+Langton.F63.B92.Replay.motion {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x) (esc : Escapes x)
+  (w : Word) (s : h.Source (h.role w)) : ∃ U, U.P ≤ Q R k ∧ Replay.CopyAt x U w
+Langton.F63.B92.Motion.realized (U : Motion) (z : ℤ) :
+  ∃ c,
+    FiniteInk c ∧
+      c.pos = 0 ∧
+        TranslatesFrom c U.P U.drift ∧
+          ∀ (n : ℕ), (run c n).pos = U.path (z + ↑n) - U.path z ∧ ((run c n).dir, Langton.read c n) = U.letter (z + ↑n)
+Langton.F63.B92.Layout.primitive_phase {m d : ℕ} {U : Motion} {o B : Fin m → Point} {q : B92.Slots m}
+  (g : Layout m d U o B q) (j l : Fin m) (c : Bool) (i a : Fin m) : q j c i ≡ q l c a [ZMOD ↑U.primitive]
+Langton.F63.B92.Replay.repeat_sites {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x)
+  [LocallyFiniteOrder ↑h.Role] (recurs : Returns x) (w : Word) (S : Finset Word) (N : ℕ) :
+  (∃ i, N ≤ i ∧ h.Copies w (w * tick ^ i) S) ∧ ∃ i, N ≤ i ∧ h.Copies w (w * (tick ^ i)⁻¹) S
+Langton.F63.B92.Replay.cofinal {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x)
+  [LocallyFiniteOrder ↑h.Role] (p : h.Priority) {b : ℤ} (hb : b ≠ 0) (finiteQ : h.FiniteQ b) (esc : Escapes x)
+  (fair : Fair x) (t : ↑h.Role) : ∃ s, t < s ∧ h.Source s
+Langton.F63.B92.Replay.transfer_grid {R k D L m M d l Q : ℕ} {A : ℕ → Recording R k D L} {x : Film} {U : Motion}
+  {O s : Fin m → Word} {q : B92.Slots m} (h : Replay A x) (f : h.Frame M U O s q) (mr : R ≤ M) (md : d ≤ M) (ml : l ≤ M)
+  (small : U.P ≤ Q) : ∀ᶠ (n : ℕ) in Filter.atTop, PatternB (A (h.n n)).c (A (h.n n)).T m d l Q (A (h.n n)).S
+Langton.F63.B92.Grid.support_card {m d l T : ℕ} {c : State} {S : Finset V} {U : Motion} {O : Fin m → V} {Vt : Teeth m}
+  {B : Fin m → Point} {q : B92.Slots m} {u : Fin m → ℤ} (g : Grid c T m d l S U O Vt B q u) (hl : 0 < l) :
+  (gridSupport O Vt).card = m + 2 * m * m
+Langton.F63.B92.Pattern.spacing {m d l Q T : ℕ} {c : State} {S : Finset V} {i j : ℕ} (p : Pattern c T m d l Q S)
+  (a : Has S i) (b : Has S j) (lt : i < j) : i + l ≤ j
+Langton.F63.B92.Grid.palindrome {m d l T : ℕ} {c : State} {S : Finset V} {U : Motion} {O : Fin m → V} {Vt : Teeth m}
+  {B : Fin m → Point} {q : B92.Slots m} {u : Fin m → ℤ} (g : Grid c T m d l S U O Vt B q u) (j : Fin m) (b : Bool) :
+  let f := Fin.append (fun i => O i.rev) (Vt j b);
+  Chain S d l f ∧ ∀ (i : Fin m), axis b (f (Fin.castAdd m i.rev)).site = axis b (f (Fin.natAdd m i)).site
+Langton.F63.B92.palette (R k : ℕ) : {U | U.P ≤ Q R k}.Finite
+Langton.F63.B92.grids {R k D L m : ℕ} (A : ℕ → Recording R k D L) (sp : Sparse A) (hm : 0 < m) (d l : ℕ) :
+  ∃ n,
+    Filter.Tendsto (fun i => (A (n i)).T) Filter.atTop Filter.atTop ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop, PatternB (A (n i)).c (A (n i)).T m d l (Q R k) (A (n i)).S
+Langton.F63.B92.clear {m : ℕ} (R k d l : ℕ) (hm : 0 < m) : Clear R k m d l (Q R k)
+Langton.F63.B92.linear_all {R k m d l : ℕ} (hk : 0 < k) (hm : 2 ≤ m) (hl : 0 < l) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) → T ≤ C * ((holes S T).card + packingNumber S R k + patternNumber c T S m d l (Q R k))
+Langton.F63.B92.linear_chains {R k m d l : ℕ} (hk : 0 < k) (hm : 2 ≤ m) (hl : 0 < l) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) → T ≤ C * ((holes S T).card + packingNumber S R k + chainNumber S m d l)
+'Langton.F63.B92.stationary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.source_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Motion.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Layout.primitive_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.repeat_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.transfer_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Grid.support_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Pattern.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Grid.palindrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.linear_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.linear_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.no_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.touches_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.common_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.outer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.ae_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.ae_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.separated_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.source_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.source_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.finite_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Motion.primitive_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Motion.primitive_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.terminal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.terminal_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.Blocks.free_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.Blocks.repeat_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.Blocks.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.Blocks.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.pack_recording' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Clear.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Clear.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.pattern_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.pattern_le_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.PatternPacking.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.chain_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Grid.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Clear.linear_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Clear.linear_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.linear_all' depends on axioms: [propext, Classical.choice, Quot.sound]

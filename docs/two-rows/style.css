@@ -1,0 +1,74 @@
+.hero h1 { font-size:clamp(3rem,5.9vw,5.65rem); line-height:.98; letter-spacing:-.046em; }
+.hero-legend { line-height:1.45; }
+h2 { letter-spacing:-.045em; text-wrap:balance; }
+.duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(2rem,6vw,5.2rem); }
+.duo h2, .proof h2 { font-size:clamp(2.55rem,4.2vw,4.1rem); line-height:1.02; }
+.duo h3 { font-size:clamp(1.6rem,2.4vw,2rem); }
+.copy p, .math p { margin-top:1.08em; font-size:1.05rem; color:var(--muted); }
+.copy b { color:var(--ink); }
+.copy a { color:var(--purple-dark); text-underline-offset:.18em; font-weight:600; }
+.copy .kicker { margin:0 0 1.1rem; font:600 .86rem/1.5 var(--code); color:var(--purple-dark); }
+.panel { padding:clamp(1rem,2vw,1.5rem); color:white; background:#14192e; border:1px solid #383d5b; border-radius:1rem; font-variant-numeric:tabular-nums; box-shadow:0 1rem 3rem #24204a13; }
+.panel svg { display:block; width:100%; height:auto; }
+.panel :focus-visible { outline-color:var(--lime); }
+.switch, .actions { display:flex; gap:.45rem; }
+button { cursor:pointer; flex:1; min-height:2.75rem; padding:.45rem .6rem; font-size:.91rem; font-weight:650; border:1px solid #565c7a; border-radius:.55rem; background:#262c48; color:white; }
+button:enabled:hover { border-color:var(--lime); }
+button:disabled { opacity:.52; cursor:default; }
+#play, button[aria-pressed=true] { color:#17182d; background:var(--lime); border-color:transparent; }
+#play:hover, button[aria-pressed=true]:hover { background:#f1ffcf; }
+.key, label, .metrics { display:flex; align-items:center; gap:.5rem; justify-content:space-between; }
+.key { color:#c9cce0; font-size:.86rem; flex-wrap:wrap; }
+.key span:first-child { display:flex; align-items:center; gap:.5rem; }
+.key span:first-child::before { content:""; width:1.6rem; height:.2rem; background:#ff9468; border-radius:.2rem; }
+.metrics { margin-top:.85rem; border-block:1px solid #3c435e; padding:.8rem 0; font-size:.89rem; line-height:1.45; color:var(--night-muted); align-items:stretch; }
+.metrics span { flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+.metrics b { font:730 1.9rem/1.2 var(--display); color:white; }
+.chart .metrics { margin:0 0 .9rem; padding-top:0; border-top:0; }
+.chart figcaption { font-size:.9rem; color:var(--night-muted); line-height:1.45; margin-top:.85rem; }
+#summary { font-size:.9rem; line-height:1.4; color:var(--night-muted); }
+label { margin-top:1rem; font-weight:650; font-size:.97rem; }
+input[type="range"] { width:100%; min-height:2rem; margin:.2rem 0 .55rem; display:block; accent-color:var(--lime); cursor:pointer; }
+output { font:600 .98rem var(--code); color:var(--lime); }
+.math { padding:clamp(1.2rem,3vw,2.9rem); background:var(--lavender); border-radius:1.1rem; }
+.formula { font:720 clamp(1.1rem,1.83vw,1.64rem)/1.45 var(--display); color:var(--purple-dark); margin-top:.85rem; }
+.formula span { margin-left:1.85em; }
+.proof { padding-block:clamp(3.5rem,6.4vw,6.25rem); border-top:1px solid var(--line); }
+.lean-layout > * { min-width:0; }
+.lean code { overflow-wrap:anywhere; }
+@media (prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --ink:#f5f4ff; --muted:#c0c3d8; --paper:#1d223b; --lavender:#252945; --line:#424963; --purple-dark:#d0c3ff; }
+  :focus-visible { outline-color:var(--lime); }
+}
+@media (max-width:62rem) {
+  .duo { gap:2.1rem; }
+  .metrics { font-size:.8rem; }
+  .key { font-size:.79rem; }
+  .hero-legend { font-size:.8rem; }
+}
+@media (max-width:51rem) {
+  .navigation { grid-template-columns:1fr auto; }
+  .nav-links { display:none; }
+  .hero, .duo, .lean-layout { grid-template-columns:minmax(0,1fr); }
+  .hero h1 { font-size:clamp(2.8rem,10.95vw,5.1rem); }
+  .hero-figure, .panel { width:min(100%,32rem); justify-self:center; }
+  .section { padding-block:3.5rem; }
+  .chart { padding:1rem; }
+}
+@media (max-width:28rem) {
+  .brand, .repository-link { margin-top:0; }
+  .hero h1 { font-size:11.9vw; }
+  .duo h2, .proof h2 { font-size:2.35rem; }
+  .actions { gap:.3rem; }
+  button { padding:.4rem .24rem; font-size:.83rem; }
+  .key { font-size:.75rem; }
+  .copy p, .math p { font-size:1rem; }
+  .math { padding:1.15rem; }
+  .formula { font-size:clamp(.96rem,4.5vw,1.18rem); }
+  .hero-legend { font-size:.8rem; }
+}
+@media (max-width:22rem) {
+  .brand { font-size:1.07rem; }
+  .actions { flex-wrap:wrap; }
+  .actions button { flex-basis:29%; }
+}

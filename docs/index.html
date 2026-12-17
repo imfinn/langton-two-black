@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111523">
   <title>Langton’s ant | Illustrated proofs in Lean</title>
-  <meta name="description" content="Explore thirteen illustrated guides to Langton’s ant. Replay exact examples, read each theorem and inspect the Lean proofs.">
+  <meta name="description" content="Explore eighteen illustrated guides to Langton’s ant. Replay exact examples, read each theorem and inspect the Lean proofs.">
   <link rel="canonical" href="https://imfinn.github.io/langton-ant/">
   <meta property="og:title" content="Langton’s ant | Illustrated proofs in Lean">
   <meta property="og:image" content="https://imfinn.github.io/langton-ant/shortest-highway/assets/three-periods.png">
@@ -18,23 +18,43 @@
 <header class="site-header">
   <nav class="wrap navigation" aria-label="Main">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
-    <div class="nav-links"><a href="#boards">Boards</a><a href="#highways">Highways</a><a href="#motion">Speed</a><a href="#traces">Tracks</a></div>
+    <div class="nav-links"><a href="#paint">Paint</a><a href="#boards">Boards</a><a href="#highways">Highways</a><a href="#motion">Speed</a><a href="#traces">Tracks</a></div>
     <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub ↗</a>
   </nav>
 </header>
 <main id="main">
   <div class="opening"><section class="wrap hero">
     <div>
-      <p class="eyebrow">13 illustrated guides &nbsp; / &nbsp; Lean 4</p>
+      <p class="eyebrow">18 illustrated guides &nbsp; / &nbsp; Lean 4</p>
       <h1>Where does <strong>the ant go?</strong></h1>
       <p class="hero-description">Turn right on white and left on black. Flip the square and take one step. From this simple rule come long delays, diagonal highways and a question still open for finite seeds.</p>
-      <div class="hero-actions"><a class="button button-lime" href="#boards">Explore the results ↓</a><a class="text-link" href="#checking">Check the proofs</a></div>
+      <div class="hero-actions"><a class="button button-lime" href="#paint">Explore the results ↓</a><a class="text-link" href="#checking">Check the proofs</a></div>
     </div>
-    <a class="cover" href="shortest-highway/">
-      <img src="shortest-highway/assets/three-periods.png" alt="Three successive copies of the standard highway path.">
-      <span>Three periods of the shortest highway <b>→</b></span>
+    <a class="cover" href="four-ranks/">
+      <img src="four-ranks/sites.svg" alt="The ant’s first 195 moves on a blank grid and the five sites of a four-arrow path.">
+      <span>New · Five lifetimes, four arrows <b>→</b></span>
     </a>
   </section></div>
+  <section class="wrap shelf" id="paint" aria-labelledby="paint-title">
+    <h2 id="paint-title">What happens between visits?</h2>
+    <div class="cards">
+      <a class="guide" href="four-ranks/"><div class="plate"><img loading="lazy" src="four-ranks/hero.svg" alt=""></div>
+        <div class="details"><h3>Five lifetimes, four arrows <span aria-hidden="true">↗</span></h3><p>Follow five overlapping marks through 195 moves. At four arrows, the counting theorem can dispense with the renewal grid.</p></div>
+      </a>
+      <a class="guide" href="paint-lifetimes/"><div class="plate"><img loading="lazy" src="paint-lifetimes/hero.svg" alt=""></div>
+        <div class="details"><h3>How long does paint last? <span aria-hidden="true">↗</span></h3><p>Track two squares through 20 moves. See why enough dates with little black paint force a chain of overlapping lifetimes.</p></div>
+      </a>
+      <a class="guide" href="paint-pairs/"><div class="plate"><img loading="lazy" src="paint-pairs/hero.svg" alt=""></div>
+        <div class="details"><h3>Crossings and nested pairs <span aria-hidden="true">↗</span></h3><p>Compare two ways to pair four visits. The order of the erasures separates an arrow from a nest.</p></div>
+      </a>
+      <a class="guide" href="paint-grids/"><div class="plate"><img loading="lazy" src="paint-grids/hero.svg" alt=""></div>
+        <div class="details"><h3>Deeper nests and renewal grids <span aria-hidden="true">↗</span></h3><p>Change the depth of a nest. When sites need not line up, a grid of repeated walks can provide the missing structure.</p></div>
+      </a>
+      <a class="guide" href="two-rows/"><div class="plate"><img loading="lazy" src="two-rows/hero.svg" alt=""></div>
+        <div class="details"><h3>Thirty moves on two rows <span aria-hidden="true">↗</span></h3><p>Watch the ant weave through six columns. A count of entries and crossing paths bounds traffic in any two-row window.</p></div>
+      </a>
+    </div>
+  </section>
   <section class="wrap shelf" id="boards" aria-labelledby="boards-title">
     <h2 id="boards-title">How long can the ant stay inside?</h2>
     <div class="cards">
@@ -99,7 +119,7 @@
     <p>Does every finite black pattern eventually lead to the standard highway? The two-cell theorem answers one case. The speed theorem characterizes translation but leaves open whether every finite seed has positive upper escape speed.</p>
     <p>The board constructions use different seeds as the boards grow. The five-row layers give a long delay followed by a permanent highway. The seven-row strips give a longer first-exit delay. What happens after that exit remains open here.</p></div>
     <div><h2>Check the proofs.</h2>
-    <p>Each guide links to the Lean source and its trust assumptions. The new board, velocity, annulus and strip proofs use only standard Lean axioms. Some larger computations, including the two-cell and three-cell certificates, also rely on native evaluation.</p>
+    <p>Each guide links to the Lean source and its trust assumptions. The paint, board, velocity, annulus and strip proofs use only standard Lean axioms. Some larger computations, including the two-cell and three-cell certificates, also rely on native evaluation.</p>
     <div class="hero-actions"><a class="button button-lime" href="https://github.com/imfinn/langton-ant">Project index ↗</a><a class="text-link" href="https://github.com/imfinn/langton-two-black">Proof repository ↗</a></div></div>
   </div></section>
 </main>

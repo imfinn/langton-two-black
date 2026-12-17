@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111523">
+  <title>Deeper nests and renewal grids | Langton’s ant</title>
+  <meta name="description" content="Compare two ways to nest paint lifetimes. Explore the row and column structure of a renewal grid, then inspect the general counting theorem proved in Lean.">
+  <link rel="canonical" href="https://imfinn.github.io/langton-ant/paint-grids/">
+  <meta property="og:title" content="Langton’s ant · Deeper nests and renewal grids">
+  <link rel="icon" href="../shortest-highway/assets/grid-mark.png">
+  <link rel="stylesheet" href="../shortest-highway/style.css">
+  <link rel="stylesheet" href="../paint-pairs/style.css">
+  <script defer src="grids.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap navigation" aria-label="Main">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
+    <div class="nav-links"><a href="#compare">Compare</a><a href="#count">The bound</a><a href="#proof">The proof</a></div>
+    <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opening">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Paint lifetimes / B92 / Lean 4.19.0</p>
+        <h1><span>Deeper nests</span><span>and renewal</span><strong>grids.</strong></h1>
+        <p class="hero-description">Three black squares wait for the ant to come back. While they wait, the ant can paint and erase entire groups of squares in their rows and columns. At depth three, one such pattern uses <b>21 paint lifetimes</b>.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#compare">Change the depth ↓</a><a class="text-link" href="#count">Read the theorem</a></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-figure-header"><span>Renewal grid</span><span>Depth 3 · schematic</span></div>
+        <img src="hero.svg" width="640" height="418" alt="Three outer sites each have one partner in their column and one in their row. Three groups of six lifetimes sit inside three nested outer lifetimes.">
+        <figcaption class="hero-legend"><span><i class="outer"></i> Outer site</span><span><i></i> Same column</span><span><i class="row"></i> Same row</span></figcaption>
+      </figure>
+    </section>
+  </div>
+  <section class="wrap section duo" id="compare" aria-labelledby="compare-title">
+    <div>
+      <p class="kicker">01 / Two patterns</p>
+      <h2 id="compare-title">Look inside a lifetime.</h2>
+      <p>A <a href="../paint-lifetimes/">paint lifetime</a> starts when the ant turns a white square black and ends at the very next visit to that square. Imagine a chain of <i>h</i> lifetimes, each starting and ending inside the previous one.</p>
+      <p><b>A · Aligned nest.</b> The <i>h</i> squares all lie on one row or column. The last square painted is the first one erased. Depth two is the <a href="../paint-pairs/">nested pair</a> from the earlier theorem.</p>
+      <p><b>B · Renewal grid.</b> The outer chain follows a tilted direction across the board. Inside even its shortest lifetime there are <i>h</i> separate blocks. In each block, each outer square gets two partners, one in its column and one in its row.</p>
+      <p>Each partner has its own lifetime. All <b>2<i>h</i> writes</b> in a block precede all their erasures. The column lifetimes nest, and so do the row lifetimes. The two groups can cross each other.</p>
+    </div>
+    <figure class="panel" aria-label="Compare the number and arrangement of selected lifetimes">
+      <div class="choice" role="group" aria-label="Pattern">
+        <button id="aligned" aria-pressed="false">A · Aligned nest</button>
+        <button id="renewal" aria-pressed="true">B · Renewal grid</button>
+      </div>
+      <svg id="sketch" viewBox="0 0 480 346" role="img" aria-label="Schematic of a depth-three grid"></svg>
+      <label class="label" for="depth">Nesting depth <output id="level" for="depth">h = 3</output></label>
+      <input type="range" id="depth" min="2" max="5" step="1" value="3">
+      <figcaption>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="readout"><span>Lifetimes</span><b id="total">3 + 3 × 6 = 21</b></div>
+          <p id="detail">Each block contains three column partners and three row partners. The three outer lifetimes enclose all the blocks.</p>
+        </div>
+        <noscript>The controls require JavaScript.</noscript>
+        <p>This diagram shows which sites and intervals correspond. It omits the ant’s moves and the exact time gaps.</p>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="pale">
+    <section class="wrap section duo" id="count" aria-labelledby="count-title">
+      <div>
+        <p class="kicker">02 / The counting theorem</p>
+        <h2 id="count-title">Any fixed depth.</h2>
+        <p>Record <i>T</i> calls from any starting board and choose any set of complete lifetimes. Fix integers <i>k</i> ≥ 1, <i>h</i> ≥ 2, <i>R</i>, <i>D</i> ≥ 0 and <i>L</i> ≥ 1. The proof gives a positive constant <i>C</i> depending only on those five choices. Its numerical value is unknown.</p>
+        <p>In each chain the sites must be pairwise farther than <i>D</i> apart, and successive endpoints in time must be at least <i>L</i> calls apart. Distance is the larger of the horizontal and vertical gaps.</p>
+        <p>Both patterns contain a chain of depth <i>h</i>. So the estimate also holds if we replace the pattern count with the maximum count of disjoint chains, allowing their sites to lie anywhere.</p>
+      </div>
+      <div class="math">
+        <h3>For every recording</h3>
+        <div class="formula">T ≤ C (e + p + n)</div>
+        <p><b>e</b> counts calls outside the chosen endpoints.</p>
+        <p><b>p</b> counts a maximum collection of disjoint <a href="../paint-pairs/">paths of <i>k</i> arrows</a>. Each arrow requires interleaved endpoints <i>w &lt; w′ &lt; r &lt; r′</i> and site distance greater than <i>R</i>.</p>
+        <p><b>n</b> counts a maximum collection of disjoint depth-<i>h</i> patterns. This collection can mix A and B.</p>
+        <p class="rule">Disjoint objects share no selected lifetime. One grid uses <b><i>h</i> + 2<i>h</i>²</b> lifetimes but adds only one to <i>n</i>. The maxima <i>p</i> and <i>n</i> are independent.</p>
+      </div>
+    </section>
+  </div>
+  <section class="wrap section duo" id="proof" aria-labelledby="proof-title">
+    <div>
+      <p class="kicker">03 / The ant’s actual turns</p>
+      <h2 id="proof-title">What makes the grid repeat?</h2>
+      <p>The row and column matches are only part of the definition. Around the writes in each block, a continuous stretch of the ant’s actual positions, headings and colors must agree with the <b>same translating motion</b>, shifted into place.</p>
+      <p>This motion drifts along both axes. The column writes all occur at one phase of its period, and the row writes all occur at one phase of their own. At least <i>L</i> full periods of context surround the writes on either side.</p>
+      <p>In the repeated motion, the ant would leave each of those squares black forever. In the finite recording, it later returns and erases them. Agreement on a finite stretch can end.</p>
+    </div>
+    <div>
+      <h3>Why either pattern suffices</h3>
+      <p>Suppose recordings could grow while all three counts stayed small compared with their length. Delete packed paths and patterns. The absence of aligned nests bounds how many selected lifetimes can be live on any one row or column.</p>
+      <p>The proof builds a limiting model from the remaining matched calls. In it, certain stretches with no incoming paint have bounded periods. Recurrence places many copies of one motion together and preserves the partners that erase the paint.</p>
+      <p>Each required grid uses finitely many observations. They must already occur together in an original recording among the survivors, contradicting the removal of every grid.</p>
+      <p><a href="../four-ranks/">At four arrows, the grid term can be dropped →</a></p>
+    </div>
+  </section>
+  <section class="section lean" aria-labelledby="sources"><div class="wrap lean-layout">
+    <div>
+      <h2 id="sources">Check the proof.</h2>
+      <p>The statement <code>B92.linear_all</code> uses <code>m</code> for depth. The audit checks the theorem and its dependencies using only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+      <pre class="audit"><code><span>cd</span> positive_speed
+<span>lake build</span> Langton Langton.B91Max Langton.B92
+<span>lake env lean</span> --trust=0 B92Audit.lean</code></pre>
+      <p>The grid definition also enforces spacing, ordering, and the relationship between sites in different blocks. The counting bound leaves open whether every finite seed eventually translates.</p>
+    </div>
+    <ul class="proof-downloads">
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/B92.md"><strong>Proof guide</strong><span>Patterns, constants and verification</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B92.lean"><strong>The two theorems</strong><span>Pattern and chain counting bounds</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B92Grid.lean"><strong>What qualifies as a grid?</strong><span>Positions, times and literal stretches of motion</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/B92Pack.lean"><strong>Counting lifetimes</strong><span>Exact grid size and the disjointness condition</span></a></li>
+      <li><a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/B92Audit.txt"><strong>Verification report</strong><span>Lean statements and axiom dependencies</span></a></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a href="../#paint">All paint results</a><a href="../paint-pairs/">Crossings and nested pairs</a><a href="../four-ranks/">Four ranks →</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
+<title id="title">A path through five lifetimes</title>
+<desc id="desc">At the start of the blank run five sites turn black on moves 3, 13, 43, 57 and 135. They are erased on 51, 125, 147, 169 and 195, respectively. Each pair overlaps the next.</desc>
+<defs>
+ <pattern id="dots" width="13.25" height="13.25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#515574"/></pattern>
+ <marker id="tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 5 3 0 6" fill="none" stroke="#f0ecff" stroke-width="1.5"/></marker>
+</defs>
+<rect width="640" height="380" fill="#14192e"/>
+<rect x="65" y="18" width="543" height="307" fill="url(#dots)" opacity=".65"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="17" text-anchor="middle">
+<path d="M76.65 24V327" stroke="#333957"/><text x="76.65" y="353" fill="#bcc0df">1</text>
+<path d="M206.5 24V327" stroke="#333957"/><text x="206.5" y="353" fill="#bcc0df">50</text>
+<path d="M339.0 24V327" stroke="#333957"/><text x="339.0" y="353" fill="#bcc0df">100</text>
+<path d="M471.5 24V327" stroke="#333957"/><text x="471.5" y="353" fill="#bcc0df">150</text>
+<path d="M590.75 24V327" stroke="#333957"/><text x="590.75" y="353" fill="#bcc0df">195</text>
+<path d="M66 327H608" stroke="#505672"/><text x="34" y="353" fill="#bfc4df" font-size="14">STEP</text>
+<g fill="#e0fb8b">
+ <rect x="19" y="44" width="30" height="30" rx="8" opacity=".13"/>
+ <text x="34" y="66" font-family="system-ui,sans-serif" font-weight="700" font-size="20">A</text>
+ <rect x="81.95" y="52" width="127.20" height="14" opacity=".2"/>
+ <path d="M81.95 59H209.15" stroke="#e0fb8b" stroke-width="4"/>
+ <circle cx="81.95" cy="59" r="8.2"/>
+ <circle cx="209.15" cy="59" r="7" fill="#14192e" stroke="#e0fb8b" stroke-width="3.2"/>
+ <text x="81.95" y="43">3</text><text x="209.15" y="43">51</text>
+</g>
+<path d="M130 69l23 35" stroke="#f0ecff" stroke-width="2.6" marker-end="url(#tip)"/>
+<g fill="#74dfd1">
+ <rect x="19" y="104" width="30" height="30" rx="8" opacity=".13"/>
+ <text x="34" y="126" font-family="system-ui,sans-serif" font-weight="700" font-size="20">B</text>
+ <rect x="108.45" y="112" width="296.80" height="14" opacity=".2"/>
+ <path d="M108.45 119H405.25" stroke="#74dfd1" stroke-width="4"/>
+ <circle cx="108.45" cy="119" r="8.2"/>
+ <circle cx="405.25" cy="119" r="7" fill="#14192e" stroke="#74dfd1" stroke-width="3.2"/>
+ <text x="108.45" y="103">13</text><text x="405.25" y="103">125</text>
+</g>
+<path d="M240 129l23 35" stroke="#f0ecff" stroke-width="2.6" marker-end="url(#tip)"/>
+<g fill="#af9bf9">
+ <rect x="19" y="164" width="30" height="30" rx="8" opacity=".13"/>
+ <text x="34" y="186" font-family="system-ui,sans-serif" font-weight="700" font-size="20">C</text>
+ <rect x="187.95" y="172" width="275.60" height="14" opacity=".2"/>
+ <path d="M187.95 179H463.55" stroke="#af9bf9" stroke-width="4"/>
+ <circle cx="187.95" cy="179" r="8.2"/>
+ <circle cx="463.55" cy="179" r="7" fill="#14192e" stroke="#af9bf9" stroke-width="3.2"/>
+ <text x="187.95" y="163">43</text><text x="463.55" y="163">147</text>
+</g>
+<path d="M320 189l23 35" stroke="#f0ecff" stroke-width="2.6" marker-end="url(#tip)"/>
+<g fill="#ffad83">
+ <rect x="19" y="224" width="30" height="30" rx="8" opacity=".13"/>
+ <text x="34" y="246" font-family="system-ui,sans-serif" font-weight="700" font-size="20">D</text>
+ <rect x="225.05" y="232" width="296.80" height="14" opacity=".2"/>
+ <path d="M225.05 239H521.85" stroke="#ffad83" stroke-width="4"/>
+ <circle cx="225.05" cy="239" r="8.2"/>
+ <circle cx="521.85" cy="239" r="7" fill="#14192e" stroke="#ffad83" stroke-width="3.2"/>
+ <text x="225.05" y="223">57</text><text x="521.85" y="223">169</text>
+</g>
+<path d="M452 249l23 35" stroke="#f0ecff" stroke-width="2.6" marker-end="url(#tip)"/>
+<g fill="#ec94c8">
+ <rect x="19" y="284" width="30" height="30" rx="8" opacity=".13"/>
+ <text x="34" y="306" font-family="system-ui,sans-serif" font-weight="700" font-size="20">E</text>
+ <rect x="431.75" y="292" width="159.00" height="14" opacity=".2"/>
+ <path d="M431.75 299H590.75" stroke="#ec94c8" stroke-width="4"/>
+ <circle cx="431.75" cy="299" r="8.2"/>
+ <circle cx="590.75" cy="299" r="7" fill="#14192e" stroke="#ec94c8" stroke-width="3.2"/>
+ <text x="431.75" y="283">135</text><text x="590.75" y="283">195</text>
+</g>
+</g></svg>

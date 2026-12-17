@@ -1,0 +1,156 @@
+Langton.F63.B92.Replay.two_impossible {R D L : ℕ} {x : Film} {B : ℕ → Recording R 2 D L} (g : Replay B x)
+  [LocallyFiniteOrder ↑g.Role] (p : g.Priority) (esc : Escapes x) (recurs : Recurs x) : False
+Langton.F63.B92.broken_bound (R D L : ℕ) :
+  ∃ C,
+    ∀ (B : Recording R 2 D L),
+      ∀ s ⊆ Finset.range B.T, (∀ t < B.T, Has B.S t → t ∈ s) → s.card ≤ C * ({t ∈ s | ¬Has B.S t ∨ t + 1 ∉ s}.card + 1)
+Langton.F63.B92.Replay.width_or_crop {R D L : ℕ} {A : ℕ → Recording R 4 D L} {x : Film} (h : Replay A x)
+  (pr : h.Priority) (q : Point → ℤ) (bands : ↑h.Role → Finset ℤ) (B C b m n R' : ℕ)
+  (lip : ∀ (p t : ℤ × ℤ) (r : ℕ), K4.Near p t r → (q p - q t).natAbs ≤ B * r) (nb : ∀ (a : ↑h.Role), (bands a).card ≤ b)
+  (traffic :
+    ∀ (a : ↑h.Role) (p : Point),
+      (∀ z ∈ bands a, C < (q p - z).natAbs) →
+        ∀ (s : Finset Word),
+          (∀ u ∈ s, h.role u = a ∧ pos x u = p) → (∀ u ∈ s, ∀ v ∈ s, u ≠ v → h.Before u v ∨ h.Before v u) → s.card ≤ m)
+  (short :
+    ∀ (w : Word),
+      (∀ z ∈ bands (h.role w), C < (q (pos x w) - z).natAbs) →
+        ∀ (j : ℕ),
+          x (w, B91.Test.rank j) = true →
+            j = 1 ∨
+              j = 2 ∨ ∃ z, z.natAbs ≤ R' ∧ ∀ᶠ (i : ℕ) in Filter.atTop, ↑(h.time i (w * B91.star)) = ↑(h.time i w) + z) :
+  (∀ (u v : Word), h.role u = h.role v → (q (pos x u) - q (pos x v)).natAbs ≤ K4.widthBound B C b m n) ∨
+    ∃ O,
+      ∃ I ⊆ O,
+        (∀ a ∈ O, ∀ b ∈ O, a ≠ b → h.Before a b ∨ h.Before b a) ∧
+          (∀ w ∈ I,
+              (∃ v ∈ O, ∀ᶠ (i : ℕ) in Filter.atTop, h.time i (w * B91.star) = h.time i v) ∧
+                ∃ v ∈ O, ∀ᶠ (i : ℕ) in Filter.atTop, h.time i (w * tick) = h.time i v) ∧
+            (∀ w ∈ I,
+                ∀ (j : ℕ),
+                  x (w, B91.Test.rank j) = true →
+                    j = 1 ∨
+                      j = 2 ∨
+                        ∃ z,
+                          z.natAbs ≤ R' ∧ ∀ᶠ (i : ℕ) in Filter.atTop, ↑(h.time i (w * B91.star)) = ↑(h.time i w) + z) ∧
+              n * (O.card - I.card + 1) < O.card
+Langton.F63.B92.Replay.transverse {R D L : ℕ} {A : ℕ → Recording R 4 D L} {x : Film} (h : Replay A x)
+  [LocallyFiniteOrder ↑h.Role] (pr : h.Priority) (esc : Escapes x) (joint : Returns x) :
+  ∃ v W,
+    0 < v.1 ∧
+      v.2 ≠ 0 ∧ ∀ (u w : Word), h.role u = h.role w → ((K4.normal v) (pos x u) - (K4.normal v) (pos x w)).natAbs ≤ W
+Langton.F63.B92.Replay.prepared_of_width {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x)
+  (esc : Escapes x) (v : Point) (vx : 0 < v.1) (vy : v.2 ≠ 0) (W : ℕ)
+  (width : ∀ (u w : Word), h.role u = h.role w → ((K4.normal v) (pos x u) - (K4.normal v) (pos x w)).natAbs ≤ W) :
+  h.Prepared v
+Langton.F63.B92.no_sparse_four (R D L : ℕ) (A : ℕ → Recording R 4 D L) : ¬Sparse A
+Langton.F63.B92.four_capped (R K : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) →
+          (∀ (t : ℕ) (col : Bool) (z : ℤ), (lineAt S t col z).card ≤ K) →
+            T ≤ C * ((holes S T).card + packingNumber S R 4)
+Langton.F63.B92.four_nests (R m d l : ℕ) (hm : 0 < m) (hl : 0 < l) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) → T ≤ C * ((holes S T).card + packingNumber S R 4 + Four.nestNumber S m d l)
+Langton.F63.B92.four_capped_censored (R K : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        Sound c T S →
+          (∀ (t : ℕ) (col : Bool) (z : ℤ), (lineAt (Four.completed S T) t col z).card ≤ K) →
+            T ≤ C * ((holes S T).card + (Four.boundary S T).card + packingNumber (Four.completed S T) R 4)
+Langton.F63.B92.four_nests_censored (R m d l : ℕ) (hm : 0 < m) (hl : 0 < l) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : State) (T : ℕ) (S : Finset V),
+        Sound c T S →
+          T ≤
+            C *
+              ((holes S T).card + (Four.boundary S T).card + packingNumber (Four.completed S T) R 4 +
+                Four.nestNumber (Four.completed S T) m d l)
+def Langton.F63.Genuine : State → ℕ → V → Prop :=
+fun c T I =>
+  ∃ w r,
+    I.w = w + 1 ∧
+      I.r = r + 1 ∧
+        w < r ∧
+          r < T ∧
+            (run c w).pos = I.site ∧
+              Langton.read c w = false ∧
+                (run c r).pos = I.site ∧ Langton.read c r = true ∧ ∀ (t : ℕ), w < t → t < r → (run c t).pos ≠ I.site
+def Langton.F63.lineAt : Finset V → ℕ → Bool → ℤ → Finset V :=
+fun S t col z => {I ∈ active S t | axis col I.site = z}
+def Langton.F63.active : Finset V → ℕ → Finset V :=
+fun S t => {I ∈ S | I.w ≤ t ∧ t < I.r}
+def Langton.F63.holes : Finset V → ℕ → Finset ℕ :=
+fun S T => {t ∈ Finset.range T | ¬Has S t}
+def Langton.F63.Arrow : ℕ → V → V → Prop :=
+fun R I J => I.w < J.w ∧ J.w < I.r ∧ I.r < J.r ∧ R < max (I.site.1 - J.site.1).natAbs (I.site.2 - J.site.2).natAbs
+def Langton.F63.Path : Finset V → ℕ → ℕ → (ℕ → V) → Prop :=
+fun S R k f => (∀ i ≤ k, f i ∈ S) ∧ ∀ i < k, Arrow R (f i) (f (i + 1))
+def Langton.F63.Packing : Finset V → ℕ → ℕ → Finset (Finset V) → Prop :=
+fun S R k P => (∀ U ∈ P, PathSet S R k U) ∧ ∀ U ∈ P, ∀ W ∈ P, U ≠ W → Disjoint U W
+def Langton.F63.LineNest : Finset V → ℕ → ℕ → ℕ → Prop :=
+fun S h D L =>
+  ∃ f col z,
+    (∀ (i : Fin h), f i ∈ S ∧ axis col (f i).site = z ∧ (f i).w + L ≤ (f i).r) ∧
+      ∀ (i j : Fin h), i < j → NestPair D L (f i) (f j)
+def Langton.F63.NestPair : ℕ → ℕ → V → V → Prop :=
+fun D L I J =>
+  (I.site.1 = J.site.1 ∨ I.site.2 = J.site.2) ∧ D < sep I.site J.site ∧ I.w + L ≤ J.w ∧ J.w + L ≤ J.r ∧ J.r + L ≤ I.r
+def Langton.F63.NestPacking : Finset V → ℕ → ℕ → ℕ → Finset (Finset V) → Prop :=
+fun S h D L Q => (∀ U ∈ Q, NestSet S h D L U) ∧ ∀ U ∈ Q, ∀ W ∈ Q, U ≠ W → Disjoint U W
+'Langton.F63.B92.stationary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Recording.selected_heavy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.fewer_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.root_column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.widen_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.two_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.no_sparse_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.almost_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Slice.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.broken_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.middle_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.role_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.small_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.width_or_crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.restrict_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.extreme_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.landing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Recording.middle_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.external_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.deep_traffic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.inverse_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.common_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.extreme_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.column_calls_of_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.held_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.entry_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.endsOn_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.dates_for_role' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.Dates.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.same_ink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.match_dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.same_eastern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.find_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.global_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.prepared_of_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.K4.Descent.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.held_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.residues_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.residue_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Replay.four_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.no_sparse_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Four.nest_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.Four.holes_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.four_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.four_nests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.four_capped_censored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B92.four_nests_censored' depends on axioms: [propext, Classical.choice, Quot.sound]

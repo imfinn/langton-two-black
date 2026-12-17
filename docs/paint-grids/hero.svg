@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 418" width="640" height="418" role="img" aria-labelledby="t d">
+  <title id="t">A renewal grid of depth three, in outline</title>
+  <desc id="d">Each of three purple outer sites has a lime partner in its column and a coral partner in its row. Three blocks of six versions sit inside three nested outer versions.</desc>
+  <defs>
+    <pattern id="board" x="20" y="66" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 38V0H38" fill="none" stroke="#414967" stroke-width="1.5"/></pattern>
+    <g id="trio">
+      <path d="M0 0V-38M0 0H38" stroke="#b7b8d7" stroke-width="2.5" fill="none"/>
+      <circle r="12" fill="#bea5ff"/>
+      <path d="M-11 -49h22v22h-22z" fill="#dcf98c"/>
+      <path d="M38 -14l14 14-14 14-14-14z" fill="#ffa77f"/>
+    </g>
+    <g id="block">
+      <rect width="160" height="66" rx="10" fill="#282e4c" stroke="#50587c"/>
+      <g fill="#dcf98c"><path d="M17 14h14v14H17zM61 14h14v14H61zM105 14h14v14H105z"/></g>
+      <g fill="#ffa77f"><path d="M46 36l9 9-9 9-9-9zM90 36l9 9-9 9-9-9zM134 36l9 9-9 9-9-9z"/></g>
+    </g>
+  </defs>
+  <path fill="#14192e" d="M0 0h640v418H0z"/>
+  <g font-family="ui-monospace,Menlo,monospace" text-anchor="middle" font-size="17" letter-spacing="2" font-weight="600" fill="#e1e3f4">
+    <text x="172" y="39">ONE BLOCK</text><text x="485" y="39">ALL THREE BLOCKS</text>
+  </g>
+  <rect x="20" y="66" width="304" height="304" fill="url(#board)" stroke="#414967"/>
+  <g fill="none" stroke-width="36" opacity=".11">
+    <path d="M77 66v304M153 66v304M229 66v304" stroke="#dcf98c"/>
+    <path d="M20 313h304M20 237h304M20 161h304" stroke="#ffa77f"/>
+  </g>
+  <path stroke="#bea5ff" stroke-width="3" stroke-dasharray="6 7" d="M47 343L289 101"/>
+  <use href="#trio" x="77" y="313"/><use href="#trio" x="153" y="237"/><use href="#trio" x="229" y="161"/>
+  <g fill="none" stroke="#bea5ff" stroke-width="3.5">
+    <rect x="358" y="66" width="253" height="304" rx="30"/>
+    <rect x="371" y="79" width="227" height="278" rx="23"/>
+    <rect x="384" y="92" width="201" height="252" rx="16"/>
+  </g>
+  <use href="#block" x="405" y="107"/><use href="#block" x="405" y="185"/><use href="#block" x="405" y="263"/>
+</svg>

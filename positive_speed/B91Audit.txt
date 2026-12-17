@@ -1,0 +1,95 @@
+Langton.F63.B91.stationary_graph {R k D L : ℕ} (A : ℕ → Recording R k D L) (sp : Sparse A) :
+  ∃ μ φ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      StrictMono φ ∧
+        (∀ (w : Word), MeasureTheory.MeasurePreserving (⇑(shift w)) μ μ) ∧
+          (∀ (U : Set Film), IsClopen U → Filter.Tendsto (fun i => freq (A (φ i)).root U) Filter.atTop (nhds (μ U))) ∧
+            ∀ᵐ (x : Film) ∂μ,
+              ∃ h,
+                Filter.Tendsto (fun i => (A (h.n i)).T) Filter.atTop Filter.atTop ∧
+                  Countable h.Call ∧
+                    Function.Involutive h.graph.mate ∧
+                      (∀ (a b : ↑h.Role), (Set.Icc a b).Finite) ∧ h.Priority ∧ Escapes x ∧ Recurs x
+Langton.F63.B91.Replay.next_read {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x) (c : h.Call)
+  (white : h.graph.color c = false) :
+  h.earlierCall c (h.graph.mate c) ∧
+    h.graph.pos (h.graph.mate c) = h.graph.pos c ∧
+      h.graph.color (h.graph.mate c) = true ∧
+        ∀ (d : h.Call), h.earlierCall c d → h.earlierCall d (h.graph.mate c) → h.graph.pos d ≠ h.graph.pos c
+Langton.F63.B91.Replay.orbit_iff {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x) (c d : h.Call) :
+  h.orbit c = h.orbit d ↔ ∃ z, h.walk (tick ^ z) c = d
+Langton.F63.B91.Replay.impossible {R k D L : ℕ} {A : ℕ → Recording R k D L} {x : Film} (h : Replay A x)
+  (fin : ∀ (a b : ↑h.Role), (Set.Icc a b).Finite) (p : h.Priority) (esc : Escapes x) (recurs : Recurs x) : False
+Langton.F63.B91.no_sparse {R k D L : ℕ} (A : ℕ → Recording R k D L) : ¬Sparse A
+Langton.F63.B91.transfer (R k D L : ℕ) : Transfer R k D L
+Langton.F63.B91.estimate {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) : LineEstimate R k 2 D L
+Langton.F63.B91.linear {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (c : Langton.State) (T : ℕ) (S : Finset V),
+        T₀ ≤ T →
+          (∀ I ∈ S, Genuine c T I) →
+            ∃ P Q, Packing S R k P ∧ NestPacking S 2 D L Q ∧ T ≤ C * ((holes S T).card + P.card + Q.card)
+Langton.F63.B91.maxima {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : Langton.State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) → T ≤ C * ((holes S T).card + packingNumber S R k + nestPackingNumber S 2 D L)
+Langton.F63.B91.mixed {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : Langton.State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) →
+          ∀ (M : Finset (Finset V)), MaximalMixed S R k D L M → T ≤ C * ((holes S T).card + M.card)
+Langton.F63.B91.no_restoration (c : Langton.State) (T : ℕ) (pos : 0 < T) : (Langton.run c T).board ≠ c.board
+Langton.F63.B91.hole_pos {c : Langton.State} {T : ℕ} {S : Finset V} (t : 0 < T) (g : ∀ I ∈ S, Genuine c T I) :
+  0 < (holes S T).card
+Langton.F63.B91.linear_all {R k D L : ℕ} (hk : 0 < k) (hl : 0 < L) :
+  ∃ C,
+    0 < C ∧
+      ∀ (c : Langton.State) (T : ℕ) (S : Finset V),
+        (∀ I ∈ S, Genuine c T I) →
+          ∃ P Q, Packing S R k P ∧ NestPacking S 2 D L Q ∧ T ≤ C * ((holes S T).card + P.card + Q.card)
+'Langton.F63.B91.compact_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.exact_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.calendar_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.next_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_heading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.identify_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.no_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.columnCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.opposite_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.ae_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.finite_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.ae_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.repeat_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.common_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.no_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.stationary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.Replay.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.no_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.nest_maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.pair_set_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.mixed_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.mixed_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.no_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.hole_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langton.F63.B91.linear_all' depends on axioms: [propext, Classical.choice, Quot.sound]

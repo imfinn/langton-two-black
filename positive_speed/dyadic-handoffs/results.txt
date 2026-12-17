@@ -1,0 +1,16 @@
+All 254 nonempty binary schedules of length at most seven passed.
+kind d steps seed holes payments (column,row peaks) R_min masks
+four 2 607 204 415 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 4] 1 {'U': 4, 'V': 5, 'paid': 2, 'unpaid_i': 2, 'unmatched_j': 3, 'pitches': [2, 2, 2]}
+triple 2 612 207 416 {'-j': 1, 'h-': 1, 'i-': 2, 'ih': 23, 'ij': 47, 'jj': 24} [4, 3] 0 {'ih': 2, 'U': 4, 'V': 6, 'pitches': [2, 2], 'source_test': {'black': (1, -1), 'white': (0, -3)}}
+four 4 991 396 799 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 2] 1 {'U': 8, 'V': 9, 'paid': 2, 'unpaid_i': 6, 'unmatched_j': 7, 'pitches': [4, 4, 4]}
+triple 4 730 249 504 {'-j': 2, 'i-': 1, 'ih': 48, 'ij': 40, 'jj': 22} [3, 3] 0 {'ih': 4, 'U': 4, 'V': 8, 'pitches': [4, 4], 'source_test': {'black': (2, -2), 'white': (0, -4)}}
+four 8 1759 780 1567 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 2] 1 {'U': 16, 'V': 17, 'paid': 2, 'unpaid_i': 14, 'unmatched_j': 15, 'pitches': [8, 8, 8]}
+triple 8 1502 524 1010 {'--': 1, '-j': 2, 'i-': 3, 'ih': 72, 'ij': 110, 'jj': 58} [3, 5] 0 {'ih': 6, 'U': 10, 'V': 19, 'pitches': [8, 8], 'source_test': {'black': (2, -1), 'white': (6, 3)}}
+four 16 3295 1548 3103 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 2] 1 {'U': 32, 'V': 33, 'paid': 2, 'unpaid_i': 30, 'unmatched_j': 31, 'pitches': [16, 16, 16]}
+triple 16 2942 1004 1970 {'--': 1, '-j': 2, 'i-': 3, 'ih': 168, 'ij': 206, 'jj': 106} [3, 5] 0 {'ih': 14, 'U': 18, 'V': 35, 'pitches': [16, 16], 'source_test': {'black': (2, -1), 'white': (10, 7)}}
+four 32 6367 3084 6175 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 2] 1 {'U': 64, 'V': 65, 'paid': 2, 'unpaid_i': 62, 'unmatched_j': 63, 'pitches': [32, 32, 32]}
+triple 32 5822 1964 3890 {'--': 1, '-j': 2, 'i-': 3, 'ih': 360, 'ij': 398, 'jj': 202} [3, 5] 0 {'ih': 30, 'U': 34, 'V': 67, 'pitches': [32, 32], 'source_test': {'black': (2, -1), 'white': (18, 15)}}
+four 64 12511 6156 12319 {'ih': 24, 'ij': 24, 'jj': 12, 'rj': 24, 'rr': 12} [3, 2] 1 {'U': 128, 'V': 129, 'paid': 2, 'unpaid_i': 126, 'unmatched_j': 127, 'pitches': [64, 64, 64]}
+triple 64 11582 3884 7730 {'--': 1, '-j': 2, 'i-': 3, 'ih': 744, 'ij': 782, 'jj': 394} [3, 5] 0 {'ih': 62, 'U': 66, 'V': 131, 'pitches': [64, 64], 'source_test': {'black': (2, -1), 'white': (34, 31)}}
+zoned [2, 4, 8] 3295 1356 2719 {'ih': 72, 'ij': 72, 'jj': 36, 'rj': 72, 'rr': 36} [3, 4] 1 {}
+Half-shift disagreements verified on the triple lifts at all dyadic scales 2 through 2048.

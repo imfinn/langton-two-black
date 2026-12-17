@@ -1,0 +1,11 @@
+Project modules: 105. Declarations replayed: 3418.
+Nonlogical declarations omitted from the target environment: 643.
+Axiom declarations omitted from the target environment: 89.
+Replayed Langton.F63.B92.Replay.two_impossible
+Replayed Langton.F63.B92.Replay.transverse
+Replayed Langton.F63.B92.no_sparse_four
+Replayed Langton.F63.B92.four_capped
+Replayed Langton.F63.B92.four_nests
+Replayed Langton.F63.B92.four_capped_censored
+Replayed Langton.F63.B92.four_nests_censored
+Kernel replay passed.

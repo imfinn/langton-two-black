@@ -2,6 +2,12 @@
 
 [All illustrated results](https://imfinn.github.io/langton-ant/) · [Proof repository](../README.md)
 
+## Paint lifetimes and crossings
+
+The [four-rank theorem](K4.md) bounds every recording by its uncovered moves and disjoint four-arrow paths when live paint is capped on each row and column. Without a cap it adds only aligned nests. Earlier steps include the [observable paint and two-row results](F63.md), [nested pairs](B91.md) and [renewal grids](B92.md).
+
+Run `./check-paint.sh` to build all five results, check the four axiom reports and replay the four-rank proof in a fresh Mathlib environment. The [illustrated collection](https://imfinn.github.io/langton-ant/#paint) includes interactive examples.
+
 ## Additional proofs in this package
 
 | Guide | Main result |

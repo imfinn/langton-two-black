@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" width="660" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Two crossing paint lifetimes</title>
+  <desc id="desc">On an initially white grid, A is painted at date 3 and erased at 15. B is painted at 11 and erased at 19. The snapshots show both black at the middle date.</desc>
+  <defs>
+    <rect id="tile" width="43" height="43" rx="5" />
+    <g id="board">
+      <rect x="-3" y="-3" width="187" height="141" rx="7" fill="#353c5a"/>
+      <g fill="#efeffb">
+        <use href="#tile"/><use href="#tile" x="46"/><use href="#tile" x="92"/><use href="#tile" x="138"/>
+        <use href="#tile" y="46"/><use href="#tile" x="46" y="46"/><use href="#tile" x="92" y="46"/><use href="#tile" x="138" y="46"/>
+        <use href="#tile" y="92"/><use href="#tile" x="46" y="92"/><use href="#tile" x="92" y="92"/><use href="#tile" x="138" y="92"/>
+      </g>
+    </g>
+    <g id="letters" fill="#20253c" font-size="23" font-weight="700">
+      <text x="21.5" y="122">B</text><text x="113.5" y="122">A</text>
+    </g>
+    <path id="ant" d="M0 -15 13 11 0 6 -13 11Z" fill="#ff9163" stroke="#101326" stroke-width="2.5" stroke-linejoin="round"/>
+    <g id="after">
+      <use href="#tile" x="46"/><use href="#tile" x="92"/>
+      <use href="#tile" x="92" y="46"/><use href="#tile" x="138" y="46"/>
+      <use href="#tile" y="92" fill="#c1a4ff"/><use href="#tile" x="138" y="92"/>
+    </g>
+  </defs>
+  <rect width="660" height="430" fill="#14192e"/>
+  <g font-family="ui-monospace,monospace" text-anchor="middle" fill="#171b2f">
+    <g fill="#d8d9ea" font-size="21" letter-spacing="1">
+      <text x="119" y="44">CUT 4</text><text x="330" y="44">CUT 12</text><text x="541" y="44">CUT 16</text>
+    </g>
+    <g transform="translate(28.5 65)">
+      <use href="#board"/>
+      <use href="#tile" x="92" y="46"/><use href="#tile" x="138" y="46"/>
+      <use href="#tile" x="92" y="92" fill="#dcf98c"/><use href="#tile" x="138" y="92"/>
+      <use href="#letters"/><use href="#ant" x="113.5" y="67.5"/>
+    </g>
+    <g transform="translate(239.5 65)">
+      <use href="#board"/>
+      <use href="#after"/>
+      <use href="#tile" x="46" y="92"/><use href="#tile" x="92" y="92" fill="#dcf98c"/>
+      <use href="#letters"/><use href="#ant" x="21.5" y="67.5"/>
+    </g>
+    <g transform="translate(450.5 65)">
+      <use href="#board"/>
+      <use href="#after"/>
+      <use href="#tile" y="46"/><use href="#tile" x="46" y="46"/>
+      <use href="#letters"/><use href="#ant" x="113.5" y="67.5"/>
+    </g>
+    <path d="M26 351H631m-10-8 10 8-10 8" stroke="#7780a6" stroke-width="2.5" fill="none"/>
+    <path d="M66 351C66 199 462 199 462 351" fill="none" stroke="#dcf98c" stroke-width="7"/>
+    <path d="M330 351C330 247 594 247 594 351" fill="none" stroke="#14192e" stroke-width="17"/>
+    <path d="M330 351C330 247 594 247 594 351" fill="none" stroke="#c1a4ff" stroke-width="7"/>
+    <g stroke-width="5">
+      <circle cx="66" cy="351" r="10" stroke="#dcf98c" fill="#14192e"/>
+      <circle cx="330" cy="351" r="10" stroke="#c1a4ff" fill="#14192e"/>
+      <circle cx="462" cy="351" r="12" fill="#dcf98c"/>
+      <circle cx="594" cy="351" r="12" fill="#c1a4ff"/>
+    </g>
+    <g font-size="25" font-weight="700">
+      <g fill="#dcf98c"><text x="66" y="396">3</text><text x="462" y="396">15</text><text x="197" y="291">A</text></g>
+      <g fill="#c1a4ff"><text x="330" y="396">11</text><text x="594" y="396">19</text><text x="488" y="326">B</text></g>
+    </g>
+  </g>
+</svg>
