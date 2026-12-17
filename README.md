@@ -1,29 +1,45 @@
 # Langton’s ant in Lean
 
-**[Explore all 18 illustrated guides](https://imfinn.github.io/langton-ant/) · [Project hub](https://github.com/imfinn/langton-ant) · [Four-rank proof guide](positive_speed/K4.md) · [Board proof guide](positive_speed/GROWTH.md)**
+**[All 18 illustrated guides](https://imfinn.github.io/langton-ant/) · [By scope](https://imfinn.github.io/langton-ant/#scope) · [By topic](https://imfinn.github.io/langton-ant/#topics) · [Project hub](https://github.com/imfinn/langton-ant) · [Four-rank proof guide](positive_speed/K4.md) · [Board proof guide](positive_speed/GROWTH.md)**
 
 This repository began with two black cells. It now holds the Lean projects, proof certificates and interactive examples for the full collection. Each project retains its own toolchain. The two-cell proof and paper follow the index below.
 
+## Result index
+
+The main results either reframe the translation question or give sharp answers. To compare hypotheses directly, [browse by scope](https://imfinn.github.io/langton-ant/#scope). The [four paint theorems](https://imfinn.github.io/langton-ant/#recordings) allow any initial board and recording length.
+
+### Main results
+
 | Illustrated guide | Result | Proof |
 |---|---|---|
-| [Five lifetimes, four arrows](https://imfinn.github.io/langton-ant/four-ranks/) | With a fixed cap on each line, holes and disjoint four-arrow paths suffice. Without the cap, add aligned nests. | [Source](positive_speed/Langton/K4.lean) |
-| [How long does paint last?](https://imfinn.github.io/langton-ant/paint-lifetimes/) | An effective bound turns enough low-paint observations into a path of completed lifetimes. | [Source](positive_speed/Langton/F63Observable.lean) |
-| [Crossings and nested pairs](https://imfinn.github.io/langton-ant/paint-pairs/) | Holes, paths and aligned nested pairs give a linear bound for every recording. | [Source](positive_speed/Langton/B91Max.lean) |
-| [Deeper nests and renewal grids](https://imfinn.github.io/langton-ant/paint-grids/) | At any fixed depth the alternative allows aligned nests or renewal grids. | [Source](positive_speed/Langton/B92.lean) |
-| [Thirty moves on two rows](https://imfinn.github.io/langton-ant/two-rows/) | An explicit inequality bounds visits using width, entries and disjoint crossing paths. | [Source](positive_speed/Langton/F63C72.lean) |
-| [Five rows and the limit ½](https://imfinn.github.io/langton-ant/five-row-quadratic/) | The maximum first-exit time is N²/2 + Θ(N). | [Source](positive_speed/Langton/FiveConstant.lean) |
-| [Seven-row strips and the 5/16 lower bound](https://imfinn.github.io/langton-ant/square-stacks/) | For every N ≥ 26, some start lasts at least 5(N − 8)³/16 moves. The family’s normalized time tends to 5/16. | [Source](positive_speed/Langton/PackedLimit.lean) |
-| [First exit from a square](https://imfinn.github.io/langton-ant/square-cubic/) | First exit has a cubic lower bound and an exponential upper bound with base (3 + √17)/4. | [Source](positive_speed/Langton/SquareCritical.lean) |
-| [The first five-row example](https://imfinn.github.io/langton-ant/five-row-delay/) | The earlier Ω(N√N) construction answers Etse’s fixed-height question. | [Source](five_row) |
-| [Two black cells, anywhere](https://imfinn.github.io/langton-ant/two-black/) | At most two black cells always give the exact 104-step highway. | [Source](exact_two_black) |
-| [The shortest highway](https://imfinn.github.io/langton-ant/shortest-highway/) | The minimum translating period from a finite seed is 104. | [Source](shortest_highway) |
-| [Three cells, a long detour](https://imfinn.github.io/langton-ant/three-black/) | Three cells can force arbitrarily many temporary repeats of a primitive 2,752-turn word. | [Source](positive_speed/WAVE.md) |
 | [Positive speed and translation](https://imfinn.github.io/langton-ant/positive-speed/) | Positive upper escape speed is equivalent to eventual translation for finite seeds. | [Source](positive_speed/Langton/Escape.lean) |
+| [B92 · Deeper nests and renewal grids](https://imfinn.github.io/langton-ant/paint-grids/) | For any fixed path length and nesting depth, uncovered calls, disjoint paths and disjoint patterns give a linear bound. The patterns can mix aligned nests and renewal grids. | [Source](positive_speed/Langton/B92.lean) |
+| [Two black cells, anywhere](https://imfinn.github.io/langton-ant/two-black/) | At most two black cells always give the exact 104-step highway. | [Source](exact_two_black) |
+| [The shortest highway](https://imfinn.github.io/langton-ant/shortest-highway/) | The minimum translating period from a finite seed is 104. Equality forces the standard highway up to phase and orientation. | [Source](shortest_highway) |
+| [Five rows and the limit ½](https://imfinn.github.io/langton-ant/five-row-quadratic/) | The maximum first-exit time is N²/2 + Θ(N). | [Source](positive_speed/Langton/FiveConstant.lean) |
+
+### Further advances
+
+| Illustrated guide | Result | Proof |
+|---|---|---|
 | [Rational velocity](https://imfinn.github.io/langton-ant/velocity/) | Every finite seed has a rational limiting average velocity. | [Source](positive_speed/Langton/Velocity/Bridge.lean) |
+| [Seven-row strips and the 5/16 lower bound](https://imfinn.github.io/langton-ant/square-stacks/) | For every N ≥ 26, some start lasts at least 5(N − 8)³/16 moves. The family’s normalized time tends to 5/16. | [Source](positive_speed/Langton/PackedLimit.lean) |
+| [First exit from a square](https://imfinn.github.io/langton-ant/square-cubic/) | Five-row layers give cubic delays for both first exit and highway onset. The general first-exit upper bound is exponential with base (3 + √17)/4. | [Source](positive_speed/Langton/SquareCritical.lean) |
+| [F63 · How long does paint last?](https://imfinn.github.io/langton-ant/paint-lifetimes/) | Enough low-paint observations force a crossing chain. A finite seed that never translates would need [arbitrarily late chains](https://imfinn.github.io/langton-ant/paint-lifetimes/#nontranslation) of every length. | [Source](positive_speed/Langton/F63Observable.lean) |
+| [B91 · Crossings and nested pairs](https://imfinn.github.io/langton-ant/paint-pairs/) | At any fixed path length, uncovered calls, disjoint paths and aligned nested pairs give a linear bound on the recording length. | [Source](positive_speed/Langton/B91Max.lean) |
+| [K4 · Five lifetimes, four arrows](https://imfinn.github.io/langton-ant/four-ranks/) | At four arrows, aligned nests suffice in place of B92’s grid alternative. A fixed cap on live marks in every row and column also removes the nests. | [Source](positive_speed/Langton/K4.lean) |
+
+### Tools and examples
+
+| Illustrated guide | Result | Proof |
+|---|---|---|
 | [Crossing square annuli](https://imfinn.github.io/langton-ant/annuli/) | A nontranslating finite seed must take superlinear time to cross doubling annuli. | [Source](positive_speed/VELOCITY.md) |
-| [Diagonal strip widths](https://imfinn.github.io/langton-ant/strips/) | Exact half-widths and a lower bound B(D) ≥ max(41, D + 3) among confined seeds. | [Source](positive_speed/STRIPS.md) |
+| [Three cells, a long detour](https://imfinn.github.io/langton-ant/three-black/) | Three cells can force arbitrarily many temporary repeats of a primitive 2,752-turn word. | [Source](positive_speed/WAVE.md) |
 | [Discovering new squares](https://imfinn.github.io/langton-ant/discovery/) | A square-root deficit bounds discovery on a fixed finite seed. | [Source](positive_speed/DISCOVERY.md) |
+| [C72 · Thirty moves on two rows](https://imfinn.github.io/langton-ant/two-rows/) | An explicit inequality bounds visits using width, entries and disjoint crossing paths. | [Source](positive_speed/Langton/F63C72.lean) |
+| [Diagonal strip widths](https://imfinn.github.io/langton-ant/strips/) | For finite seeds, confinement to some strip along a chosen diagonal is equivalent to eventual translation along it. The blank run needs half-width 41. | [Source](positive_speed/STRIPS.md) |
 | [A 36-word test](https://imfinn.github.io/langton-ant/markers/) | 36 markers detect every nonstandard physical ten-turn window. | [Source](positive_speed/MARKERS.md) |
+| [The first five-row example](https://imfinn.github.io/langton-ant/five-row-delay/) | The earlier Ω(N√N) construction answers Etse’s fixed-height question. | [Source](five_row) |
 
 ## Reproduce the results
 

@@ -5,120 +5,290 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111523">
   <title>Langton’s ant | Illustrated proofs in Lean</title>
-  <meta name="description" content="Explore eighteen illustrated guides to Langton’s ant. Replay exact examples, read each theorem and inspect the Lean proofs.">
+  <meta name="description" content="Explore 18 illustrated Lean proofs about Langton’s ant by impact, scope or topic. Start with escape speed and the B92 renewal grid theorem.">
   <link rel="canonical" href="https://imfinn.github.io/langton-ant/">
   <meta property="og:title" content="Langton’s ant | Illustrated proofs in Lean">
   <meta property="og:image" content="https://imfinn.github.io/langton-ant/shortest-highway/assets/three-periods.png">
   <link rel="icon" href="shortest-highway/assets/grid-mark.png">
   <link rel="stylesheet" href="shortest-highway/style.css">
-  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="collection.css?v=2">
+  <script src="collection.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap navigation" aria-label="Main">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Langton’s ant</a>
-    <div class="nav-links"><a href="#paint">Paint</a><a href="#boards">Boards</a><a href="#highways">Highways</a><a href="#motion">Speed</a><a href="#traces">Tracks</a></div>
+    <div class="nav-links"><a href="#impact">Results</a><a href="#checking">Open questions</a><a href="#proofs">Lean proofs</a></div>
     <a class="repository-link" href="https://github.com/imfinn/langton-ant">GitHub ↗</a>
   </nav>
 </header>
 <main id="main">
-  <div class="opening"><section class="wrap hero">
+  <div class="opening"><section class="wrap hero" aria-labelledby="title">
     <div>
       <p class="eyebrow">18 illustrated guides &nbsp; / &nbsp; Lean 4</p>
-      <h1>Where does <strong>the ant go?</strong></h1>
-      <p class="hero-description">Turn right on white and left on black. Flip the square and take one step. From this simple rule come long delays, diagonal highways and a question still open for finite seeds.</p>
-      <div class="hero-actions"><a class="button button-lime" href="#paint">Explore the results ↓</a><a class="text-link" href="#checking">Check the proofs</a></div>
+      <h1 id="title">Where does <strong>the ant go?</strong></h1>
+      <p class="hero-description">Turn right on white and left on black. Flip the square and step forward. From any finite pattern of black squares, must the ant eventually repeat its path with a nonzero shift?</p>
+      <div class="hero-actions"><a class="button button-lime" href="#impact">Start with five results ↓</a><a class="text-link" href="#scope" data-enhanced hidden>Browse by scope</a></div>
     </div>
-    <a class="cover" href="four-ranks/">
-      <img src="four-ranks/sites.svg" alt="The ant’s first 195 moves on a blank grid and the five sites of a four-arrow path.">
-      <span>New · Five lifetimes, four arrows <b>→</b></span>
+    <a class="cover" href="shortest-highway/">
+      <img width="1080" height="850" src="shortest-highway/assets/blank-board.webp" alt="The ant leaves a tangled patch along a repeating diagonal highway.">
+      <span>The highway after 15,600 steps from a blank board <b aria-hidden="true">→</b></span>
     </a>
   </section></div>
-  <section class="wrap shelf" id="paint" aria-labelledby="paint-title">
-    <h2 id="paint-title">What happens between visits?</h2>
-    <div class="cards">
-      <a class="guide" href="four-ranks/"><div class="plate"><img loading="lazy" src="four-ranks/hero.svg" alt=""></div>
-        <div class="details"><h3>Five lifetimes, four arrows <span aria-hidden="true">↗</span></h3><p>Follow five overlapping marks through 195 moves. At four arrows, the counting theorem can dispense with the renewal grid.</p></div>
-      </a>
-      <a class="guide" href="paint-lifetimes/"><div class="plate"><img loading="lazy" src="paint-lifetimes/hero.svg" alt=""></div>
-        <div class="details"><h3>How long does paint last? <span aria-hidden="true">↗</span></h3><p>Track two squares through 20 moves. See why enough dates with little black paint force a chain of overlapping lifetimes.</p></div>
-      </a>
-      <a class="guide" href="paint-pairs/"><div class="plate"><img loading="lazy" src="paint-pairs/hero.svg" alt=""></div>
-        <div class="details"><h3>Crossings and nested pairs <span aria-hidden="true">↗</span></h3><p>Compare two ways to pair four visits. The order of the erasures separates an arrow from a nest.</p></div>
-      </a>
-      <a class="guide" href="paint-grids/"><div class="plate"><img loading="lazy" src="paint-grids/hero.svg" alt=""></div>
-        <div class="details"><h3>Deeper nests and renewal grids <span aria-hidden="true">↗</span></h3><p>Change the depth of a nest. When sites need not line up, a grid of repeated walks can provide the missing structure.</p></div>
-      </a>
-      <a class="guide" href="two-rows/"><div class="plate"><img loading="lazy" src="two-rows/hero.svg" alt=""></div>
-        <div class="details"><h3>Thirty moves on two rows <span aria-hidden="true">↗</span></h3><p>Watch the ant weave through six columns. A count of entries and crossing paths bounds traffic in any two-row window.</p></div>
-      </a>
+  <div class="wrap collection">
+    <div class="toolbar" id="impact">
+      <span class="target" id="scope"></span>
+      <span class="target" id="topics"></span>
+      <nav class="chooser" aria-label="Group guides" data-enhanced hidden>
+        <a href="#impact" aria-current="true">By impact</a>
+        <a href="#scope">By scope</a>
+        <a href="#topics">By topic</a>
+      </nav>
+      <nav class="jumps" data-view="impact" aria-label="Results by impact">
+        <a href="#main-results">Main results <small>5</small></a>
+        <a href="#advances">Further advances <small>6</small></a>
+        <a href="#tools">Tools and examples <small>7</small></a>
+      </nav>
+      <nav class="jumps" data-view="scope" aria-label="Results by scope" hidden>
+        <a href="#recordings">Any recording <small>4</small></a>
+        <a href="#windows">Local tests <small>2</small></a>
+        <a href="#finite-seeds">Finite seeds <small>6</small></a>
+        <a href="#families">Special seeds <small>2</small></a>
+        <a href="#dimensions">Board sizes <small>4</small></a>
+      </nav>
+      <nav class="jumps" data-view="topics" aria-label="Results by topic" hidden>
+        <a href="#motion">Speed <small>3</small></a>
+        <a href="#highways">Highways <small>3</small></a>
+        <a href="#boards">Boards <small>4</small></a>
+        <a href="#paint">Paint <small>5</small></a>
+        <a href="#traces">Tracks <small>3</small></a>
+      </nav>
     </div>
-  </section>
-  <section class="wrap shelf" id="boards" aria-labelledby="boards-title">
-    <h2 id="boards-title">How long can the ant stay inside?</h2>
-    <div class="cards">
-      <a class="guide" href="square-stacks/"><div class="plate"><img loading="lazy" src="square-stacks/packed.svg" alt=""></div>
-        <div class="details"><h3>Seven rows at a time <span aria-hidden="true">↗</span></h3><p>Replay 12,579 moves on a 39 × 39 board. See how reflecting alternate strips raises the cubic lower bound to 5/16 and why counting one diagonal could help close the gap.</p></div>
-      </a>
-      <a class="guide" href="five-row-quadratic/"><div class="plate"><img loading="lazy" src="five-row-quadratic/circuits.svg" alt=""></div>
-        <div class="details"><h3>Five rows and the limit ½ <span aria-hidden="true">↗</span></h3><p>The maximum time divided by N² tends to ½. Replay one long run, then see how the proof bounds every possible start.</p></div>
-      </a>
-      <a class="guide" href="square-cubic/"><div class="plate"><img loading="lazy" src="square-cubic/stack.png" alt=""></div>
-        <div class="details"><h3>First exit from a square <span aria-hidden="true">↗</span></h3><p>Build cubic delays by stacking layers. Explore the exponential upper bound with base below 1.781 and the gap that remains.</p></div>
-      </a>
-      <a class="guide" href="five-row-delay/"><div class="plate"><img loading="lazy" src="five-row-delay/assets/column-by-time.png" alt=""></div>
-        <div class="details"><h3>The first five-row example <span aria-hidden="true">↗</span></h3><p>An earlier family takes at least a constant times N√N moves. It already rules out a linear bound at height five.</p></div>
-      </a>
+    <div id="impact-view">
+      <section class="shelf" id="main-results" aria-labelledby="main-results-title">
+        <h2 id="main-results-title">Main results</h2>
+        <p class="reason">Eventual translation for every finite seed remains open. The first two results tell us how to study speed and repeated visits. The next three settle specific cases.</p>
+        <div class="cards">
+          <a class="guide" href="positive-speed/" data-topic="motion" data-topic-order="0" data-scope="finite-seeds" data-scope-order="0">
+            <div class="plate"><img loading="lazy" src="positive-speed/assets/escaping-ant.png" alt=""></div>
+            <div class="details">
+              <div class="tag">Every finite seed</div>
+              <h3>Positive speed and translation <span aria-hidden="true">↗</span></h3>
+              <p>The ant eventually repeats with a nonzero shift exactly when it has positive upper escape speed. The equivalence covers every period and direction.</p>
+            </div>
+          </a>
+          <a class="guide" href="paint-grids/" data-topic="paint" data-topic-order="2" data-scope="recordings" data-scope-order="0">
+            <div class="plate"><img loading="lazy" src="paint-grids/hero.svg" alt=""></div>
+            <div class="details">
+              <div class="tag"><b>B92</b> Every recording</div>
+              <h3>Deeper nests and renewal grids <span aria-hidden="true">↗</span></h3>
+              <p>Pair marks with their next erasures. On any board, few unpaired steps force many crossing paths, aligned nests or renewal grids, for any fixed path length and nesting depth.</p>
+            </div>
+          </a>
+          <a class="guide" href="two-black/" data-topic="highways" data-topic-order="0" data-scope="families" data-scope-order="0">
+            <div class="plate"><img loading="lazy" src="two-black/board.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Solved case</div>
+              <h3>Two black cells, anywhere <span aria-hidden="true">↗</span></h3>
+              <p>Start anywhere, facing any direction, with at most two black cells. However far apart they are, the ant eventually follows the standard 104-step highway.</p>
+            </div>
+          </a>
+          <a class="guide" href="shortest-highway/" data-topic="highways" data-topic-order="1" data-scope="finite-seeds" data-scope-order="2">
+            <div class="plate"><img loading="lazy" src="shortest-highway/assets/three-periods.png" alt=""></div>
+            <div class="details">
+              <div class="tag">Sharp minimum</div>
+              <h3>The shortest highway <span aria-hidden="true">↗</span></h3>
+              <p>No translating pattern from a finite seed can repeat in fewer than 104 steps. At 104, only the standard highway is possible up to orientation and phase.</p>
+            </div>
+          </a>
+          <a class="guide" href="five-row-quadratic/" data-topic="boards" data-topic-order="0" data-scope="dimensions" data-scope-order="0">
+            <div class="plate"><img loading="lazy" src="five-row-quadratic/circuits.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Exact leading term</div>
+              <h3>Five rows and the limit ½ <span aria-hidden="true">↗</span></h3>
+              <p>At width N, the longest time to leave a five-row board is N²/2 plus a linear correction. The coefficient ½ is sharp across all colorings and starting positions.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="shelf" id="advances" aria-labelledby="advances-title">
+        <h2 id="advances-title">Stronger bounds and structure</h2>
+        <p class="reason">How slowly would a counterexample move? How long can the ant stay on a square board? What patterns must appear when the ant keeps revisiting old paint?</p>
+        <div class="cards">
+          <a class="guide" href="velocity/" data-topic="motion" data-topic-order="1" data-scope="finite-seeds" data-scope-order="1">
+            <div class="plate"><img loading="lazy" src="velocity/drift.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Speed</div>
+              <h3>Rational velocity <span aria-hidden="true">↗</span></h3>
+              <p>Every finite seed has a limiting average velocity with rational coordinates. A run that never settles into translation would have to average zero.</p>
+            </div>
+          </a>
+          <a class="guide" href="square-stacks/" data-topic="boards" data-topic-order="1" data-scope="dimensions" data-scope-order="1">
+            <div class="plate"><img loading="lazy" src="square-stacks/packed.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Boards</div>
+              <h3>Seven rows at a time <span aria-hidden="true">↗</span></h3>
+              <p>Reflected strips raise the cubic lower bound for square boards. For this family on N × N boards, exit time divided by N³ tends to 5/16. A matching upper bound remains open.</p>
+            </div>
+          </a>
+          <a class="guide" href="square-cubic/" data-topic="boards" data-topic-order="2" data-scope="dimensions" data-scope-order="2">
+            <div class="plate"><img loading="lazy" src="square-cubic/stack.png" alt=""></div>
+            <div class="details">
+              <div class="tag">Boards</div>
+              <h3>First exit from a square <span aria-hidden="true">↗</span></h3>
+              <p>Stacking five-row layers delays both first exit and the start of a permanent highway by at least a cubic amount. The general upper bound on first exit is still exponential.</p>
+            </div>
+          </a>
+          <a class="guide" href="paint-lifetimes/" data-topic="paint" data-topic-order="0" data-scope="recordings" data-scope-order="3">
+            <div class="plate"><img loading="lazy" src="paint-lifetimes/hero.svg" alt=""></div>
+            <div class="details">
+              <div class="tag"><b>F63</b> Low paint, any length</div>
+              <h3>How long does paint last? <span aria-hidden="true">↗</span></h3>
+              <p>Enough observations with little paint force a crossing chain. If a finite seed never translates, chains of any length must occur after any chosen time.</p>
+            </div>
+          </a>
+          <a class="guide" href="paint-pairs/" data-topic="paint" data-topic-order="1" data-scope="recordings" data-scope-order="1">
+            <div class="plate"><img loading="lazy" src="paint-pairs/hero.svg" alt=""></div>
+            <div class="details">
+              <div class="tag"><b>B91</b> Any length, pairs</div>
+              <h3>Crossings and nested pairs <span aria-hidden="true">↗</span></h3>
+              <p>Pick any fixed path length. Unpaired steps, crossing paths of that length and nested pairs on a common row or column together give a linear bound on recording length.</p>
+            </div>
+          </a>
+          <a class="guide" href="four-ranks/" data-topic="paint" data-topic-order="3" data-scope="recordings" data-scope-order="2">
+            <div class="plate"><img loading="lazy" src="four-ranks/hero.svg" alt=""></div>
+            <div class="details">
+              <div class="tag"><b>K4</b> Four arrows, any depth</div>
+              <h3>Five lifetimes, four arrows <span aria-hidden="true">↗</span></h3>
+              <p>For chains of four crossings, the proof removes the renewal grids from B92. With a fixed cap on live marks in each row and column, the count can also drop the nests.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="shelf" id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools and examples</h2>
+        <p class="reason">Use these tests, special cases and earlier constructions to see what a proof must account for.</p>
+        <div class="cards">
+          <a class="guide" href="annuli/" data-topic="motion" data-topic-order="2" data-scope="finite-seeds" data-scope-order="3">
+            <div class="plate"><img loading="lazy" src="annuli/crossing.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Speed</div>
+              <h3>Crossing square annuli <span aria-hidden="true">↗</span></h3>
+              <p>If a finite seed never translates, the time between first reaching radius r and first reaching 2r must grow faster than any constant times r.</p>
+            </div>
+          </a>
+          <a class="guide" href="three-black/" data-topic="highways" data-topic-order="2" data-scope="families" data-scope-order="1">
+            <div class="plate"><img loading="lazy" src="three-black/wave.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Highways</div>
+              <h3>Three cells, a long detour <span aria-hidden="true">↗</span></h3>
+              <p>Three black cells can force arbitrarily many repeats of a 2,752-turn pattern before the standard highway begins. A long repeat can still be temporary.</p>
+            </div>
+          </a>
+          <a class="guide" href="discovery/" data-topic="traces" data-topic-order="0" data-scope="finite-seeds" data-scope-order="5">
+            <div class="plate"><img loading="lazy" src="discovery/board.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Tracks</div>
+              <h3>Discovering new squares <span aria-hidden="true">↗</span></h3>
+              <p>For any fixed finite seed, the number of distinct squares read in n moves falls short of n/2 by at least a constant times √n for large n.</p>
+            </div>
+          </a>
+          <a class="guide" href="two-rows/" data-topic="paint" data-topic-order="4" data-scope="windows" data-scope-order="0">
+            <div class="plate"><img loading="lazy" src="two-rows/hero.svg" alt=""></div>
+            <div class="details">
+              <div class="tag"><b>C72</b> Any two adjacent rows</div>
+              <h3>Thirty moves on two rows <span aria-hidden="true">↗</span></h3>
+              <p>Count entries and disjoint crossing paths in a two-row window. Together with its width, they give an explicit bound on the number of visits.</p>
+            </div>
+          </a>
+          <a class="guide" href="strips/" data-topic="traces" data-topic-order="1" data-scope="finite-seeds" data-scope-order="4">
+            <div class="plate"><img loading="lazy" src="strips/turn.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Tracks</div>
+              <h3>Diagonal strip widths <span aria-hidden="true">↗</span></h3>
+              <p>For a finite seed, fitting inside some strip of a chosen diagonal orientation is equivalent to eventually translating along that diagonal. The blank run needs half-width 41.</p>
+            </div>
+          </a>
+          <a class="guide" href="markers/" data-topic="traces" data-topic-order="2" data-scope="windows" data-scope-order="1">
+            <div class="plate"><img loading="lazy" src="markers/markers.svg" alt=""></div>
+            <div class="details">
+              <div class="tag">Tracks</div>
+              <h3>A 36-word test <span aria-hidden="true">↗</span></h3>
+              <p>A dictionary of 36 words detects exactly the physically possible ten-turn sequences missing from the standard highway. Try a sequence of your own.</p>
+            </div>
+          </a>
+          <a class="guide" href="five-row-delay/" data-topic="boards" data-topic-order="3" data-scope="dimensions" data-scope-order="3">
+            <div class="plate"><img loading="lazy" src="five-row-delay/assets/column-by-time.png" alt=""></div>
+            <div class="details">
+              <div class="tag">Boards</div>
+              <h3>The first five-row example <span aria-hidden="true">↗</span></h3>
+              <p>An earlier family takes at least a constant times N√N steps to exit. That already ruled out linear time at height five. The later five-row theorem gives the sharp quadratic rate.</p>
+            </div>
+          </a>
+        </div>
+      </section>
     </div>
-  </section>
-  <section class="wrap shelf" id="highways" aria-labelledby="highways-title">
-    <h2 id="highways-title">When does a highway begin?</h2>
-    <div class="cards">
-      <a class="guide" href="two-black/"><div class="plate"><img loading="lazy" src="two-black/board.svg" alt=""></div>
-        <div class="details"><h3>Two black cells, anywhere <span aria-hidden="true">↗</span></h3><p>Start with at most two black squares, however far apart. Every heading and starting position leads to the exact standard highway.</p></div>
-      </a>
-      <a class="guide" href="shortest-highway/"><div class="plate"><img loading="lazy" src="shortest-highway/assets/three-periods.png" alt=""></div>
-        <div class="details"><h3>The shortest highway <span aria-hidden="true">↗</span></h3><p>Every translating pattern reached from finite initial paint has period at least 104. The familiar diagonal highway attains it.</p></div>
-      </a>
-      <a class="guide" href="three-black/"><div class="plate"><img loading="lazy" src="three-black/wave.svg" alt=""></div>
-        <div class="details"><h3>Three cells, a long detour <span aria-hidden="true">↗</span></h3><p>Three black cells can force as many copies of a 2,752-turn pattern as you ask for before the ant settles onto its standard highway.</p></div>
-      </a>
+    <div id="scope-view" hidden>
+      <section class="shelf" id="recordings" aria-labelledby="recordings-title">
+        <h2 id="recordings-title">Every board, every recording</h2>
+        <p class="reason">Start on any board, even one with infinitely many black squares. Choose any finite recording and which paint marks to pair with their next erasures.</p>
+        <div class="cards"></div>
+        <aside class="related">
+          <h3>Two more facts hold on any board</h3>
+          <p>The <a href="discovery/#deficit">first-visit bound</a> limits the imbalance between white and black squares the ant discovers. The stronger square-root bound uses a finite seed.</p>
+          <p>The <a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/EscapeClock.lean#L389-L404">Lean formalization of Hao Ke’s escape clock</a> bounds the time to leave any fixed square, even if the initial paint is infinite. Whether every finite seed has positive upper escape speed remains open.</p>
+        </aside>
+      </section>
+      <section class="shelf" id="windows" aria-labelledby="windows-title">
+        <h2 id="windows-title">Any board, within a window</h2>
+        <p class="reason">One proof looks at a two-row region for as long as you like. The other looks at ten consecutive turns anywhere. Both allow infinitely many black squares.</p>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="finite-seeds" aria-labelledby="finite-seeds-title">
+        <h2 id="finite-seeds-title">Every finite seed</h2>
+        <p class="reason">Allow any finite set of black squares, starting position and heading. Some conclusions apply to every run. Others tell us what would have to happen if the ant never translated.</p>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="families" aria-labelledby="families-title">
+        <h2 id="families-title">Particular starting patterns</h2>
+        <p class="reason">One proof covers every placement of up to two black squares. The other constructs examples with three.</p>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="dimensions" aria-labelledby="dimensions-title">
+        <h2 id="dimensions-title">First exit from a given board size</h2>
+        <p class="reason">The five-row theorem gives matching leading terms. On squares, constructions show how late the ant can leave, while a separate bound covers all starts.</p>
+        <div class="cards"></div>
+      </section>
     </div>
-  </section>
-  <section class="wrap shelf" id="motion" aria-labelledby="motion-title">
-    <h2 id="motion-title">How fast does it travel?</h2>
-    <div class="cards">
-      <a class="guide" href="positive-speed/"><div class="plate"><img loading="lazy" src="positive-speed/assets/escaping-ant.png" alt=""></div>
-        <div class="details"><h3>Positive speed and translation <span aria-hidden="true">↗</span></h3><p>For finite seeds, positive upper escape speed, eventual translation and linear-time escape to arbitrarily large radii are equivalent.</p></div>
-      </a>
-      <a class="guide" href="velocity/"><div class="plate"><img loading="lazy" src="velocity/drift.svg" alt=""></div>
-        <div class="details"><h3>Rational velocity <span aria-hidden="true">↗</span></h3><p>Every finite seed has a limiting average velocity. Both coordinates are rational, and a nontranslating run would have velocity zero.</p></div>
-      </a>
-      <a class="guide" href="annuli/"><div class="plate"><img loading="lazy" src="annuli/crossing.svg" alt=""></div>
-        <div class="details"><h3>Crossing square annuli <span aria-hidden="true">↗</span></h3><p>If a finite seed never translates, the time to get from radius r to radius 2r, divided by r, tends to infinity.</p></div>
-      </a>
+    <div id="topics-view" hidden>
+      <section class="shelf" id="motion" aria-labelledby="motion-title">
+        <h2 id="motion-title">How fast does it travel?</h2>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="highways" aria-labelledby="highways-title">
+        <h2 id="highways-title">When does a highway begin?</h2>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="boards" aria-labelledby="boards-title">
+        <h2 id="boards-title">How long can the ant stay inside?</h2>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="paint" aria-labelledby="paint-title">
+        <h2 id="paint-title">What happens between visits?</h2>
+        <div class="cards"></div>
+      </section>
+      <section class="shelf" id="traces" aria-labelledby="traces-title">
+        <h2 id="traces-title">What can the track tell us?</h2>
+        <div class="cards"></div>
+      </section>
     </div>
-  </section>
-  <section class="wrap shelf" id="traces" aria-labelledby="traces-title">
-    <h2 id="traces-title">What can the track tell us?</h2>
-    <div class="cards">
-      <a class="guide" href="strips/"><div class="plate"><img loading="lazy" src="strips/turn.svg" alt=""></div>
-        <div class="details"><h3>Diagonal strip widths <span aria-hidden="true">↗</span></h3><p>The blank orbit fits in half-width 41 and no less. Moving a single extra black square forces a growing detour in a family of highway seeds.</p></div>
-      </a>
-      <a class="guide" href="discovery/"><div class="plate"><img loading="lazy" src="discovery/board.svg" alt=""></div>
-        <div class="details"><h3>Discovering new squares <span aria-hidden="true">↗</span></h3><p>Count the distinct cells read in n moves. For any fixed finite seed, the shortfall from n/2 grows at least on the scale of √n.</p></div>
-      </a>
-      <a class="guide" href="markers/"><div class="plate"><img loading="lazy" src="markers/markers.svg" alt=""></div>
-        <div class="details"><h3>A 36-word test <span aria-hidden="true">↗</span></h3><p>Enter ten turns. A short dictionary picks out exactly the physically possible ten-turn windows that never occur on the highway.</p></div>
-      </a>
-    </div>
-  </section>
+  </div>
   <section class="section lean" id="checking"><div class="wrap lean-layout">
     <div><h2>What’s still open?</h2>
-    <p>Does every finite black pattern eventually lead to the standard highway? The two-cell theorem answers one case. The speed theorem characterizes translation but leaves open whether every finite seed has positive upper escape speed.</p>
-    <p>The board constructions use different seeds as the boards grow. The five-row layers give a long delay followed by a permanent highway. The seven-row strips give a longer first-exit delay. What happens after that exit remains open here.</p></div>
-    <div><h2>Check the proofs.</h2>
+    <p>Does every finite seed have positive upper escape speed? A proof would give eventual translation for all finite seeds. Showing they all reach the standard 104-step highway would also require excluding other repeating paths.</p>
+    <p>On an N × N board, can we bound the time to first exit by a constant times N³ for every start? The seven-row construction shows why a smaller power cannot work. It uses different seeds as N grows, and leaves the motion after exit open.</p></div>
+    <div id="proofs"><h2>Check the proofs.</h2>
     <p>Each guide links to the Lean source and its trust assumptions. The paint, board, velocity, annulus and strip proofs use only standard Lean axioms. Some larger computations, including the two-cell and three-cell certificates, also rely on native evaluation.</p>
     <div class="hero-actions"><a class="button button-lime" href="https://github.com/imfinn/langton-ant">Project index ↗</a><a class="text-link" href="https://github.com/imfinn/langton-two-black">Proof repository ↗</a></div></div>
   </div></section>

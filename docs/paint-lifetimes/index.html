@@ -108,6 +108,11 @@
       <div class="formula">H ≤ C(R, k) <span>· [e + 1 + 2(k + 1)m]</span> <span>· (2K + 1)<sup>⌈k/2⌉</sup></span></div>
       <p>Deleting each packed chain uncovers at most 2(k + 1) moves. The remaining lifetimes admit ranks, so the same counting argument applies.</p>
     </details>
+    <div class="bound" id="nontranslation">
+      <h3>What would a counterexample have to do?</h3>
+      <p>Suppose the ant starts with finitely many black squares and never settles into <a href="../positive-speed/">translation</a> of any period or direction. Pick any starting time, any number of arrows and any separation threshold. Somewhere after that time, a finite recording must contain a chain that long. Each arrow joins sites farther apart than the chosen threshold, and every mark in the chain gets erased within the recording.</p>
+      <p>This <a href="https://github.com/imfinn/langton-two-black/blob/main/positive_speed/Langton/F63Termination.lean#L112-L136">second theorem</a> needs no assumption about how much paint is left later. It gives a necessary condition. Finding a long chain alone cannot rule out a future highway.</p>
+    </div>
     <p class="more">The <a href="../paint-pairs/">aligned pair theorem</a> counts patterns across the entire recording. At <a href="../four-ranks/">four ranks</a>, a cap on every row and column lets crossings and uncovered moves alone account for the full length. Whether every finite seed eventually translates remains open.</p>
   </section>
   <section class="section lean" aria-labelledby="sources"><div class="wrap lean-layout">
